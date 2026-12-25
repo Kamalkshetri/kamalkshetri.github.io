@@ -140,3 +140,88 @@ document.addEventListener('DOMContentLoaded', function () {
 
   bars.forEach(function (bar) { io.observe(bar); });
 });
+
+// Polish pass: mobile menu closes on link tap / Escape / outside tap
+document.addEventListener('DOMContentLoaded', function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.site-nav');
+  if (!toggle || !nav) return;
+  function closeNav() {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', closeNav);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') &&
+        !nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
+  });
+});
+
+// Polish pass: fade images in as they load
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('img').forEach(function (img) {
+    if (img.complete && img.naturalWidth > 0) return;
+    img.classList.add('fade-in');
+    img.addEventListener('load', function () { img.classList.add('loaded'); });
+    img.addEventListener('error', function () { img.classList.add('loaded'); });
+  });
+});
+
+// Polish pass: lightbox prev/next (buttons, arrow keys, swipe)
+document.addEventListener('DOMContentLoaded', function () {
+  var overlay = document.querySelector('.lightbox-overlay');
+  var galleryImgs = Array.prototype.slice.call(
+    document.querySelectorAll('.gallery-grid img'));
+  if (!overlay || galleryImgs.length === 0) return;
+  var overlayImg = overlay.querySelector('img');
+  var caption = overlay.querySelector('.lightbox-caption');
+  var download = overlay.querySelector('.lightbox-download');
+
+  var prev = document.createElement('button');
+  prev.className = 'lightbox-prev'; prev.type = 'button';
+  prev.setAttribute('aria-label', 'Previous photo'); prev.innerHTML = '&lsaquo;';
+  var next = document.createElement('button');
+  next.className = 'lightbox-next'; next.type = 'button';
+  next.setAttribute('aria-label', 'Next photo'); next.innerHTML = '&rsaquo;';
+  overlay.appendChild(prev); overlay.appendChild(next);
+
+  function currentIndex() {
+    for (var i = 0; i < galleryImgs.length; i++) {
+      if (galleryImgs[i].src === overlayImg.src) return i;
+    }
+    return 0;
+  }
+  function show(i) {
+    i = (i + galleryImgs.length) % galleryImgs.length;
+    var img = galleryImgs[i];
+    overlayImg.src = img.src;
+    overlayImg.alt = img.alt;
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    caption.textContent = cap ? cap.textContent : '';
+    download.href = img.src;
+    download.setAttribute('download', img.src.split('/').pop());
+  }
+  prev.addEventListener('click', function (e) { e.stopPropagation(); show(currentIndex() - 1); });
+  next.addEventListener('click', function (e) { e.stopPropagation(); show(currentIndex() + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (!overlay.classList.contains('active')) return;
+    if (e.key === 'ArrowLeft') show(currentIndex() - 1);
+    if (e.key === 'ArrowRight') show(currentIndex() + 1);
+  });
+  var touchX = null;
+  overlay.addEventListener('touchstart', function (e) {
+    touchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  overlay.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) show(currentIndex() + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+});
