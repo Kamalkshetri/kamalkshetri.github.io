@@ -732,6 +732,7 @@ p{ text-wrap: pretty; }
 ::selection{ background: var(--ochre); color: var(--ink); }
 a{ text-underline-offset: 3px; }
 img, video{ max-width: 100%; }
+img{ height: auto; }
 video{ border-radius: var(--radius); }
 
 /* Images fade in gently once loaded (class added by script.js) */
