@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Gallery lightbox — click any gallery photo to see it enlarged, with download option
 document.addEventListener('DOMContentLoaded', function () {
-  var galleryImgs = document.querySelectorAll('.gallery-grid img');
+  var galleryImgs = document.querySelectorAll('.gallery-grid img, .carousel img');
   if (galleryImgs.length === 0) return;
 
   var overlay = document.createElement('div');
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   var overlay = document.querySelector('.lightbox-overlay');
   var galleryImgs = Array.prototype.slice.call(
-    document.querySelectorAll('.gallery-grid img'));
+    document.querySelectorAll('.gallery-grid img, .carousel img'));
   if (!overlay || galleryImgs.length === 0) return;
   var overlayImg = overlay.querySelector('img');
   var caption = overlay.querySelector('.lightbox-caption');
@@ -224,4 +224,155 @@ document.addEventListener('DOMContentLoaded', function () {
     if (Math.abs(dx) > 48) show(currentIndex() + (dx < 0 ? 1 : -1));
     touchX = null;
   }, { passive: true });
+});
+
+// Photo carousels — turn each gallery grid into a swipeable carousel:
+// one photo at a time, swipe/drag/arrows/dots/keyboard, gentle autoplay.
+document.addEventListener('DOMContentLoaded', function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.gallery-grid').forEach(function (grid) {
+    var figures = Array.prototype.slice.call(grid.querySelectorAll('figure'));
+    if (figures.length === 0) return;
+
+    var heading = grid.previousElementSibling;
+    var label = heading ? heading.textContent.trim() : 'Photos';
+
+    var carousel = document.createElement('div');
+    carousel.className = 'carousel';
+    carousel.setAttribute('role', 'region');
+    carousel.setAttribute('aria-roledescription', 'carousel');
+    carousel.setAttribute('aria-label', label + ' photos');
+    carousel.tabIndex = 0;
+
+    var viewport = document.createElement('div');
+    viewport.className = 'carousel-viewport';
+    var track = document.createElement('div');
+    track.className = 'carousel-track';
+    figures.forEach(function (fig) {
+      fig.classList.add('carousel-slide');
+      track.appendChild(fig);
+    });
+    viewport.appendChild(track);
+    carousel.appendChild(viewport);
+
+    var progress = document.createElement('div');
+    progress.className = 'carousel-progress';
+    carousel.appendChild(progress);
+
+    var counter = document.createElement('div');
+    counter.className = 'carousel-counter';
+    carousel.appendChild(counter);
+
+    var dotsWrap = document.createElement('div');
+    dotsWrap.className = 'carousel-dots';
+    var dots = figures.map(function (_, i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'carousel-dot';
+      d.setAttribute('aria-label', 'Go to photo ' + (i + 1) + ' of ' + figures.length);
+      d.addEventListener('click', function () { go(i, true); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+    if (figures.length > 1) carousel.appendChild(dotsWrap);
+
+    function makeBtn(cls, labelText, html, dir) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'carousel-btn ' + cls;
+      b.setAttribute('aria-label', labelText);
+      b.innerHTML = html;
+      b.addEventListener('click', function () { go(index + dir, true); });
+      carousel.appendChild(b);
+      return b;
+    }
+    if (figures.length > 1) {
+      makeBtn('carousel-prev', 'Previous photo', '&lsaquo;', -1);
+      makeBtn('carousel-next', 'Next photo', '&rsaquo;', 1);
+    }
+
+    grid.replaceWith(carousel);
+
+    var index = 0;
+    var timer = null;
+    var inView = false;
+    var paused = false;
+
+    function render() {
+      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      figures.forEach(function (fig, i) {
+        fig.classList.toggle('active', i === index);
+        fig.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === index); });
+      counter.textContent = (index + 1) + ' / ' + figures.length;
+    }
+    function restartProgress() {
+      progress.style.animation = 'none';
+      void progress.offsetWidth;
+      progress.style.animation = '';
+    }
+    function schedule() {
+      clearTimeout(timer);
+      carousel.classList.remove('playing');
+      if (reduced || figures.length < 2 || !inView || paused) return;
+      carousel.classList.add('playing');
+      restartProgress();
+      timer = setTimeout(function () { go(index + 1, false); }, 5500);
+    }
+    function go(i, manual) {
+      index = (i + figures.length) % figures.length;
+      render();
+      schedule();
+    }
+    render();
+
+    // Autoplay only while the carousel is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        schedule();
+      }, { threshold: 0.35 }).observe(carousel);
+    } else { inView = true; schedule(); }
+
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
+      carousel.addEventListener(ev, function () { paused = true; schedule(); }, { passive: true });
+    });
+    ['mouseleave', 'focusout'].forEach(function (ev) {
+      carousel.addEventListener(ev, function () { paused = false; schedule(); });
+    });
+
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1, true); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1, true); }
+    });
+
+    // Swipe / drag with the track following the finger
+    var startX = null, deltaX = 0, dragging = false;
+    viewport.addEventListener('pointerdown', function (e) {
+      startX = e.clientX; deltaX = 0; dragging = true;
+      track.classList.add('dragging');
+      paused = true; schedule();
+    });
+    viewport.addEventListener('pointermove', function (e) {
+      if (!dragging || startX === null) return;
+      deltaX = e.clientX - startX;
+      var pct = -index * 100 + (deltaX / viewport.clientWidth) * 100;
+      track.style.transform = 'translateX(' + pct + '%)';
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('dragging');
+      if (Math.abs(deltaX) > 48) go(index + (deltaX < 0 ? 1 : -1), true);
+      else render();
+      startX = null; deltaX = 0;
+      paused = false; schedule();
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('pointerleave', endDrag);
+    // A real swipe should not also trigger the lightbox click
+    viewport.addEventListener('click', function (e) {
+      if (Math.abs(deltaX) > 8) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  });
 });
