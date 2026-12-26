@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build and Fix a Two-Network Lab — CCNA Study Guide | Kamal Mahatara</title>
+<meta name="description" content="Build two networks and a router in Cisco Packet Tracer, test them, break them and fix them. Includes commands, common mistakes and a 10-question quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-network-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="Build and Fix a Two-Network Lab — Kamal Mahatara">
+<meta property="og:description" content="Build two networks and a router in Cisco Packet Tracer, test them, break them and fix them. Includes commands, common mistakes and a 10-question quiz.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-network-lab.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261227-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Build and Fix a Two-Network Lab",
+  "description": "Build two networks and a router in Cisco Packet Tracer, test them, break them and fix them. Includes commands, common mistakes and a 10-question quiz.",
+  "url": "https://kamalkshetri.site/guide-network-lab.html",
+  "learningResourceType": "Guide with quiz",
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://kamalkshetri.site/#person"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Build and Fix a Two-Network Lab — CCNA Study Guide", "description": "Build two networks and a router in Cisco Packet Tracer, test them, break them and fix them. Includes commands, common mistakes and a 10-question quiz.", "url": "https://kamalkshetri.site/guide-network-lab.html", "author": {"@id": "https://kamalkshetri.site/#person"}, "publisher": {"@id": "https://kamalkshetri.site/#person"}, "inLanguage": "en-AU", "about": "CCNA 200-301"}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><a href="learn.html">Learn</a> / CCNA</span>
+    <h1>Build and Fix a Two-Network Lab</h1>
+    <p class="lead">Connect two networks with a router in Cisco Packet Tracer, then break it on purpose and fix it.</p>
+    <p class="g-meta">About 60 min · Beginner to CCNA · CCNA v2.0 topics 1.3 and 2.4</p>
+    <div class="btn-row"><a class="btn btn-primary" href="#quiz">Go to the quiz</a><a class="btn btn-outline" href="downloads/network-lab-guide.pdf" download>Download PDF</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    <div class="g-start">
+      <h2>What you will learn</h2>
+      <ul><li>Build a small network in Packet Tracer</li><li>Set IP addresses on a router and on PCs</li><li>Test with ping and read the results</li><li>Find a fault by ruling things out</li></ul>
+    </div>
+    <nav class="g-jump" aria-label="On this page"><a href="#simple">The steps</a><a href="#ccna">For CCNA students</a><a href="#mistakes">Common mistakes</a><a href="#quiz">Quiz</a></nav>
+
+    <h2 id="simple">The steps</h2>
+<h3 id="what-you-will-build">What you will build</h3>
+<p>An office has two areas, and each one needs its own network. A <strong>switch</strong> joins the devices inside each area. A <strong>router</strong> joins the two areas together.</p><figure class="g-fig"><svg viewBox="0 0 480 232" role="img" aria-label="PC1 and PC2 connect to switch SW1, which connects to router R1. R1 connects to switch SW2, which connects to PC3."><line x1="74" y1="46" x2="130" y2="84" class="d-line "/><line x1="74" y1="140" x2="130" y2="104" class="d-line "/><line x1="190" y1="94" x2="206" y2="94" class="d-line "/><line x1="274" y1="94" x2="290" y2="94" class="d-line "/><line x1="350" y1="94" x2="398" y2="94" class="d-line "/><rect x="8" y="24" width="68" height="42" rx="5" class="d-box "/><text x="42" y="50" text-anchor="middle" class="">PC1</text><rect x="8" y="120" width="68" height="42" rx="5" class="d-box "/><text x="42" y="146" text-anchor="middle" class="">PC2</text><rect x="130" y="72" width="60" height="44" rx="5" class="d-box "/><text x="160" y="99" text-anchor="middle" class="">SW1</text><rect x="206" y="64" width="68" height="60" rx="5" class="d-box d-hot"/><text x="240" y="99" text-anchor="middle" class="d-hot-t">R1</text><rect x="290" y="72" width="60" height="44" rx="5" class="d-box "/><text x="320" y="99" text-anchor="middle" class="">SW2</text><rect x="398" y="72" width="74" height="44" rx="5" class="d-box "/><text x="435" y="99" text-anchor="middle" class="">PC3</text><text x="222" y="54" text-anchor="end" class="d-small">G0/0</text><text x="258" y="54" text-anchor="start" class="d-small">G0/1</text><line x1="240" y1="134" x2="240" y2="226" class="d-line d-dash"/><text x="116" y="190" text-anchor="middle" class="d-strong">LAN A</text><text x="116" y="212" text-anchor="middle" class="d-small">192.168.10.0/26</text><text x="360" y="190" text-anchor="middle" class="d-strong">LAN B</text><text x="360" y="212" text-anchor="middle" class="d-small">192.168.10.64/26</text></svg><figcaption>Two networks joined by one router</figcaption></figure><p>You need <strong>Cisco Packet Tracer</strong>, a free network simulator from Cisco Networking Academy. You will need a free account to download it.</p>
+<p>New to IP addresses? Read <a href="guide-subnetting.html">Subnet Masks and Subnetting</a> first.</p>
+<h3 id="step-1-add-and-connect-the-devices">Step 1: Add and connect the devices</h3>
+<p>Add one <strong>2911 router</strong>, two <strong>2960 switches</strong> and three <strong>PCs</strong>. Connect them with <strong>copper straight-through</strong> cables:</p><div class="g-table "><table><thead><tr><th scope="col">From</th><th scope="col">To</th></tr></thead><tbody><tr><td>PC1 FastEthernet0</td><td>SW1 Fa0/1</td></tr><tr><td>PC2 FastEthernet0</td><td>SW1 Fa0/2</td></tr><tr><td>SW1 Gig0/1</td><td>R1 Gig0/0</td></tr><tr><td>R1 Gig0/1</td><td>SW2 Gig0/1</td></tr><tr><td>PC3 FastEthernet0</td><td>SW2 Fa0/1</td></tr></tbody></table></div><div class="g-tip"><strong>Don't worry:</strong> the links to the router stay red for now. Router ports are switched off until you turn them on in step 3.</div>
+<h3 id="step-2-plan-the-addresses">Step 2: Plan the addresses</h3>
+<p>Write the plan before you type anything. Both networks use the mask <strong>255.255.255.192</strong> (/26).</p><div class="g-table "><table><thead><tr><th scope="col">Device</th><th scope="col">IP address</th><th scope="col">Default gateway</th></tr></thead><tbody><tr><td>R1 G0/0</td><td>192.168.10.1</td><td>None</td></tr><tr><td>PC1</td><td>192.168.10.10</td><td>192.168.10.1</td></tr><tr><td>PC2</td><td>192.168.10.20</td><td>192.168.10.1</td></tr><tr><td>R1 G0/1</td><td>192.168.10.65</td><td>None</td></tr><tr><td>PC3</td><td>192.168.10.70</td><td>192.168.10.65</td></tr></tbody></table></div><p>Each PC's <strong>default gateway</strong> is the router port on its own side. It is the way out to other networks.</p>
+<h3 id="step-3-set-up-the-router">Step 3: Set up the router</h3>
+<p>Click R1, open the <strong>CLI</strong> tab (command-line interface), and answer <strong>no</strong> to the first question. Press Enter, then type:</p><pre class="g-code"><code>enable
+configure terminal
+hostname R1
+interface g0/0
+ ip address 192.168.10.1 255.255.255.192
+ no shutdown
+interface g0/1
+ ip address 192.168.10.65 255.255.255.192
+ no shutdown
+end
+copy running-config startup-config</code></pre><p>Press Enter when it asks for a file name. The links to the router should turn green.</p><div class="g-table "><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>enable</code></td><td>Lets you run admin commands</td></tr><tr><td><code>configure terminal</code></td><td>Lets you change settings</td></tr><tr><td><code>interface g0/0</code></td><td>Chooses which port to set up</td></tr><tr><td><code>ip address ...</code></td><td>Gives that port its address and mask</td></tr><tr><td><code>no shutdown</code></td><td>Turns the port on</td></tr><tr><td><code>copy running-config startup-config</code></td><td>Saves your work, so it survives a restart</td></tr></tbody></table></div>
+<h3 id="step-4-set-up-the-pcs">Step 4: Set up the PCs</h3>
+<p>Click each PC, then open <strong>Desktop</strong> and <strong>IP Configuration</strong>. Choose <strong>Static</strong> and enter the address, mask and default gateway from your plan.</p>
+<h3 id="step-5-test-it">Step 5: Test it</h3>
+<p>On PC1, open <strong>Desktop</strong> and <strong>Command Prompt</strong>. Run these in order:</p><div class="g-table "><table><thead><tr><th scope="col">Command</th><th scope="col">What it proves</th></tr></thead><tbody><tr><td><code>ping 192.168.10.20</code></td><td>PC1 can reach PC2 on its own network</td></tr><tr><td><code>ping 192.168.10.1</code></td><td>PC1 can reach the router</td></tr><tr><td><code>ping 192.168.10.70</code></td><td>PC1 can reach PC3 on the other network</td></tr></tbody></table></div><p>All three should work. The first reply may say <strong>Request timed out</strong> while the devices find each other's MAC addresses. Run it again and you should get four replies.</p>
+<h3 id="step-6-break-it-then-fix-it">Step 6: Break it, then fix it</h3>
+<p><strong>Fault A: the wrong gateway.</strong> On PC3, change the default gateway from 192.168.10.65 to <strong>192.168.10.67</strong>. Now ping PC3 from PC1.</p>
+<ul><li><strong>You see:</strong> Request timed out.</li><li><strong>Why:</strong> the ping reaches PC3, but PC3 can't send the reply. No device has the address .67.</li><li><strong>Fix:</strong> change the gateway back to 192.168.10.65.</li></ul>
+<p><strong>Fault B: a router port is off.</strong> On R1, type:</p><pre class="g-code"><code>configure terminal
+interface g0/1
+ shutdown
+end</code></pre><ul><li><strong>You see:</strong> Reply from 192.168.10.1: Destination host unreachable.</li><li><strong>Why:</strong> the router no longer has a way to reach PC3's network, and it tells PC1.</li><li><strong>Fix:</strong> go back to <code>interface g0/1</code> and type <code>no shutdown</code>.</li></ul><div class="g-tip"><strong>Remember:</strong> a ping needs a working path there <strong>and</strong> back. The fault can be at the far end, even when your own PC is fine.</div>
+
+    <h2 id="ccna">For CCNA students</h2>
+    <p>New to networking? You can skip to the <a href="#mistakes">common mistakes</a> and come back later.</p>
+<h3 id="check-the-router-s-ports">Check the router's ports</h3>
+<pre class="g-code"><code>R1# show ip interface brief
+Interface            IP-Address     OK? Method Status  Protocol
+GigabitEthernet0/0   192.168.10.1   YES manual up      up
+GigabitEthernet0/1   192.168.10.65  YES manual up      up</code></pre><div class="g-table "><table><thead><tr><th scope="col">Status and protocol</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>up / up</td><td>The port is working</td></tr><tr><td>administratively down / down</td><td>The port is shut down. Use <code>no shutdown</code></td></tr><tr><td>down / down</td><td>Usually a cable problem, or the other end is off</td></tr></tbody></table></div>
+<h3 id="read-the-routing-table">Read the routing table</h3>
+<pre class="g-code"><code>R1# show ip route
+C   192.168.10.0/26 is directly connected, GigabitEthernet0/0
+L   192.168.10.1/32 is directly connected, GigabitEthernet0/0
+C   192.168.10.64/26 is directly connected, GigabitEthernet0/1
+L   192.168.10.65/32 is directly connected, GigabitEthernet0/1</code></pre><p>(Shortened output.) <strong>C</strong> is a connected network. <strong>L</strong> is the router's own address. You didn't type any routes: the router adds them when a port has an address and is up. If the port goes down, both of its lines disappear.</p>
+<h3 id="use-ttl-to-count-routers">Use TTL to count routers</h3>
+<p>Each ping reply shows a TTL (Time To Live). It drops by 1 at every router. Switches don't change it.</p><div class="g-table "><table><thead><tr><th scope="col">Ping from PC1</th><th scope="col">TTL</th><th scope="col">Routers crossed</th></tr></thead><tbody><tr><td>PC2 (same network)</td><td>128</td><td>0</td></tr><tr><td>PC3 (other network)</td><td>127</td><td>1</td></tr></tbody></table></div><p>PCs in Packet Tracer start at 128. Other systems can start at a different number, such as 64 or 255.</p>
+<h3 id="rule-things-out">Rule things out</h3>
+<p>PC1 can't ping PC3. Don't guess. Each test removes some possible causes:</p><div class="g-table "><table><thead><tr><th scope="col">Test</th><th scope="col">If it works, you can rule out</th></tr></thead><tbody><tr><td>PC1 pings 192.168.10.1</td><td>PC1's cable, SW1 and R1 G0/0</td></tr><tr><td>PC3 pings 192.168.10.65</td><td>PC3's cable, SW2 and R1 G0/1</td></tr><tr><td>Both tests work</td><td>Suspect a default gateway setting on one of the PCs</td></tr></tbody></table></div>
+
+    <h2 id="mistakes">Common mistakes</h2>
+    <p>Select a mistake to see why it happens and what to do instead.</p>
+<details class="g-mistake"><summary>Typing ip address before choosing a port</summary><p><strong>Why it's wrong:</strong> At the <code>R1(config)#</code> prompt, the router doesn't know which port you mean, so it rejects the command.</p><p><strong>Do this instead:</strong> Type <code>interface g0/0</code> first. The prompt changes to <code>R1(config-if)#</code>.</p></details>
+<details class="g-mistake"><summary>Forgetting no shutdown</summary><p><strong>Why it's wrong:</strong> Router ports are off by default. The address is saved, but the link stays red.</p><p><strong>Do this instead:</strong> Type <code>no shutdown</code> on every router port you use.</p></details>
+<details class="g-mistake"><summary>Typing /26 in the router command</summary><p><strong>Why it's wrong:</strong> This router command needs the full mask.</p><p><strong>Do this instead:</strong> Use <code>ip address 192.168.10.1 255.255.255.192</code>.</p></details>
+<details class="g-mistake"><summary>Expecting PC1 and PC3 to be cut off because they are on different networks</summary><p><strong>Why it's wrong:</strong> Different networks can still communicate. Joining them is the router's job.</p><p><strong>Do this instead:</strong> Ask whether each PC has the right gateway and whether the router knows both networks.</p></details>
+<details class="g-mistake"><summary>Blaming the switch for a wrong gateway</summary><p><strong>Why it's wrong:</strong> A switch forwards frames by MAC address. It never sees the gateway setting on a PC.</p><p><strong>Do this instead:</strong> Check the gateway on the PC itself, and trace the reply as well as the request.</p></details>
+<details class="g-mistake"><summary>Giving two devices the same address</summary><p><strong>Why it's wrong:</strong> If PC3 is set to .65, it clashes with the router. R1 may show a message containing <code>%IP-4-DUPADDR</code>.</p><p><strong>Do this instead:</strong> Compare every device with your plan. Each address must be used only once.</p></details>
+<details class="g-mistake"><summary>Treating the first timeout as a fault</summary><p><strong>Why it's wrong:</strong> The first ping often times out while ARP (Address Resolution Protocol) finds the MAC addresses.</p><p><strong>Do this instead:</strong> Run the same ping again. If the second one works, nothing is broken.</p></details>
+<details class="g-mistake"><summary>Closing without saving</summary><p><strong>Why it's wrong:</strong> The router loses unsaved settings when it restarts.</p><p><strong>Do this instead:</strong> Run <code>copy running-config startup-config</code>, then save the Packet Tracer file too.</p></details>
+
+    <h2 id="quiz">Test yourself</h2>
+    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
+    <noscript><p class="g-tip">The quiz needs JavaScript. The <a href="downloads/network-lab-guide.pdf">PDF version</a> has the same questions with an answer key.</p></noscript>
+    <div data-quiz>
+    <h3>Questions for everyone</h3>
+<fieldset class="g-q">
+<legend>1. You connect the cables, and the links to the router are red. Why?</legend>
+<button type="button" class="g-opt" data-why="q1-0">The router is broken</button>
+<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> This is normal for a new router, so nothing is broken.</p>
+<button type="button" class="g-opt" data-why="q1-1" data-ok>Router ports are switched off by default</button>
+<p class="g-why" id="q1-1" role="status" hidden><b class="ok">Correct.</b> You turn each one on with the command no shutdown.</p>
+<button type="button" class="g-opt" data-why="q1-2">The PCs have no IP addresses</button>
+<p class="g-why" id="q1-2" role="status" hidden><b class="bad">Not quite.</b> PC addresses don't affect the light on the router's cable.</p>
+<button type="button" class="g-opt" data-why="q1-3">The switches need to be configured first</button>
+<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> Switch ports are on by default, and this lab needs no switch settings.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>2. What should PC3's default gateway be?</legend>
+<button type="button" class="g-opt" data-why="q2-0">192.168.10.1</button>
+<p class="g-why" id="q2-0" role="status" hidden><b class="bad">Not quite.</b> That is the router port on the other network. PC3 needs the port on its own side.</p>
+<button type="button" class="g-opt" data-why="q2-1">192.168.10.70</button>
+<p class="g-why" id="q2-1" role="status" hidden><b class="bad">Not quite.</b> That is PC3's own address.</p>
+<button type="button" class="g-opt" data-why="q2-2">192.168.10.64</button>
+<p class="g-why" id="q2-2" role="status" hidden><b class="bad">Not quite.</b> That is the network address, so it can't be given to any device.</p>
+<button type="button" class="g-opt" data-why="q2-3" data-ok>192.168.10.65</button>
+<p class="g-why" id="q2-3" role="status" hidden><b class="ok">Correct.</b> This is R1 G0/1, the router port on PC3's own network.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>3. You are at the R1(config)# prompt. What must you type before ip address?</legend>
+<button type="button" class="g-opt" data-why="q3-0" data-ok>interface g0/0</button>
+<p class="g-why" id="q3-0" role="status" hidden><b class="ok">Correct.</b> You must choose a port first, so the router knows where to put the address.</p>
+<button type="button" class="g-opt" data-why="q3-1">no shutdown</button>
+<p class="g-why" id="q3-1" role="status" hidden><b class="bad">Not quite.</b> This also needs a port to be selected first. It turns the port on.</p>
+<button type="button" class="g-opt" data-why="q3-2">enable</button>
+<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> You already did this to reach the config prompt.</p>
+<button type="button" class="g-opt" data-why="q3-3">copy running-config startup-config</button>
+<p class="g-why" id="q3-3" role="status" hidden><b class="bad">Not quite.</b> This saves your work, and you do it at the end.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>4. Your first ping to PC3 shows one timeout, then three replies. What should you do?</legend>
+<button type="button" class="g-opt" data-why="q4-0">Replace the cable</button>
+<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> Three replies came back, so the cable works.</p>
+<button type="button" class="g-opt" data-why="q4-1">Change PC3's gateway</button>
+<p class="g-why" id="q4-1" role="status" hidden><b class="bad">Not quite.</b> If the gateway were wrong, no replies would come back at all.</p>
+<button type="button" class="g-opt" data-why="q4-2" data-ok>Run the ping again, as this is normal</button>
+<p class="g-why" id="q4-2" role="status" hidden><b class="ok">Correct.</b> The first ping can time out while ARP finds the MAC addresses. The second run should give four replies.</p>
+<button type="button" class="g-opt" data-why="q4-3">Restart the router</button>
+<p class="g-why" id="q4-3" role="status" hidden><b class="bad">Not quite.</b> The router is already passing traffic. A restart would also lose any unsaved settings.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>5. Which command saves the router's settings?</legend>
+<button type="button" class="g-opt" data-why="q5-0">end</button>
+<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> This leaves configuration mode without saving.</p>
+<button type="button" class="g-opt" data-why="q5-1" data-ok>copy running-config startup-config</button>
+<p class="g-why" id="q5-1" role="status" hidden><b class="ok">Correct.</b> It copies the current settings to the file the router loads when it starts.</p>
+<button type="button" class="g-opt" data-why="q5-2">copy startup-config running-config</button>
+<p class="g-why" id="q5-2" role="status" hidden><b class="bad">Not quite.</b> This is the wrong way round. It loads the saved settings into the running ones.</p>
+<button type="button" class="g-opt" data-why="q5-3">show running-config</button>
+<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> This only displays the settings.</p>
+</fieldset>
+    <h3>Questions for CCNA students</h3>
+<fieldset class="g-q">
+<legend>6. PC1 pings a device and gets TTL=127. The device started at 128. What does this tell you?</legend>
+<button type="button" class="g-opt" data-why="q6-0">The reply crossed one switch</button>
+<p class="g-why" id="q6-0" role="status" hidden><b class="bad">Not quite.</b> Switches don't change the TTL.</p>
+<button type="button" class="g-opt" data-why="q6-1">One reply was lost</button>
+<p class="g-why" id="q6-1" role="status" hidden><b class="bad">Not quite.</b> Lost replies are shown in the ping summary, not in the TTL.</p>
+<button type="button" class="g-opt" data-why="q6-2">The reply took 127 milliseconds</button>
+<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> The time is shown separately, as time=. TTL counts routers.</p>
+<button type="button" class="g-opt" data-why="q6-3" data-ok>The reply crossed one router</button>
+<p class="g-why" id="q6-3" role="status" hidden><b class="ok">Correct.</b> Each router takes 1 off the TTL: 128 − 1 = 127.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>7. PC3's gateway is wrongly set to 192.168.10.67. PC1 pings PC3. How far does the ping get?</legend>
+<button type="button" class="g-opt" data-why="q7-0">It stops at R1</button>
+<p class="g-why" id="q7-0" role="status" hidden><b class="bad">Not quite.</b> R1 is connected to PC3's network, so it forwards the ping.</p>
+<button type="button" class="g-opt" data-why="q7-1">It stops at SW2</button>
+<p class="g-why" id="q7-1" role="status" hidden><b class="bad">Not quite.</b> SW2 forwards by MAC address. It doesn't know what gateway PC3 uses.</p>
+<button type="button" class="g-opt" data-why="q7-2" data-ok>It reaches PC3, but the reply can't get back</button>
+<p class="g-why" id="q7-2" role="status" hidden><b class="ok">Correct.</b> PC3 gets the ping. To reply to another network it needs its gateway, and nothing answers at .67.</p>
+<button type="button" class="g-opt" data-why="q7-3">It never leaves PC1</button>
+<p class="g-why" id="q7-3" role="status" hidden><b class="bad">Not quite.</b> PC1's own settings are correct, so the ping leaves normally.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>8. PC1 pings PC3 and sees "Reply from 192.168.10.1: Destination host unreachable". What is the most likely cause?</legend>
+<button type="button" class="g-opt" data-why="q8-0" data-ok>R1 has no route to PC3's network, because G0/1 is down</button>
+<p class="g-why" id="q8-0" role="status" hidden><b class="ok">Correct.</b> The message comes from R1 itself. It is telling PC1 that it has no way to reach that network.</p>
+<button type="button" class="g-opt" data-why="q8-1">PC1's cable is unplugged</button>
+<p class="g-why" id="q8-1" role="status" hidden><b class="bad">Not quite.</b> PC1 received a message from R1, so its cable works.</p>
+<button type="button" class="g-opt" data-why="q8-2">PC3's default gateway is wrong</button>
+<p class="g-why" id="q8-2" role="status" hidden><b class="bad">Not quite.</b> That gives "Request timed out", because R1 can still deliver the ping.</p>
+<button type="button" class="g-opt" data-why="q8-3">SW1 has failed</button>
+<p class="g-why" id="q8-3" role="status" hidden><b class="bad">Not quite.</b> The message from R1 came through SW1, so SW1 works.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>9. You shut down G0/1 on R1. What changes in show ip route?</legend>
+<button type="button" class="g-opt" data-why="q9-0">Nothing changes</button>
+<p class="g-why" id="q9-0" role="status" hidden><b class="bad">Not quite.</b> A connected route needs its port to be up.</p>
+<button type="button" class="g-opt" data-why="q9-1" data-ok>Both 192.168.10.64/26 and 192.168.10.65/32 disappear</button>
+<p class="g-why" id="q9-1" role="status" hidden><b class="ok">Correct.</b> The C and L lines both depend on G0/1, so both are removed.</p>
+<button type="button" class="g-opt" data-why="q9-2">Only 192.168.10.65/32 disappears</button>
+<p class="g-why" id="q9-2" role="status" hidden><b class="bad">Not quite.</b> The connected network line (C) also depends on the port, so it goes too.</p>
+<button type="button" class="g-opt" data-why="q9-3">All routes disappear</button>
+<p class="g-why" id="q9-3" role="status" hidden><b class="bad">Not quite.</b> G0/0 is still up, so its two lines stay.</p>
+</fieldset>
+<fieldset class="g-q" data-multi>
+<legend>10. PC3 can ping 192.168.10.65 but can't ping PC1. Which causes can you rule out? Select all that apply.</legend>
+<button type="button" class="g-opt" data-why="q10-0" data-ok aria-pressed="false">The cable between PC3 and SW2</button>
+<p class="g-why" id="q10-0" role="status" hidden><b class="ok">Correct.</b> The ping to .65 used this cable, so it works.</p>
+<button type="button" class="g-opt" data-why="q10-1" data-ok aria-pressed="false">SW2 has failed</button>
+<p class="g-why" id="q10-1" role="status" hidden><b class="ok">Correct.</b> The ping to .65 passed through SW2, so it works.</p>
+<button type="button" class="g-opt" data-why="q10-2" data-ok aria-pressed="false">R1 G0/1 is shut down</button>
+<p class="g-why" id="q10-2" role="status" hidden><b class="ok">Correct.</b> R1 G0/1 is the port that replied, so it is on.</p>
+<button type="button" class="g-opt" data-why="q10-3" aria-pressed="false">PC3's default gateway is wrong</button>
+<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not a correct answer.</b> Pinging .65 is local and doesn't use the gateway, so this could still be the fault.</p>
+<button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
+</fieldset>
+    </div>
+    <div class="g-score">
+      <p id="g-score-text" role="status"></p>
+      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="learn.html">All guides</a></div>
+    </div>
+    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems, Inc. This is an independent study guide and is not endorsed by Cisco. The questions are original, not real exam questions.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261226-16"></script>
+<script src="js/guide-quiz.js?v=20261227-1"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
