@@ -1117,3 +1117,9 @@ p{
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+/* No hyphenation (Kamal prefers whole words) */
+p, .page-hero p.lead{
+  hyphens: none;
+  -webkit-hyphens: none;
+}
