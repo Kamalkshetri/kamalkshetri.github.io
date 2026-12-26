@@ -1082,3 +1082,6 @@ html[data-theme="dark"] .form-field select{ background: #121C27; color: #E8E2D4;
 .guide-steps li{ margin-bottom: 10px; }
 html[data-theme="dark"] .guide-btn{ background: #1A2634; color: #E8E2D4; }
 html[data-theme="dark"] .guide-btn.active{ background: var(--ochre); color: var(--ink); }
+
+/* Hidden elements must stay hidden even inside flex cards */
+[hidden]{ display: none !important; }
