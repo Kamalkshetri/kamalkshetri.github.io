@@ -444,3 +444,37 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+// AJAX form submit — stay on the page with an inline thank-you
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('form.ajax-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var original = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        if (!res.ok) throw new Error('submit failed');
+        var isComment = !!form.closest('.comment-box');
+        form.innerHTML = '<p class="form-note">' +
+          (isComment
+            ? 'Thank you! Your comment has been sent to Kamal.'
+            : 'Thank you! Your message has been sent. I will be in touch soon.') +
+          '</p>';
+      }).catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = original; }
+        var note = form.querySelector('.form-error');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'form-note form-error';
+          form.appendChild(note);
+        }
+        note.textContent = 'Sorry, that did not go through. Please try again, or email kamalkshetri45@gmail.com directly.';
+      });
+    });
+  });
+});
