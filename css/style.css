@@ -1034,3 +1034,18 @@ html[data-theme="dark"] .comment-box{ background: #141F2B; }
   padding-top: 14px;
 }
 .card-grid{ align-items: stretch; }
+
+/* Dark mode readability fixes */
+html[data-theme="dark"] .quick-link .k-title{ color: #F2ECDD; }
+html[data-theme="dark"] .quick-link:hover{ border-color: var(--ochre); }
+html[data-theme="dark"] .tag{ color: #E8E2D4; }
+html[data-theme="dark"] details summary{ color: #F2ECDD; }
+html[data-theme="dark"] .timeline-date{ color: var(--ochre-dark); }
+html[data-theme="dark"] .skill-label,
+html[data-theme="dark"] .field-label{ color: #E8E2D4; }
+html[data-theme="dark"] .form-field label{ color: var(--teal); }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{ color: rgba(232,226,212,.45); }
+html[data-theme="dark"] .btn-outline:hover{ background: var(--ochre); border-color: var(--ochre); color: var(--ink); }
+html[data-theme="dark"] .share-label{ color: var(--teal); }
+html[data-theme="dark"] hr{ border-color: var(--line) !important; }
