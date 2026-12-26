@@ -376,3 +376,71 @@ document.addEventListener('DOMContentLoaded', function () {
     }, true);
   });
 });
+
+// Dark mode toggle — choice saved in localStorage; first visit follows
+// the visitor's system preference (set before paint by the head script).
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  function sync() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = dark ? '&#9728;' : '&#9790;';
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.title = dark ? 'Light mode' : 'Dark mode';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#101820' : '#1B2A3A');
+  }
+  sync();
+  btn.addEventListener('click', function () {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+});
+
+// Share buttons — WhatsApp, Facebook, X, copy link, native share
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.share-bar').forEach(function (bar) {
+    var title = bar.getAttribute('data-share-title') || document.title;
+    var url = bar.getAttribute('data-share-url') || window.location.href;
+    var text = title + ' ' + url;
+    function addLink(label, href) {
+      var a = document.createElement('a');
+      a.className = 'share-btn'; a.textContent = label;
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      bar.appendChild(a);
+    }
+    addLink('WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(text));
+    addLink('Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url));
+    addLink('X', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url));
+    var copy = document.createElement('button');
+    copy.type = 'button'; copy.className = 'share-btn'; copy.textContent = 'Copy link';
+    copy.addEventListener('click', function () {
+      function done() {
+        copy.textContent = 'Copied!';
+        setTimeout(function () { copy.textContent = 'Copy link'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand('copy'); } catch (e) {}
+        ta.remove(); done();
+      }
+    });
+    bar.appendChild(copy);
+    if (navigator.share) {
+      var nativeBtn = document.createElement('button');
+      nativeBtn.type = 'button'; nativeBtn.className = 'share-btn';
+      nativeBtn.textContent = 'Share…';
+      nativeBtn.addEventListener('click', function () {
+        navigator.share({ title: title, text: title, url: url }).catch(function () {});
+      });
+      bar.appendChild(nativeBtn);
+    }
+  });
+});
