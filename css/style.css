@@ -1062,3 +1062,23 @@ html[data-theme="dark"] hr{ border-color: var(--line) !important; }
   color: var(--ink);
 }
 html[data-theme="dark"] .form-field select{ background: #121C27; color: #E8E2D4; }
+
+/* Free guides picker (Services page) */
+.guide-picker{
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+}
+.guide-btn{
+  font-family: var(--font-mono); font-size: .8rem;
+  padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bone); color: inherit;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.guide-btn:hover{ border-color: var(--ochre); transform: translateY(-2px); }
+.guide-btn.active{ background: var(--ochre); border-color: var(--ochre); color: var(--ink); font-weight: 600; }
+.guide-panel{ max-width: 820px; }
+.guide-steps{ margin: 16px 0 16px 20px; line-height: 1.75; }
+.guide-steps li{ margin-bottom: 10px; }
+html[data-theme="dark"] .guide-btn{ background: #1A2634; color: #E8E2D4; }
+html[data-theme="dark"] .guide-btn.active{ background: var(--ochre); color: var(--ink); }

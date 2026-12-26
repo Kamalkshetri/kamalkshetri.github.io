@@ -460,11 +460,11 @@ document.addEventListener('DOMContentLoaded', function () {
       }).then(function (res) {
         if (!res.ok) throw new Error('submit failed');
         var isComment = !!form.closest('.comment-box');
-        form.innerHTML = '<p class="form-note">' +
+        var msg = form.getAttribute('data-success') ||
           (isComment
             ? 'Thank you! Your comment has been sent to the author.'
-            : 'Thank you! Your message has been sent. I will be in touch soon.') +
-          '</p>';
+            : 'Thank you! Your message has been sent. I will be in touch soon.');
+        form.innerHTML = '<p class="form-note">' + msg + '</p>';
       }).catch(function () {
         if (btn) { btn.disabled = false; btn.textContent = original; }
         var note = form.querySelector('.form-error');
