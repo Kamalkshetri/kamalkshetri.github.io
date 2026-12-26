@@ -1123,3 +1123,13 @@ p, .page-hero p.lead{
   hyphens: none;
   -webkit-hyphens: none;
 }
+
+/* Linked names (external profiles) */
+a.ext-name{
+  color: var(--ochre);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+a.ext-name:hover{ color: var(--teal); }
+html[data-theme="dark"] a.ext-name{ color: #E3B341; }
+html[data-theme="dark"] a.ext-name:hover{ color: #7FC8BC; }
