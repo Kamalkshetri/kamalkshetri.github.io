@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var isComment = !!form.closest('.comment-box');
         form.innerHTML = '<p class="form-note">' +
           (isComment
-            ? 'Thank you! Your comment has been sent to Kamal.'
+            ? 'Thank you! Your comment has been sent to the author.'
             : 'Thank you! Your message has been sent. I will be in touch soon.') +
           '</p>';
       }).catch(function () {
