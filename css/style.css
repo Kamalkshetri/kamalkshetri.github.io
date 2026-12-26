@@ -1023,3 +1023,14 @@ html[data-theme="dark"] .comment-box{ background: #141F2B; }
   .comment-row{ grid-template-columns: 1fr; gap: 0; }
   .comment-box{ padding: 18px; }
 }
+
+/* Cards: even layout, link pinned to the bottom so no big empty gaps */
+.card{
+  display: flex;
+  flex-direction: column;
+}
+.card > a:last-child{
+  margin-top: auto;
+  padding-top: 14px;
+}
+.card-grid{ align-items: stretch; }
