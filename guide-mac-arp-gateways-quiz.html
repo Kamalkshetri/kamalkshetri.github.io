@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — MAC Addresses, ARP and Default Gateways — CCNA Study Guide | Kamal Mahatara</title>
+<meta name="description" content="Understand MAC addresses, ARP and default gateways in plain English. Includes a try-it-yourself task, common mistakes and a 10-question quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-mac-arp-gateways-quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="MAC Addresses, ARP and Default Gateways — Kamal Mahatara">
+<meta property="og:description" content="Understand MAC addresses, ARP and default gateways in plain English. Includes a try-it-yourself task, common mistakes and a 10-question quiz.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-mac-arp-gateways-quiz.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261227-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-1">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">CCNA Quiz</span>
+    <h1>Test Yourself</h1>
+    <p class="lead">Questions from the guide. Pick an answer to see if it is right and why.</p>
+    <p><a href="guide-mac-arp-gateways.html">← Back to the guide</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    <h2 id="quiz">Test yourself</h2>
+    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
+    <noscript><p class="g-tip">The quiz needs JavaScript enabled.</p></noscript>
+    <div data-quiz>
+    <h3>Questions for everyone</h3>
+<fieldset class="g-q">
+<legend>1. What does ARP find?</legend>
+<button type="button" class="g-opt" data-why="q1-0">The IP address for a website name</button>
+<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> That is the job of DNS (Domain Name System).</p>
+<button type="button" class="g-opt" data-why="q1-1">The fastest route to a server</button>
+<p class="g-why" id="q1-1" role="status" hidden><b class="bad">Not quite.</b> Routers choose routes. ARP only works on the local network.</p>
+<button type="button" class="g-opt" data-why="q1-2" data-ok>The MAC address for a local IP address</button>
+<p class="g-why" id="q1-2" role="status" hidden><b class="ok">Correct.</b> Your computer knows the IP address and uses ARP to ask for the matching MAC address.</p>
+<button type="button" class="g-opt" data-why="q1-3">A free IP address for your computer</button>
+<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> That is the job of DHCP (Dynamic Host Configuration Protocol).</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>2. Your laptop is 192.168.1.20/24. It prints to a printer at 192.168.1.50. Whose MAC address does it send to?</legend>
+<button type="button" class="g-opt" data-why="q2-0" data-ok>The printer's</button>
+<p class="g-why" id="q2-0" role="status" hidden><b class="ok">Correct.</b> Both devices are on 192.168.1.0/24, so the laptop sends straight to the printer.</p>
+<button type="button" class="g-opt" data-why="q2-1">The router's</button>
+<p class="g-why" id="q2-1" role="status" hidden><b class="bad">Not quite.</b> The router is only needed when the destination is on a different network.</p>
+<button type="button" class="g-opt" data-why="q2-2">The laptop's own</button>
+<p class="g-why" id="q2-2" role="status" hidden><b class="bad">Not quite.</b> That is the source MAC address. The question asks who receives the data.</p>
+<button type="button" class="g-opt" data-why="q2-3">The switch's</button>
+<p class="g-why" id="q2-3" role="status" hidden><b class="bad">Not quite.</b> The switch passes the data along, but it isn't the destination.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>3. The same laptop opens a website at 203.0.113.80. Whose MAC address does it send to?</legend>
+<button type="button" class="g-opt" data-why="q3-0">The website server's</button>
+<p class="g-why" id="q3-0" role="status" hidden><b class="bad">Not quite.</b> The laptop can't learn that MAC address, because ARP doesn't cross the router.</p>
+<button type="button" class="g-opt" data-why="q3-1">The switch's</button>
+<p class="g-why" id="q3-1" role="status" hidden><b class="bad">Not quite.</b> The switch only passes the data along inside your network.</p>
+<button type="button" class="g-opt" data-why="q3-2">Every device on the network</button>
+<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> Only the ARP request is sent to everyone. The website traffic goes to one device.</p>
+<button type="button" class="g-opt" data-why="q3-3" data-ok>The default gateway's</button>
+<p class="g-why" id="q3-3" role="status" hidden><b class="ok">Correct.</b> The website is on a different network, so the laptop hands the data to the router.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>4. You open a website, then run arp -a. What will you see?</legend>
+<button type="button" class="g-opt" data-why="q4-0">The website's IP and MAC address</button>
+<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> Devices outside your network never appear in your ARP table.</p>
+<button type="button" class="g-opt" data-why="q4-1" data-ok>Your router and other local devices</button>
+<p class="g-why" id="q4-1" role="status" hidden><b class="ok">Correct.</b> The table only holds devices on your own network that your computer has learned about.</p>
+<button type="button" class="g-opt" data-why="q4-2">A list of every website you visited</button>
+<p class="g-why" id="q4-2" role="status" hidden><b class="bad">Not quite.</b> The ARP table isn't a browsing history.</p>
+<button type="button" class="g-opt" data-why="q4-3">Always an empty table</button>
+<p class="g-why" id="q4-3" role="status" hidden><b class="bad">Not quite.</b> Your computer needed the router's MAC address to reach the website, so the router should be listed.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>5. Who hears an ARP request?</legend>
+<button type="button" class="g-opt" data-why="q5-0">Only the router</button>
+<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> The router hears it, but so do the other local devices.</p>
+<button type="button" class="g-opt" data-why="q5-1">Only the device being looked for</button>
+<p class="g-why" id="q5-1" role="status" hidden><b class="bad">Not quite.</b> Only that device replies, but everyone on the local network receives the question.</p>
+<button type="button" class="g-opt" data-why="q5-2" data-ok>Every device on the same local network</button>
+<p class="g-why" id="q5-2" role="status" hidden><b class="ok">Correct.</b> It is a broadcast, so every local device receives it and only the owner answers.</p>
+<button type="button" class="g-opt" data-why="q5-3">Every device on the internet</button>
+<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> Routers don't forward broadcasts, so it never leaves your network.</p>
+</fieldset>
+    <h3>Questions for CCNA students</h3>
+<fieldset class="g-q">
+<legend>6. PC-A (10.10.5.20/24) pings 10.10.5.90. PC-A's ARP table is empty. What does it send first?</legend>
+<button type="button" class="g-opt" data-why="q6-0">The ping, addressed to the router</button>
+<p class="g-why" id="q6-0" role="status" hidden><b class="bad">Not quite.</b> 10.10.5.90 is local, so the router isn't involved. The ping can't be sent before ARP finishes anyway.</p>
+<button type="button" class="g-opt" data-why="q6-1" data-ok>An ARP request for 10.10.5.90</button>
+<p class="g-why" id="q6-1" role="status" hidden><b class="ok">Correct.</b> PC-A needs the destination MAC address before it can build the frame for the ping.</p>
+<button type="button" class="g-opt" data-why="q6-2">An ARP request for the default gateway</button>
+<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> This would be right for a remote address, but 10.10.5.90 is on the same /24 network.</p>
+<button type="button" class="g-opt" data-why="q6-3">The ping, as a broadcast</button>
+<p class="g-why" id="q6-3" role="status" hidden><b class="bad">Not quite.</b> PC-A sends the ARP request as a broadcast. The ping is then sent to one MAC address.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>7. PC1 pings PC3 through router R1. PC1 is on G0/0 and PC3 is on G0/1. Which MAC addresses are in the frame that arrives at PC3?</legend>
+<button type="button" class="g-opt" data-why="q7-0">Source PC1, destination PC3</button>
+<p class="g-why" id="q7-0" role="status" hidden><b class="bad">Not quite.</b> PC1's MAC address was only used on the first link. R1 built a new frame.</p>
+<button type="button" class="g-opt" data-why="q7-1">Source R1 G0/0, destination PC3</button>
+<p class="g-why" id="q7-1" role="status" hidden><b class="bad">Not quite.</b> G0/0 faces PC1. The new frame leaves from G0/1.</p>
+<button type="button" class="g-opt" data-why="q7-2">Source PC1, destination R1 G0/1</button>
+<p class="g-why" id="q7-2" role="status" hidden><b class="bad">Not quite.</b> PC1's frame was sent to R1 G0/0, and it never reaches PC3's network.</p>
+<button type="button" class="g-opt" data-why="q7-3" data-ok>Source R1 G0/1, destination PC3</button>
+<p class="g-why" id="q7-3" role="status" hidden><b class="ok">Correct.</b> R1 sends the new frame from the interface facing PC3, straight to PC3.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>8. A packet crosses three routers, and NAT isn't used. What stays the same from start to finish?</legend>
+<button type="button" class="g-opt" data-why="q8-0" data-ok>Source and destination IP addresses</button>
+<p class="g-why" id="q8-0" role="status" hidden><b class="ok">Correct.</b> They identify the original sender and the final receiver.</p>
+<button type="button" class="g-opt" data-why="q8-1">Source and destination MAC addresses</button>
+<p class="g-why" id="q8-1" role="status" hidden><b class="bad">Not quite.</b> These are replaced on every link, because each network needs a new frame.</p>
+<button type="button" class="g-opt" data-why="q8-2">Destination IP address only</button>
+<p class="g-why" id="q8-2" role="status" hidden><b class="bad">Not quite.</b> The source IP address also stays the same, so that the receiver knows where to reply.</p>
+<button type="button" class="g-opt" data-why="q8-3">Source IP and source MAC addresses</button>
+<p class="g-why" id="q8-3" role="status" hidden><b class="bad">Not quite.</b> The source IP stays the same, but the source MAC becomes the MAC of each router interface that sends the frame.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>9. A host is 192.168.5.14/28 and wants to reach 192.168.5.20. Whose MAC address does it use as the destination?</legend>
+<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
+<button type="button" class="g-opt" data-why="q9-0">192.168.5.20's, because both start with 192.168.5</button>
+<p class="g-why" id="q9-0" role="status" hidden><b class="bad">Not quite.</b> That only works with /24. With /28 the blocks are 0, 16 and 32, so these are different networks.</p>
+<button type="button" class="g-opt" data-why="q9-1">The broadcast address FF-FF-FF-FF-FF-FF</button>
+<p class="g-why" id="q9-1" role="status" hidden><b class="bad">Not quite.</b> That is used for the ARP request, not for the data.</p>
+<button type="button" class="g-opt" data-why="q9-2" data-ok>The default gateway's, because they are on different networks</button>
+<p class="g-why" id="q9-2" role="status" hidden><b class="ok">Correct.</b> .14 is in the .0 network and .20 is in the .16 network, so the traffic must go through the router.</p>
+<button type="button" class="g-opt" data-why="q9-3">The switch's, because it joins both hosts</button>
+<p class="g-why" id="q9-3" role="status" hidden><b class="bad">Not quite.</b> A switch is never the destination for this traffic, and it can't move it between networks.</p>
+</fieldset>
+<fieldset class="g-q" data-multi>
+<legend>10. Which statements about a Layer 2 switch are true? Select all that apply.</legend>
+<button type="button" class="g-opt" data-why="q10-0" data-ok aria-pressed="false">It learns ports from source MAC addresses</button>
+<p class="g-why" id="q10-0" role="status" hidden><b class="ok">Correct.</b> It reads the source MAC address of each frame and remembers the port it arrived on.</p>
+<button type="button" class="g-opt" data-why="q10-1" aria-pressed="false">It rewrites the MAC addresses in each frame</button>
+<p class="g-why" id="q10-1" role="status" hidden><b class="bad">Not a correct answer.</b> Routers build new frames. A switch forwards the frame with its addresses unchanged.</p>
+<button type="button" class="g-opt" data-why="q10-2" data-ok aria-pressed="false">It floods an ARP request to the other ports in the VLAN</button>
+<p class="g-why" id="q10-2" role="status" hidden><b class="ok">Correct.</b> An ARP request is a broadcast, so it goes out of every port in the VLAN except the one it came in on.</p>
+<button type="button" class="g-opt" data-why="q10-3" aria-pressed="false">It checks each PC's default gateway before forwarding</button>
+<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not a correct answer.</b> The gateway is a setting inside the PC. The switch never sees or uses it.</p>
+<button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
+</fieldset>
+    </div>
+    <div class="g-score">
+      <p id="g-score-text" role="status"></p>
+      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="guide-network-lab.html">Next: Network Lab</a></div>
+    </div>
+    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems, Inc. This is an independent study guide and is not endorsed by Cisco. The questions are original, not real exam questions.</p>
+  </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261226-16"></script>
+<script src="js/guide-quiz.js?v=20261227-1"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Build and Fix a Two-Network Lab — CCNA Study Guide | Kamal Mahatara</title>
+<meta name="description" content="Build two networks and a router in Cisco Packet Tracer, test them, break them and fix them. Includes commands, common mistakes and a 10-question quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-network-lab-quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="Build and Fix a Two-Network Lab — Kamal Mahatara">
+<meta property="og:description" content="Build two networks and a router in Cisco Packet Tracer, test them, break them and fix them. Includes commands, common mistakes and a 10-question quiz.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-network-lab-quiz.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261227-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-1">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">CCNA Quiz</span>
+    <h1>Test Yourself</h1>
+    <p class="lead">Questions from the guide. Pick an answer to see if it is right and why.</p>
+    <p><a href="guide-network-lab.html">← Back to the guide</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    <h2 id="quiz">Test yourself</h2>
+    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
+    <noscript><p class="g-tip">The quiz needs JavaScript enabled.</p></noscript>
+    <div data-quiz>
+    <h3>Questions for everyone</h3>
+<fieldset class="g-q">
+<legend>1. You connect the cables, and the links to the router are red. Why?</legend>
+<button type="button" class="g-opt" data-why="q1-0">The router is broken</button>
+<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> This is normal for a new router, so nothing is broken.</p>
+<button type="button" class="g-opt" data-why="q1-1" data-ok>Router ports are switched off by default</button>
+<p class="g-why" id="q1-1" role="status" hidden><b class="ok">Correct.</b> You turn each one on with the command no shutdown.</p>
+<button type="button" class="g-opt" data-why="q1-2">The PCs have no IP addresses</button>
+<p class="g-why" id="q1-2" role="status" hidden><b class="bad">Not quite.</b> PC addresses don't affect the light on the router's cable.</p>
+<button type="button" class="g-opt" data-why="q1-3">The switches need to be configured first</button>
+<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> Switch ports are on by default, and this lab needs no switch settings.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>2. What should PC3's default gateway be?</legend>
+<button type="button" class="g-opt" data-why="q2-0">192.168.10.1</button>
+<p class="g-why" id="q2-0" role="status" hidden><b class="bad">Not quite.</b> That is the router port on the other network. PC3 needs the port on its own side.</p>
+<button type="button" class="g-opt" data-why="q2-1">192.168.10.70</button>
+<p class="g-why" id="q2-1" role="status" hidden><b class="bad">Not quite.</b> That is PC3's own address.</p>
+<button type="button" class="g-opt" data-why="q2-2">192.168.10.64</button>
+<p class="g-why" id="q2-2" role="status" hidden><b class="bad">Not quite.</b> That is the network address, so it can't be given to any device.</p>
+<button type="button" class="g-opt" data-why="q2-3" data-ok>192.168.10.65</button>
+<p class="g-why" id="q2-3" role="status" hidden><b class="ok">Correct.</b> This is R1 G0/1, the router port on PC3's own network.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>3. You are at the R1(config)# prompt. What must you type before ip address?</legend>
+<button type="button" class="g-opt" data-why="q3-0" data-ok>interface g0/0</button>
+<p class="g-why" id="q3-0" role="status" hidden><b class="ok">Correct.</b> You must choose a port first, so the router knows where to put the address.</p>
+<button type="button" class="g-opt" data-why="q3-1">no shutdown</button>
+<p class="g-why" id="q3-1" role="status" hidden><b class="bad">Not quite.</b> This also needs a port to be selected first. It turns the port on.</p>
+<button type="button" class="g-opt" data-why="q3-2">enable</button>
+<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> You already did this to reach the config prompt.</p>
+<button type="button" class="g-opt" data-why="q3-3">copy running-config startup-config</button>
+<p class="g-why" id="q3-3" role="status" hidden><b class="bad">Not quite.</b> This saves your work, and you do it at the end.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>4. Your first ping to PC3 shows one timeout, then three replies. What should you do?</legend>
+<button type="button" class="g-opt" data-why="q4-0">Replace the cable</button>
+<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> Three replies came back, so the cable works.</p>
+<button type="button" class="g-opt" data-why="q4-1">Change PC3's gateway</button>
+<p class="g-why" id="q4-1" role="status" hidden><b class="bad">Not quite.</b> If the gateway were wrong, no replies would come back at all.</p>
+<button type="button" class="g-opt" data-why="q4-2" data-ok>Run the ping again, as this is normal</button>
+<p class="g-why" id="q4-2" role="status" hidden><b class="ok">Correct.</b> The first ping can time out while ARP finds the MAC addresses. The second run should give four replies.</p>
+<button type="button" class="g-opt" data-why="q4-3">Restart the router</button>
+<p class="g-why" id="q4-3" role="status" hidden><b class="bad">Not quite.</b> The router is already passing traffic. A restart would also lose any unsaved settings.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>5. Which command saves the router's settings?</legend>
+<button type="button" class="g-opt" data-why="q5-0">end</button>
+<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> This leaves configuration mode without saving.</p>
+<button type="button" class="g-opt" data-why="q5-1" data-ok>copy running-config startup-config</button>
+<p class="g-why" id="q5-1" role="status" hidden><b class="ok">Correct.</b> It copies the current settings to the file the router loads when it starts.</p>
+<button type="button" class="g-opt" data-why="q5-2">copy startup-config running-config</button>
+<p class="g-why" id="q5-2" role="status" hidden><b class="bad">Not quite.</b> This is the wrong way round. It loads the saved settings into the running ones.</p>
+<button type="button" class="g-opt" data-why="q5-3">show running-config</button>
+<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> This only displays the settings.</p>
+</fieldset>
+    <h3>Questions for CCNA students</h3>
+<fieldset class="g-q">
+<legend>6. PC1 pings a device and gets TTL=127. The device started at 128. What does this tell you?</legend>
+<button type="button" class="g-opt" data-why="q6-0">The reply crossed one switch</button>
+<p class="g-why" id="q6-0" role="status" hidden><b class="bad">Not quite.</b> Switches don't change the TTL.</p>
+<button type="button" class="g-opt" data-why="q6-1">One reply was lost</button>
+<p class="g-why" id="q6-1" role="status" hidden><b class="bad">Not quite.</b> Lost replies are shown in the ping summary, not in the TTL.</p>
+<button type="button" class="g-opt" data-why="q6-2">The reply took 127 milliseconds</button>
+<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> The time is shown separately, as time=. TTL counts routers.</p>
+<button type="button" class="g-opt" data-why="q6-3" data-ok>The reply crossed one router</button>
+<p class="g-why" id="q6-3" role="status" hidden><b class="ok">Correct.</b> Each router takes 1 off the TTL: 128 − 1 = 127.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>7. PC3's gateway is wrongly set to 192.168.10.67. PC1 pings PC3. How far does the ping get?</legend>
+<button type="button" class="g-opt" data-why="q7-0">It stops at R1</button>
+<p class="g-why" id="q7-0" role="status" hidden><b class="bad">Not quite.</b> R1 is connected to PC3's network, so it forwards the ping.</p>
+<button type="button" class="g-opt" data-why="q7-1">It stops at SW2</button>
+<p class="g-why" id="q7-1" role="status" hidden><b class="bad">Not quite.</b> SW2 forwards by MAC address. It doesn't know what gateway PC3 uses.</p>
+<button type="button" class="g-opt" data-why="q7-2" data-ok>It reaches PC3, but the reply can't get back</button>
+<p class="g-why" id="q7-2" role="status" hidden><b class="ok">Correct.</b> PC3 gets the ping. To reply to another network it needs its gateway, and nothing answers at .67.</p>
+<button type="button" class="g-opt" data-why="q7-3">It never leaves PC1</button>
+<p class="g-why" id="q7-3" role="status" hidden><b class="bad">Not quite.</b> PC1's own settings are correct, so the ping leaves normally.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>8. PC1 pings PC3 and sees "Reply from 192.168.10.1: Destination host unreachable". What is the most likely cause?</legend>
+<button type="button" class="g-opt" data-why="q8-0" data-ok>R1 has no route to PC3's network, because G0/1 is down</button>
+<p class="g-why" id="q8-0" role="status" hidden><b class="ok">Correct.</b> The message comes from R1 itself. It is telling PC1 that it has no way to reach that network.</p>
+<button type="button" class="g-opt" data-why="q8-1">PC1's cable is unplugged</button>
+<p class="g-why" id="q8-1" role="status" hidden><b class="bad">Not quite.</b> PC1 received a message from R1, so its cable works.</p>
+<button type="button" class="g-opt" data-why="q8-2">PC3's default gateway is wrong</button>
+<p class="g-why" id="q8-2" role="status" hidden><b class="bad">Not quite.</b> That gives "Request timed out", because R1 can still deliver the ping.</p>
+<button type="button" class="g-opt" data-why="q8-3">SW1 has failed</button>
+<p class="g-why" id="q8-3" role="status" hidden><b class="bad">Not quite.</b> The message from R1 came through SW1, so SW1 works.</p>
+</fieldset>
+<fieldset class="g-q">
+<legend>9. You shut down G0/1 on R1. What changes in show ip route?</legend>
+<button type="button" class="g-opt" data-why="q9-0">Nothing changes</button>
+<p class="g-why" id="q9-0" role="status" hidden><b class="bad">Not quite.</b> A connected route needs its port to be up.</p>
+<button type="button" class="g-opt" data-why="q9-1" data-ok>Both 192.168.10.64/26 and 192.168.10.65/32 disappear</button>
+<p class="g-why" id="q9-1" role="status" hidden><b class="ok">Correct.</b> The C and L lines both depend on G0/1, so both are removed.</p>
+<button type="button" class="g-opt" data-why="q9-2">Only 192.168.10.65/32 disappears</button>
+<p class="g-why" id="q9-2" role="status" hidden><b class="bad">Not quite.</b> The connected network line (C) also depends on the port, so it goes too.</p>
+<button type="button" class="g-opt" data-why="q9-3">All routes disappear</button>
+<p class="g-why" id="q9-3" role="status" hidden><b class="bad">Not quite.</b> G0/0 is still up, so its two lines stay.</p>
+</fieldset>
+<fieldset class="g-q" data-multi>
+<legend>10. PC3 can ping 192.168.10.65 but can't ping PC1. Which causes can you rule out? Select all that apply.</legend>
+<button type="button" class="g-opt" data-why="q10-0" data-ok aria-pressed="false">The cable between PC3 and SW2</button>
+<p class="g-why" id="q10-0" role="status" hidden><b class="ok">Correct.</b> The ping to .65 used this cable, so it works.</p>
+<button type="button" class="g-opt" data-why="q10-1" data-ok aria-pressed="false">SW2 has failed</button>
+<p class="g-why" id="q10-1" role="status" hidden><b class="ok">Correct.</b> The ping to .65 passed through SW2, so it works.</p>
+<button type="button" class="g-opt" data-why="q10-2" data-ok aria-pressed="false">R1 G0/1 is shut down</button>
+<p class="g-why" id="q10-2" role="status" hidden><b class="ok">Correct.</b> R1 G0/1 is the port that replied, so it is on.</p>
+<button type="button" class="g-opt" data-why="q10-3" aria-pressed="false">PC3's default gateway is wrong</button>
+<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not a correct answer.</b> Pinging .65 is local and doesn't use the gateway, so this could still be the fault.</p>
+<button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
+</fieldset>
+    </div>
+    <div class="g-score">
+      <p id="g-score-text" role="status"></p>
+      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="learn.html">All guides</a></div>
+    </div>
+    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems, Inc. This is an independent study guide and is not endorsed by Cisco. The questions are original, not real exam questions.</p>
+  </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261226-16"></script>
+<script src="js/guide-quiz.js?v=20261227-1"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

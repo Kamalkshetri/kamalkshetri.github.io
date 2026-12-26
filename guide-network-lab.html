@@ -72,7 +72,7 @@
     <h1>Build and Fix a Two-Network Lab</h1>
     <p class="lead">Connect two networks with a router in Cisco Packet Tracer, then break it on purpose and fix it.</p>
     <p class="g-meta">About 60 min · Beginner to CCNA · CCNA v2.0 topics 1.3 and 2.4</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#quiz">Go to the quiz</a><a class="btn btn-outline" href="downloads/network-lab-guide.pdf" download>Download PDF</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-network-lab-quiz.html">Go to the quiz</a></div>
   </div>
 </section>
 
@@ -82,7 +82,7 @@
       <h2>What you will learn</h2>
       <ul><li>Build a small network in Packet Tracer</li><li>Set IP addresses on a router and on PCs</li><li>Test with ping and read the results</li><li>Find a fault by ruling things out</li></ul>
     </div>
-    <nav class="g-jump" aria-label="On this page"><a href="#simple">The steps</a><a href="#ccna">For CCNA students</a><a href="#mistakes">Common mistakes</a><a href="#quiz">Quiz</a></nav>
+    <nav class="g-jump" aria-label="On this page"><a href="#simple">The steps</a><a href="#ccna">For CCNA students</a><a href="#mistakes">Common mistakes</a><a href="guide-network-lab-quiz.html">Quiz</a></nav>
 
     <h2 id="simple">The steps</h2>
 <h3 id="what-you-will-build">What you will build</h3>
@@ -145,131 +145,7 @@ L   192.168.10.65/32 is directly connected, GigabitEthernet0/1</code></pre><p>(S
 <details class="g-mistake"><summary>Treating the first timeout as a fault</summary><p><strong>Why it's wrong:</strong> The first ping often times out while ARP (Address Resolution Protocol) finds the MAC addresses.</p><p><strong>Do this instead:</strong> Run the same ping again. If the second one works, nothing is broken.</p></details>
 <details class="g-mistake"><summary>Closing without saving</summary><p><strong>Why it's wrong:</strong> The router loses unsaved settings when it restarts.</p><p><strong>Do this instead:</strong> Run <code>copy running-config startup-config</code>, then save the Packet Tracer file too.</p></details>
 
-    <h2 id="quiz">Test yourself</h2>
-    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
-    <noscript><p class="g-tip">The quiz needs JavaScript. The <a href="downloads/network-lab-guide.pdf">PDF version</a> has the same questions with an answer key.</p></noscript>
-    <div data-quiz>
-    <h3>Questions for everyone</h3>
-<fieldset class="g-q">
-<legend>1. You connect the cables, and the links to the router are red. Why?</legend>
-<button type="button" class="g-opt" data-why="q1-0">The router is broken</button>
-<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> This is normal for a new router, so nothing is broken.</p>
-<button type="button" class="g-opt" data-why="q1-1" data-ok>Router ports are switched off by default</button>
-<p class="g-why" id="q1-1" role="status" hidden><b class="ok">Correct.</b> You turn each one on with the command no shutdown.</p>
-<button type="button" class="g-opt" data-why="q1-2">The PCs have no IP addresses</button>
-<p class="g-why" id="q1-2" role="status" hidden><b class="bad">Not quite.</b> PC addresses don't affect the light on the router's cable.</p>
-<button type="button" class="g-opt" data-why="q1-3">The switches need to be configured first</button>
-<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> Switch ports are on by default, and this lab needs no switch settings.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>2. What should PC3's default gateway be?</legend>
-<button type="button" class="g-opt" data-why="q2-0">192.168.10.1</button>
-<p class="g-why" id="q2-0" role="status" hidden><b class="bad">Not quite.</b> That is the router port on the other network. PC3 needs the port on its own side.</p>
-<button type="button" class="g-opt" data-why="q2-1">192.168.10.70</button>
-<p class="g-why" id="q2-1" role="status" hidden><b class="bad">Not quite.</b> That is PC3's own address.</p>
-<button type="button" class="g-opt" data-why="q2-2">192.168.10.64</button>
-<p class="g-why" id="q2-2" role="status" hidden><b class="bad">Not quite.</b> That is the network address, so it can't be given to any device.</p>
-<button type="button" class="g-opt" data-why="q2-3" data-ok>192.168.10.65</button>
-<p class="g-why" id="q2-3" role="status" hidden><b class="ok">Correct.</b> This is R1 G0/1, the router port on PC3's own network.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>3. You are at the R1(config)# prompt. What must you type before ip address?</legend>
-<button type="button" class="g-opt" data-why="q3-0" data-ok>interface g0/0</button>
-<p class="g-why" id="q3-0" role="status" hidden><b class="ok">Correct.</b> You must choose a port first, so the router knows where to put the address.</p>
-<button type="button" class="g-opt" data-why="q3-1">no shutdown</button>
-<p class="g-why" id="q3-1" role="status" hidden><b class="bad">Not quite.</b> This also needs a port to be selected first. It turns the port on.</p>
-<button type="button" class="g-opt" data-why="q3-2">enable</button>
-<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> You already did this to reach the config prompt.</p>
-<button type="button" class="g-opt" data-why="q3-3">copy running-config startup-config</button>
-<p class="g-why" id="q3-3" role="status" hidden><b class="bad">Not quite.</b> This saves your work, and you do it at the end.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>4. Your first ping to PC3 shows one timeout, then three replies. What should you do?</legend>
-<button type="button" class="g-opt" data-why="q4-0">Replace the cable</button>
-<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> Three replies came back, so the cable works.</p>
-<button type="button" class="g-opt" data-why="q4-1">Change PC3's gateway</button>
-<p class="g-why" id="q4-1" role="status" hidden><b class="bad">Not quite.</b> If the gateway were wrong, no replies would come back at all.</p>
-<button type="button" class="g-opt" data-why="q4-2" data-ok>Run the ping again, as this is normal</button>
-<p class="g-why" id="q4-2" role="status" hidden><b class="ok">Correct.</b> The first ping can time out while ARP finds the MAC addresses. The second run should give four replies.</p>
-<button type="button" class="g-opt" data-why="q4-3">Restart the router</button>
-<p class="g-why" id="q4-3" role="status" hidden><b class="bad">Not quite.</b> The router is already passing traffic. A restart would also lose any unsaved settings.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>5. Which command saves the router's settings?</legend>
-<button type="button" class="g-opt" data-why="q5-0">end</button>
-<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> This leaves configuration mode without saving.</p>
-<button type="button" class="g-opt" data-why="q5-1" data-ok>copy running-config startup-config</button>
-<p class="g-why" id="q5-1" role="status" hidden><b class="ok">Correct.</b> It copies the current settings to the file the router loads when it starts.</p>
-<button type="button" class="g-opt" data-why="q5-2">copy startup-config running-config</button>
-<p class="g-why" id="q5-2" role="status" hidden><b class="bad">Not quite.</b> This is the wrong way round. It loads the saved settings into the running ones.</p>
-<button type="button" class="g-opt" data-why="q5-3">show running-config</button>
-<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> This only displays the settings.</p>
-</fieldset>
-    <h3>Questions for CCNA students</h3>
-<fieldset class="g-q">
-<legend>6. PC1 pings a device and gets TTL=127. The device started at 128. What does this tell you?</legend>
-<button type="button" class="g-opt" data-why="q6-0">The reply crossed one switch</button>
-<p class="g-why" id="q6-0" role="status" hidden><b class="bad">Not quite.</b> Switches don't change the TTL.</p>
-<button type="button" class="g-opt" data-why="q6-1">One reply was lost</button>
-<p class="g-why" id="q6-1" role="status" hidden><b class="bad">Not quite.</b> Lost replies are shown in the ping summary, not in the TTL.</p>
-<button type="button" class="g-opt" data-why="q6-2">The reply took 127 milliseconds</button>
-<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> The time is shown separately, as time=. TTL counts routers.</p>
-<button type="button" class="g-opt" data-why="q6-3" data-ok>The reply crossed one router</button>
-<p class="g-why" id="q6-3" role="status" hidden><b class="ok">Correct.</b> Each router takes 1 off the TTL: 128 − 1 = 127.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>7. PC3's gateway is wrongly set to 192.168.10.67. PC1 pings PC3. How far does the ping get?</legend>
-<button type="button" class="g-opt" data-why="q7-0">It stops at R1</button>
-<p class="g-why" id="q7-0" role="status" hidden><b class="bad">Not quite.</b> R1 is connected to PC3's network, so it forwards the ping.</p>
-<button type="button" class="g-opt" data-why="q7-1">It stops at SW2</button>
-<p class="g-why" id="q7-1" role="status" hidden><b class="bad">Not quite.</b> SW2 forwards by MAC address. It doesn't know what gateway PC3 uses.</p>
-<button type="button" class="g-opt" data-why="q7-2" data-ok>It reaches PC3, but the reply can't get back</button>
-<p class="g-why" id="q7-2" role="status" hidden><b class="ok">Correct.</b> PC3 gets the ping. To reply to another network it needs its gateway, and nothing answers at .67.</p>
-<button type="button" class="g-opt" data-why="q7-3">It never leaves PC1</button>
-<p class="g-why" id="q7-3" role="status" hidden><b class="bad">Not quite.</b> PC1's own settings are correct, so the ping leaves normally.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>8. PC1 pings PC3 and sees "Reply from 192.168.10.1: Destination host unreachable". What is the most likely cause?</legend>
-<button type="button" class="g-opt" data-why="q8-0" data-ok>R1 has no route to PC3's network, because G0/1 is down</button>
-<p class="g-why" id="q8-0" role="status" hidden><b class="ok">Correct.</b> The message comes from R1 itself. It is telling PC1 that it has no way to reach that network.</p>
-<button type="button" class="g-opt" data-why="q8-1">PC1's cable is unplugged</button>
-<p class="g-why" id="q8-1" role="status" hidden><b class="bad">Not quite.</b> PC1 received a message from R1, so its cable works.</p>
-<button type="button" class="g-opt" data-why="q8-2">PC3's default gateway is wrong</button>
-<p class="g-why" id="q8-2" role="status" hidden><b class="bad">Not quite.</b> That gives "Request timed out", because R1 can still deliver the ping.</p>
-<button type="button" class="g-opt" data-why="q8-3">SW1 has failed</button>
-<p class="g-why" id="q8-3" role="status" hidden><b class="bad">Not quite.</b> The message from R1 came through SW1, so SW1 works.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>9. You shut down G0/1 on R1. What changes in show ip route?</legend>
-<button type="button" class="g-opt" data-why="q9-0">Nothing changes</button>
-<p class="g-why" id="q9-0" role="status" hidden><b class="bad">Not quite.</b> A connected route needs its port to be up.</p>
-<button type="button" class="g-opt" data-why="q9-1" data-ok>Both 192.168.10.64/26 and 192.168.10.65/32 disappear</button>
-<p class="g-why" id="q9-1" role="status" hidden><b class="ok">Correct.</b> The C and L lines both depend on G0/1, so both are removed.</p>
-<button type="button" class="g-opt" data-why="q9-2">Only 192.168.10.65/32 disappears</button>
-<p class="g-why" id="q9-2" role="status" hidden><b class="bad">Not quite.</b> The connected network line (C) also depends on the port, so it goes too.</p>
-<button type="button" class="g-opt" data-why="q9-3">All routes disappear</button>
-<p class="g-why" id="q9-3" role="status" hidden><b class="bad">Not quite.</b> G0/0 is still up, so its two lines stay.</p>
-</fieldset>
-<fieldset class="g-q" data-multi>
-<legend>10. PC3 can ping 192.168.10.65 but can't ping PC1. Which causes can you rule out? Select all that apply.</legend>
-<button type="button" class="g-opt" data-why="q10-0" data-ok aria-pressed="false">The cable between PC3 and SW2</button>
-<p class="g-why" id="q10-0" role="status" hidden><b class="ok">Correct.</b> The ping to .65 used this cable, so it works.</p>
-<button type="button" class="g-opt" data-why="q10-1" data-ok aria-pressed="false">SW2 has failed</button>
-<p class="g-why" id="q10-1" role="status" hidden><b class="ok">Correct.</b> The ping to .65 passed through SW2, so it works.</p>
-<button type="button" class="g-opt" data-why="q10-2" data-ok aria-pressed="false">R1 G0/1 is shut down</button>
-<p class="g-why" id="q10-2" role="status" hidden><b class="ok">Correct.</b> R1 G0/1 is the port that replied, so it is on.</p>
-<button type="button" class="g-opt" data-why="q10-3" aria-pressed="false">PC3's default gateway is wrong</button>
-<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not a correct answer.</b> Pinging .65 is local and doesn't use the gateway, so this could still be the fault.</p>
-<button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
-</fieldset>
-    </div>
-    <div class="g-score">
-      <p id="g-score-text" role="status"></p>
-      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="learn.html">All guides</a></div>
-    </div>
-    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems, Inc. This is an independent study guide and is not endorsed by Cisco. The questions are original, not real exam questions.</p>
-  </div>
-</section>
+    </section>
 
 <footer class="site-footer">
   <div class="container">
