@@ -1085,3 +1085,28 @@ html[data-theme="dark"] .guide-btn.active{ background: var(--ochre); color: var(
 
 /* Hidden elements must stay hidden even inside flex cards */
 [hidden]{ display: none !important; }
+
+/* Uniform justified paragraphs */
+p{
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+/* Comfortable reading measure for long-form text */
+.section .container > .card{
+  max-width: 840px;
+  margin-inline: auto;
+}
+.section .container > p{
+  max-width: 75ch;
+}
+/* Keep short UI text natural */
+.footer-grid p,
+.passport p,
+.form-note,
+.guide-panel .small{
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
