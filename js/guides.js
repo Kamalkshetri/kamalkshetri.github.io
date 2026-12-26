@@ -127,8 +127,7 @@
       b.addEventListener('click', function () { show(b.getAttribute('data-guide'), true); });
     });
 
-    // Open the first guide by default so the section is never empty.
-    show('microsoft-365', false);
+    // Panel stays hidden until the visitor actually clicks a topic.
   }
 
   if (document.readyState === 'loading') {
