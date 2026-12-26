@@ -72,7 +72,7 @@
     <h1>Subnet Masks and Subnetting</h1>
     <p class="lead">Work out any network, broadcast address and host range with one four-step method.</p>
     <p class="g-meta">About 25 min · Beginner to CCNA · CCNA v2.0 topic 1.3</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#quiz">Go to the quiz</a><a class="btn btn-outline" href="downloads/subnetting-guide.pdf" download>Download PDF</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-subnetting-quiz.html">Go to the quiz</a></div>
   </div>
 </section>
 
@@ -82,7 +82,7 @@
       <h2>What you will learn</h2>
       <ul><li>Explain what a subnet mask does</li><li>Turn a prefix such as /26 into a mask</li><li>Find the network, broadcast and usable addresses</li><li>Work with masks in the third octet</li></ul>
     </div>
-    <nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#ccna">For CCNA students</a><a href="#mistakes">Common mistakes</a><a href="#quiz">Quiz</a></nav>
+    <nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#ccna">For CCNA students</a><a href="#mistakes">Common mistakes</a><a href="guide-subnetting-quiz.html">Quiz</a></nav>
 
     <h2 id="simple">The simple version</h2>
 <h3 id="what-a-subnet-mask-does">What a subnet mask does</h3>
@@ -133,139 +133,7 @@ AND = 01000000  = 64</code></pre><p>Mask bits must be continuous 1s from the lef
 <details class="g-mistake"><summary>Forgetting to subtract 2</summary><p><strong>Why it's wrong:</strong> A /28 has 16 addresses, but only 14 can be given to devices.</p><p><strong>Do this instead:</strong> Ask whether the question wants total addresses or usable hosts.</p></details>
 <details class="g-mistake"><summary>Accepting 255.255.255.250 as a mask</summary><p><strong>Why it's wrong:</strong> 250 in binary is 11111010. The 1s are broken by a 0, so it is not a valid mask.</p><p><strong>Do this instead:</strong> Learn the nine valid values: 0, 128, 192, 224, 240, 248, 252, 254 and 255.</p></details>
 
-    <h2 id="quiz">Test yourself</h2>
-    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
-    <noscript><p class="g-tip">The quiz needs JavaScript. The <a href="downloads/subnetting-guide.pdf">PDF version</a> has the same questions with an answer key.</p></noscript>
-    <div data-quiz>
-    <h3>Questions for everyone</h3>
-<fieldset class="g-q">
-<legend>1. What does a subnet mask tell a device?</legend>
-<button type="button" class="g-opt" data-why="q1-0">How fast the network is</button>
-<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> Speed depends on the cable, Wi-Fi and equipment. The mask has nothing to do with it.</p>
-<button type="button" class="g-opt" data-why="q1-1" data-ok>Which part of the IP address is the network and which part is the host</button>
-<p class="g-why" id="q1-1" role="status" hidden><b class="ok">Correct.</b> The mask marks where the "street" ends and the "house number" begins.</p>
-<button type="button" class="g-opt" data-why="q1-2">Which website the device is allowed to open</button>
-<p class="g-why" id="q1-2" role="status" hidden><b class="bad">Not quite.</b> That is the job of a firewall or web filter.</p>
-<button type="button" class="g-opt" data-why="q1-3">The address of the router</button>
-<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> That is the default gateway, which is a separate setting.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>2. Which subnet mask matches /27?</legend>
-<button type="button" class="g-opt" data-why="q2-0">255.255.255.192</button>
-<p class="g-why" id="q2-0" role="status" hidden><b class="bad">Not quite.</b> That is /26. It has two 1s in the last octet: 128 + 64 = 192.</p>
-<button type="button" class="g-opt" data-why="q2-1">255.255.255.240</button>
-<p class="g-why" id="q2-1" role="status" hidden><b class="bad">Not quite.</b> That is /28. It has four 1s in the last octet: 128 + 64 + 32 + 16 = 240.</p>
-<button type="button" class="g-opt" data-why="q2-2" data-ok>255.255.255.224</button>
-<p class="g-why" id="q2-2" role="status" hidden><b class="ok">Correct.</b> 27 − 24 = 3 ones in the last octet, and 128 + 64 + 32 = 224.</p>
-<button type="button" class="g-opt" data-why="q2-3">255.255.255.227</button>
-<p class="g-why" id="q2-3" role="status" hidden><b class="bad">Not quite.</b> 227 is 11100011 in binary. The 1s are not continuous, so it can't be a mask.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>3. The mask is 255.255.255.240. What is the block size?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q3-0" data-ok>16</button>
-<p class="g-why" id="q3-0" role="status" hidden><b class="ok">Correct.</b> 256 − 240 = 16.</p>
-<button type="button" class="g-opt" data-why="q3-1">14</button>
-<p class="g-why" id="q3-1" role="status" hidden><b class="bad">Not quite.</b> 14 is the number of usable hosts. The block size counts every address, including the network and broadcast.</p>
-<button type="button" class="g-opt" data-why="q3-2">15</button>
-<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> This is a subtraction slip. 256 − 240 = 16, and a block size is always a power of 2.</p>
-<button type="button" class="g-opt" data-why="q3-3">32</button>
-<p class="g-why" id="q3-3" role="status" hidden><b class="bad">Not quite.</b> 32 is the block size for 255.255.255.224.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>4. What is the broadcast address for 192.168.1.50/26?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q4-0">192.168.1.255</button>
-<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> That would be right for /24. With /26 the block size is 64, so the network ends much earlier.</p>
-<button type="button" class="g-opt" data-why="q4-1">192.168.1.64</button>
-<p class="g-why" id="q4-1" role="status" hidden><b class="bad">Not quite.</b> That is the next network address. The broadcast is one before it.</p>
-<button type="button" class="g-opt" data-why="q4-2">192.168.1.62</button>
-<p class="g-why" id="q4-2" role="status" hidden><b class="bad">Not quite.</b> That is the last usable host, one before the broadcast.</p>
-<button type="button" class="g-opt" data-why="q4-3" data-ok>192.168.1.63</button>
-<p class="g-why" id="q4-3" role="status" hidden><b class="ok">Correct.</b> The block size is 64, so .50 is in the .0 network. The next network starts at .64, and one less is .63.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>5. The network is 192.168.5.0/25. Which address can you give to a computer?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q5-0">192.168.5.0</button>
-<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> This is the network address, so it is reserved.</p>
-<button type="button" class="g-opt" data-why="q5-1">192.168.5.127</button>
-<p class="g-why" id="q5-1" role="status" hidden><b class="bad">Not quite.</b> This is the broadcast address. The next network starts at .128.</p>
-<button type="button" class="g-opt" data-why="q5-2" data-ok>192.168.5.100</button>
-<p class="g-why" id="q5-2" role="status" hidden><b class="ok">Correct.</b> The usable range is .1 to .126, and .100 is inside it.</p>
-<button type="button" class="g-opt" data-why="q5-3">192.168.5.130</button>
-<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> This address belongs to the next network, 192.168.5.128/25.</p>
-</fieldset>
-    <h3>Questions for CCNA students</h3>
-<fieldset class="g-q">
-<legend>6. What is the usable host range for 10.1.1.200/28?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q6-0" data-ok>10.1.1.193 to 10.1.1.206</button>
-<p class="g-why" id="q6-0" role="status" hidden><b class="ok">Correct.</b> The block size is 16. 200 is between 192 and 208, so the network is .192 and the broadcast is .207.</p>
-<button type="button" class="g-opt" data-why="q6-1">10.1.1.192 to 10.1.1.207</button>
-<p class="g-why" id="q6-1" role="status" hidden><b class="bad">Not quite.</b> This includes the network address (.192) and the broadcast address (.207), which are both reserved.</p>
-<button type="button" class="g-opt" data-why="q6-2">10.1.1.201 to 10.1.1.214</button>
-<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> This starts from the address in the question. Always start from the network address.</p>
-<button type="button" class="g-opt" data-why="q6-3">10.1.1.193 to 10.1.1.222</button>
-<p class="g-why" id="q6-3" role="status" hidden><b class="bad">Not quite.</b> This uses a block size of 32 for the end of the range. /28 has a block size of 16.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>7. What is the broadcast address for 172.16.37.10/21?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q7-0">172.16.37.255</button>
-<p class="g-why" id="q7-0" role="status" hidden><b class="bad">Not quite.</b> This keeps the 37 from the question. The mask changes in the third octet, so the network covers 32 to 39.</p>
-<button type="button" class="g-opt" data-why="q7-1">172.16.40.0</button>
-<p class="g-why" id="q7-1" role="status" hidden><b class="bad">Not quite.</b> This is the next network. Go back one address to get the broadcast.</p>
-<button type="button" class="g-opt" data-why="q7-2">172.16.47.255</button>
-<p class="g-why" id="q7-2" role="status" hidden><b class="bad">Not quite.</b> This uses a block size of 16, which is /20. For /21 it is 256 − 248 = 8.</p>
-<button type="button" class="g-opt" data-why="q7-3" data-ok>172.16.39.255</button>
-<p class="g-why" id="q7-3" role="status" hidden><b class="ok">Correct.</b> The block size is 8, so 37 is in the network starting at 32. The next network is 172.16.40.0, and one address before it is 172.16.39.255.</p>
-</fieldset>
-<fieldset class="g-q" data-multi>
-<legend>8. Which of these are network addresses? Select all that apply.</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q8-0" data-ok aria-pressed="false">192.168.4.96/27</button>
-<p class="g-why" id="q8-0" role="status" hidden><b class="ok">Correct.</b> 96 ÷ 32 = 3, a whole number, so this is a network address.</p>
-<button type="button" class="g-opt" data-why="q8-1" aria-pressed="false">10.5.5.72/28</button>
-<p class="g-why" id="q8-1" role="status" hidden><b class="bad">Not a correct answer.</b> 72 ÷ 16 = 4.5, so this is a usable host inside the 10.5.5.64 network.</p>
-<button type="button" class="g-opt" data-why="q8-2" data-ok aria-pressed="false">172.16.8.192/26</button>
-<p class="g-why" id="q8-2" role="status" hidden><b class="ok">Correct.</b> 192 ÷ 64 = 3, a whole number, so this is a network address.</p>
-<button type="button" class="g-opt" data-why="q8-3" data-ok aria-pressed="false">192.168.9.128/26</button>
-<p class="g-why" id="q8-3" role="status" hidden><b class="ok">Correct.</b> 128 ÷ 64 = 2, a whole number, so this is a network address.</p>
-<button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
-</fieldset>
-<fieldset class="g-q">
-<legend>9. An office needs one subnet for 50 computers and one router interface. Which prefix wastes the fewest addresses?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q9-0">/25</button>
-<p class="g-why" id="q9-0" role="status" hidden><b class="bad">Not quite.</b> It works, with 126 usable addresses, but it wastes far more than needed.</p>
-<button type="button" class="g-opt" data-why="q9-1" data-ok>/26</button>
-<p class="g-why" id="q9-1" role="status" hidden><b class="ok">Correct.</b> You need 51 addresses, and /26 gives 62. The next size down is too small.</p>
-<button type="button" class="g-opt" data-why="q9-2">/27</button>
-<p class="g-why" id="q9-2" role="status" hidden><b class="bad">Not quite.</b> It has only 30 usable addresses, so it can't hold 51 devices.</p>
-<button type="button" class="g-opt" data-why="q9-3">/28</button>
-<p class="g-why" id="q9-3" role="status" hidden><b class="bad">Not quite.</b> It has only 14 usable addresses, so it can't hold 51 devices.</p>
-</fieldset>
-<fieldset class="g-q">
-<legend>10. A computer has the address 192.168.5.14/28. Is 192.168.5.20 on the same network?</legend>
-<label class="g-work">Your working (optional, not saved)<textarea rows="2" spellcheck="false"></textarea></label>
-<button type="button" class="g-opt" data-why="q10-0">Yes, because both start with 192.168.5</button>
-<p class="g-why" id="q10-0" role="status" hidden><b class="bad">Not quite.</b> That is only enough for a /24. With /28, part of the last octet also belongs to the network.</p>
-<button type="button" class="g-opt" data-why="q10-1">Yes, because 14 and 20 are both below 32</button>
-<p class="g-why" id="q10-1" role="status" hidden><b class="bad">Not quite.</b> This uses a block size of 32, which is /27. For /28 the block size is 16.</p>
-<button type="button" class="g-opt" data-why="q10-2" data-ok>No, because .14 is in the .0 network and .20 is in the .16 network</button>
-<p class="g-why" id="q10-2" role="status" hidden><b class="ok">Correct.</b> The blocks are 0, 16, 32. The two addresses are in different blocks, so they need a router.</p>
-<button type="button" class="g-opt" data-why="q10-3">No, because .20 is a broadcast address</button>
-<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not quite.</b> The answer is no, but for a different reason. The broadcast addresses nearby are .15 and .31.</p>
-</fieldset>
-    </div>
-    <div class="g-score">
-      <p id="g-score-text" role="status"></p>
-      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="guide-mac-arp-gateways.html">Next: MAC, ARP and Gateways</a></div>
-    </div>
-    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems, Inc. This is an independent study guide and is not endorsed by Cisco. The questions are original, not real exam questions.</p>
-  </div>
-</section>
+    </section>
 
 <footer class="site-footer">
   <div class="container">
