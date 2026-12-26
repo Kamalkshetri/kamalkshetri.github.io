@@ -21,7 +21,7 @@
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
-<link rel="stylesheet" href="css/style.css?v=20261226-8">
+<link rel="stylesheet" href="css/style.css?v=20261226-9">
 </head>
 <body>
 
@@ -66,6 +66,7 @@
         <h3>Microsoft 365 Setup & Support</h3>
         <p class="small">New tenant setup, custom domain and email configuration, user accounts, shared mailboxes, Teams and SharePoint basics, and licence reviews so you are not paying for tiers you do not need.</p>
         <p class="small"><strong>Good for:</strong> new businesses, clinics, cafés, community organisations</p>
+        <a href="#free-guides" data-guide="microsoft-365">Get the free guide →</a>
       </div>
 
       <div class="card">
@@ -73,6 +74,7 @@
         <h3>Email Security & Phishing Protection</h3>
         <p class="small">SPF, DKIM and DMARC setup so your email lands in inboxes, anti-phishing and spam filtering configuration, and a plain-English check of suspicious emails your team receives.</p>
         <p class="small"><strong>Good for:</strong> businesses worried about scams and spoofed email</p>
+        <a href="#free-guides" data-guide="email-security">Get the free guide →</a>
       </div>
 
       <div class="card">
@@ -80,6 +82,7 @@
         <h3>Accounts, MFA & Access Control</h3>
         <p class="small">Microsoft Entra ID and Active Directory account setup, multi-factor authentication and passkey rollout, Conditional Access policies, and tidy onboarding/offboarding so ex-staff do not keep access.</p>
         <p class="small"><strong>Good for:</strong> growing teams with shared logins everywhere</p>
+        <a href="#free-guides" data-guide="identity-mfa">Get the free guide →</a>
       </div>
 
       <div class="card">
@@ -87,6 +90,7 @@
         <h3>Small-Business IT Support</h3>
         <p class="small">Windows troubleshooting, new laptop and printer setup, Wi-Fi and network basics, software installs, and honest advice on what to buy. Remote help Australia-wide, in person around Sydney by arrangement.</p>
         <p class="small"><strong>Good for:</strong> sole traders and small teams without an IT person</p>
+        <a href="#free-guides" data-guide="it-support">Get the free guide →</a>
       </div>
 
       <div class="card">
@@ -94,6 +98,7 @@
         <h3>Simple Business Websites</h3>
         <p class="small">Fast, clean one-page or few-page websites like this one — your services, photos, contact form and Google-ready basics, without expensive monthly platform fees. Easy for you to update later.</p>
         <p class="small"><strong>Good for:</strong> local services, restaurants, portfolios</p>
+        <a href="#free-guides" data-guide="website">Get the free guide →</a>
       </div>
 
       <div class="card">
@@ -101,12 +106,55 @@
         <h3>PowerShell & Admin Automation</h3>
         <p class="small">Scripts that automate repetitive Microsoft 365 and Active Directory admin — bulk user updates, mailbox permissions, forwarding rules and licence reports — so routine work takes minutes, not hours.</p>
         <p class="small"><strong>Good for:</strong> office managers and small IT teams</p>
+        <a href="#free-guides" data-guide="automation">Get the free guide →</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt" id="free-guides">
+  <div class="container">
+    <h2>Free Step-by-Step Guides</h2>
+    <p class="small" style="max-width:65ch; margin-bottom:24px;">Pick a topic to see the short fix right here. Want the full beginner-friendly guide with every screen explained? Enter your email and I will send it to you — free, no spam.</p>
+
+    <div class="guide-picker" role="group" aria-label="Choose a guide">
+      <button type="button" class="guide-btn" data-guide="microsoft-365">Microsoft 365 Email Setup</button>
+      <button type="button" class="guide-btn" data-guide="email-security">Email Going to Spam</button>
+      <button type="button" class="guide-btn" data-guide="identity-mfa">MFA & Staff Accounts</button>
+      <button type="button" class="guide-btn" data-guide="it-support">Slow Windows Laptop</button>
+      <button type="button" class="guide-btn" data-guide="website">Simple Business Website</button>
+      <button type="button" class="guide-btn" data-guide="automation">PowerShell Automation</button>
+    </div>
+
+    <div class="card guide-panel" id="guide-panel" hidden>
+      <h3 id="guide-title"></h3>
+      <p class="small" id="guide-intro"></p>
+      <ol class="guide-steps" id="guide-steps"></ol>
+      <p class="small" id="guide-note"></p>
+      <hr style="border:0; border-top:1px dashed var(--line); margin:22px 0;">
+      <h4>Email Me the Full Guide</h4>
+      <form class="ajax-form" data-success="Thank you! Your guide request has been sent — check your inbox soon." action="https://formspree.io/f/xrppkzqj" method="POST">
+        <input type="hidden" name="_subject" id="guide-subject" value="Guide request — kamalkshetri.site">
+        <input type="hidden" name="guide" id="guide-name" value="">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="comment-row">
+          <div class="form-field">
+            <label for="guide-user-name">Your name</label>
+            <input type="text" id="guide-user-name" name="name" required autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="guide-user-email">Your email</label>
+            <input type="email" id="guide-user-email" name="_replyto" required autocomplete="email">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Send me the full guide →</button>
+      </form>
+      <p class="small" style="margin-top:14px;">Still stuck after the guide? <a href="#quote">Request a quote</a> and I will fix it with you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <h2>How It Works</h2>
     <div class="card-grid" style="margin-top:24px;">
@@ -130,7 +178,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section-alt" id="quote">
   <div class="container">
     <h2>Request a Quote</h2>
     <p class="small" style="max-width:65ch; margin-bottom:24px;">Tell me what you need and I will reply by email, usually within one business day.</p>
@@ -206,7 +254,8 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=20261226-8"></script>
+<script src="js/script.js?v=20261226-9"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/guides.js?v=20261226-9"></script>
 </body>
 </html>
