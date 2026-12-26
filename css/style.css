@@ -1049,3 +1049,16 @@ html[data-theme="dark"] textarea::placeholder{ color: rgba(232,226,212,.45); }
 html[data-theme="dark"] .btn-outline:hover{ background: var(--ochre); border-color: var(--ochre); color: var(--ink); }
 html[data-theme="dark"] .share-label{ color: var(--teal); }
 html[data-theme="dark"] hr{ border-color: var(--line) !important; }
+
+/* Select fields match other form inputs */
+.form-field select{
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--bone);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink);
+}
+html[data-theme="dark"] .form-field select{ background: #121C27; color: #E8E2D4; }
