@@ -1110,3 +1110,10 @@ p{
   hyphens: none;
   -webkit-hyphens: none;
 }
+
+/* Page intro paragraphs justified like the rest */
+.page-hero p.lead{
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
