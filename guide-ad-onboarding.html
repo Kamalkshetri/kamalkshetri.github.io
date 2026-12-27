@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Create a New User in Active Directory (Onboarding Guide) | Kamal Mahatara</title>
+<meta name="description" content="Step-by-step hybrid onboarding: create the AD user, sync to Microsoft 365, assign a licence, set up MFA. Includes screenshots, checklist, PowerShell and a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-ad-onboarding.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="How to Create a New User in Active Directory (Onboarding Guide) | Kamal Mahatara">
+<meta property="og:description" content="Step-by-step hybrid onboarding: create the AD user, sync to Microsoft 365, assign a licence, set up MFA. Includes screenshots, checklist, PowerShell and a quiz.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-ad-onboarding.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261227-2">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Onboarding a New User in Active Directory",
+  "description": "Step-by-step hybrid onboarding: create the AD user, sync to Microsoft 365, assign a licence, set up MFA. Includes screenshots, checklist, PowerShell and a quiz.",
+  "url": "https://kamalkshetri.site/guide-ad-onboarding.html",
+  "learningResourceType": "Guide with quiz",
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://kamalkshetri.site/#person"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Onboarding a New User in Active Directory — IT Support Guide", "description": "Step-by-step hybrid onboarding: create the AD user, sync to Microsoft 365, assign a licence, set up MFA. Includes screenshots, checklist, PowerShell and a quiz.", "url": "https://kamalkshetri.site/guide-ad-onboarding.html", "author": {"@id": "https://kamalkshetri.site/#person"}, "publisher": {"@id": "https://kamalkshetri.site/#person"}, "inLanguage": "en-AU", "about": "IT Support"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Create a New User in Active Directory (Onboarding Guide)", "description": "Step-by-step hybrid onboarding: create the AD user, sync to Microsoft 365, assign a licence, set up MFA. Includes screenshots, checklist, PowerShell and a quiz.", "url": "https://kamalkshetri.site/guide-ad-onboarding.html", "step": [{"@type": "HowToStep", "name": "Step 1 \u2014 Create the user in the correct OU"}, {"@type": "HowToStep", "name": "Step 2 \u2014 Set a temporary password"}, {"@type": "HowToStep", "name": "Step 3 \u2014 Fill in the account details and groups"}, {"@type": "HowToStep", "name": "Step 4 \u2014 Sync to Microsoft 365 and verify"}, {"@type": "HowToStep", "name": "Step 5 \u2014 Assign the licence"}, {"@type": "HowToStep", "name": "Step 6 \u2014 MFA and first sign-in"}, {"@type": "HowToStep", "name": "Step 7 \u2014 Finish the ticket properly"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://kamalkshetri.site/learn.html"}, {"@type": "ListItem", "position": 2, "name": "IT Support Roles", "item": "https://kamalkshetri.site/it-support.html"}, {"@type": "ListItem", "position": 3, "name": "How to Create a New User in Active Directory (Onboarding Guide)", "item": "https://kamalkshetri.site/guide-ad-onboarding.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><a href="learn.html">Learn</a> / <a href="it-support.html">IT Support Roles</a></span>
+    <h1>Onboarding a New User in Active Directory</h1>
+    <p class="lead">Create the account in AD, sync it to Microsoft 365, assign the licence and hand over a working sign-in — in the right order.</p>
+    <p class="g-meta">About 15 min · Beginner IT support · Hybrid AD + Microsoft 365</p>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-ad-onboarding-quiz.html">Go to the quiz</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    
+<div class="g-start"><h2>What you will learn</h2><ul>
+<li>Create a new user in on-premises Active Directory (AD), in the right OU</li>
+<li>Sync the account to Microsoft Entra ID and Microsoft 365</li>
+<li>Assign a licence so the mailbox, Teams and OneDrive are created</li>
+<li>Set up MFA, groups and access — then verify everything before handover</li></ul></div>
+<nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#for-it-support">For IT support</a><a href="#mistakes">Common mistakes</a><a href="guide-ad-onboarding-quiz.html">Quiz</a></nav>
+
+<h2 id="simple">The simple version</h2>
+<p>In a <strong>hybrid</strong> environment, a person has one identity that lives in two places.
+You create the account in <strong>on-premises Active Directory</strong> first.
+<strong>Microsoft Entra Connect</strong> then copies (syncs) it to <strong>Microsoft Entra ID</strong>,
+which is the directory behind Microsoft 365. Only after the sync can you assign a licence,
+and the licence is what creates the mailbox.</p>
+<div class="g-tip"><strong>The order to remember:</strong> AD account → sync → licence → mailbox → MFA and access → test.</div>
+<p>Our example: <strong>Sarah Nguyen</strong> starts Monday as a Sales Consultant in Sydney.
+Her sign-in name will be <code>snguyen@kamalkshetri.site</code> and her email
+<code>sarah.nguyen@kamalkshetri.site</code>. Sarah is fictional — always use the naming
+convention and domain your own organisation has approved.</p>
+
+<h3>Before you start: get the details in writing</h3>
+<p>Do not create an account from a hallway conversation. Work from an approved ticket or HR request with:</p>
+<ul><li>Full name and preferred name, spelled correctly</li>
+<li>Job title, department, manager and office location</li>
+<li>Start date — and an end date if she is a contractor</li>
+<li>Which licence, groups, shared mailboxes and apps the role needs</li>
+<li>A similar existing user to copy access from, if your process allows it</li></ul>
+<p>Check the name does not already exist, and check a licence is actually available.
+Finding out on Monday morning that you are out of licences helps nobody.</p>
+
+<h3>Step 1 — Create the user in the correct OU</h3>
+<ol><li>Open <strong>Active Directory Users and Computers</strong> (ADUC).</li>
+<li>Go to the <strong>Organisational Unit (OU)</strong> for her department — one that is
+<strong>inside the Entra Connect sync scope</strong>. An account in an OU that does not sync
+will never appear in Microsoft 365.</li>
+<li>Right-click the OU → <strong>New → User</strong>.</li>
+<li>Enter first name, last name and the <strong>user logon name</strong>.
+Choose the <code>@kamalkshetri.site</code> suffix so the User Principal Name (UPN)
+matches a domain verified in Microsoft 365 — not <code>.local</code>.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Active Directory Users and Computers</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">kamalkshetri.site</div><div class="sub">Sales</div><div class="sel">Users</div><div class="sub">Computers</div><div class="sub">Groups</div><div class="sub">Disabled Users</div></div><div class="pane"><h4>New Object — User</h4>
+        <div class="field"><label>First name</label><div class="input">Sarah</div></div>
+        <div class="field"><label>Last name</label><div class="input">Nguyen</div></div>
+        <div class="field"><label>Full name</label><div class="input">Sarah Nguyen</div></div>
+        <div class="field"><label><span class="call">1</span>User logon name</label>
+        <div class="input hl">snguyen&nbsp; @kamalkshetri.site</div></div>
+        <span class="fakebtn">Next</span> <span class="fakebtn grey">Cancel</span></div></div></div>
+<figcaption>Recreated example screenshot. 1 — The logon name and the @kamalkshetri.site suffix become her sign-in name (UPN).</figcaption></figure>
+
+<h3>Step 2 — Set a temporary password</h3>
+<ol><li>Enter a strong temporary password that meets your password policy.</li>
+<li>Tick <strong>User must change password at next logon</strong>.</li>
+<li>Leave <strong>Password never expires</strong> and <strong>Account is disabled</strong> unticked.</li>
+<li>Click <strong>Next</strong>, check the summary, then <strong>Finish</strong>.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Active Directory Users and Computers</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">kamalkshetri.site</div><div class="sub">Sales</div><div class="sel">Users</div><div class="sub">Groups</div><div class="sub">Disabled Users</div></div><div class="pane"><h4>New Object — User: password</h4>
+        <div class="field"><label>Password</label><div class="input">••••••••••••••</div></div>
+        <div class="field"><label>Confirm password</label><div class="input">••••••••••••••</div></div>
+        <div class="rowline"><span><span class="call">1</span>✓ User must change password at next logon</span></div>
+        <div class="rowline"><span>□ Password never expires</span><span class="pill red">Leave off</span></div>
+        <div class="rowline"><span>□ Account is disabled</span><span class="pill">Leave off</span></div>
+        <span class="fakebtn">Next</span> <span class="fakebtn grey">Cancel</span></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Always force a password change at first sign-in.</figcaption></figure>
+<div class="g-tip"><strong>Never email the temporary password</strong> to the manager or put it in plain
+ticket notes. Hand it to Sarah through your approved secure method, ideally in person on day one.</div>
+
+<h3>Step 3 — Fill in the account details and groups</h3>
+<ol><li>Open Sarah's properties and complete <strong>title, department, company, office,
+phone and manager</strong>. These details feed the address book, Teams and dynamic groups.</li>
+<li>Set the <strong>email address</strong> if your environment uses it for sync matching.</li>
+<li>On the <strong>Member Of</strong> tab, add only the security groups her role needs.
+Access should come from groups, not permissions granted to her account directly —
+groups are far easier to audit and remove later.</li>
+<li>If she is a contractor, set an <strong>account expiry date</strong> now, while you remember.</li></ol>
+<div class="g-tip"><strong>Copying a similar user?</strong> It saves time, but review every group afterwards.
+Copying is how new starters quietly inherit access to finance folders they should never see.</div>
+
+<h3>Step 4 — Sync to Microsoft 365 and verify</h3>
+<ol><li>Entra Connect syncs on a schedule (every 30 minutes by default).
+To push Sarah through now, run a delta sync on the Entra Connect server — see the PowerShell section.</li>
+<li>In the <strong>Microsoft 365 admin centre → Users → Active users</strong>, confirm Sarah appears,
+her username is <code>sarah.nguyen@kamalkshetri.site</code>, and she shows as synced from on-premises AD.</li>
+<li>If she does not appear, check the OU is in sync scope and look for sync errors
+before creating a second account in the cloud. A duplicate cloud account causes matching headaches later.</li></ol>
+
+<h3>Step 5 — Assign the licence</h3>
+<ol><li>Select Sarah → <strong>Licences and apps</strong>.</li>
+<li>Set <strong>Usage location</strong> to <strong>Australia</strong> first — Microsoft will not assign most licences without it.</li>
+<li>Tick the licence your organisation uses (for example Microsoft 365 Business Premium) and save.</li>
+<li>Wait for provisioning, then verify her <strong>mailbox</strong> exists and the email address is correct.
+Add any approved aliases and shared mailbox access now.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Microsoft 365 admin centre</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">Home</div><div class="">Users</div><div class="sel">Active users</div><div class="">Teams &amp;amp; groups</div><div class="">Billing</div><div class="">Settings</div></div><div class="pane"><h4>Sarah Nguyen</h4>
+        <div class="rowline"><span>sarah.nguyen@kamalkshetri.site</span><span class="pill">Synced from AD</span></div>
+        <div class="field" style="margin-top:12px"><label><span class="call">1</span>Usage location</label>
+        <div class="input hl">Australia</div></div>
+        <div class="rowline"><span><span class="call">2</span>✓ Microsoft 365 Business Premium</span><span class="pill amber">Example licence</span></div>
+        <div class="rowline"><span>Exchange Online · Teams · OneDrive</span><span class="pill">Included</span></div>
+        <span class="fakebtn">Save changes</span></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Set the usage location first. 2 — Then assign the licence your organisation uses.</figcaption></figure>
+
+<h3>Step 6 — MFA and first sign-in</h3>
+<ol><li>Make sure Sarah is in scope of your <strong>Conditional Access / MFA</strong> policy.
+If your process uses a Temporary Access Pass, issue it for her first registration.</li>
+<li>Have her sign in, change the temporary password, and register MFA
+(for example Microsoft Authenticator) while you are available to help.</li>
+<li>Test the basics with her: email in Outlook, Teams, OneDrive, and one file or app her role uses.</li></ol>
+
+<h3>Step 7 — Finish the ticket properly</h3>
+<p>Record what you created — username, email, OU, groups, licence — in the ticket
+(never the password), tell the manager she is ready, and close the loop.
+Future you, reading this ticket during an audit, says thanks.</p>
+
+<h2 id="for-it-support">For IT support</h2>
+<p>Just need the steps? You can skip to the <a href="#mistakes">common mistakes</a> and come back later.</p>
+<h3 id="checklist">Onboarding checklist</h3>
+<div class="g-table "><table><tbody><tr><td>☐</td><td>Approved request received with name, role, manager, department and start date</td></tr><tr><td>☐</td><td>Username and email checked for duplicates; licence confirmed available</td></tr><tr><td>☐</td><td>Account created in a synced OU with the @kamalkshetri.site UPN suffix</td></tr><tr><td>☐</td><td>Strong temporary password set; change at next logon ticked</td></tr><tr><td>☐</td><td>Title, department, manager, office and phone completed</td></tr><tr><td>☐</td><td>Only role-appropriate groups added (copied groups reviewed)</td></tr><tr><td>☐</td><td>Account expiry set for contractors</td></tr><tr><td>☐</td><td>Delta sync run; user verified in Microsoft 365 as synced from AD</td></tr><tr><td>☐</td><td>Usage location set to Australia; licence assigned; mailbox verified</td></tr><tr><td>☐</td><td>MFA registered and first sign-in tested with the user</td></tr><tr><td>☐</td><td>Shared mailboxes, Teams and app access confirmed</td></tr><tr><td>☐</td><td>Ticket updated (no password) and manager notified</td></tr></tbody></table></div>
+
+<h3 id="powershell">PowerShell version</h3>
+<p>Run the AD commands from a domain-joined admin workstation or server with the
+Active Directory module. Replace every example value, and test in a lab or with a test user first.</p>
+<pre class="g-code"><code># Create the user (you will be prompted for the temporary password)
+$Password = Read-Host "Temporary password" -AsSecureString
+
+New-ADUser -Name "Sarah Nguyen" -GivenName "Sarah" -Surname "Nguyen" `
+  -SamAccountName "snguyen" `
+  -UserPrincipalName "snguyen@kamalkshetri.site" `
+  -EmailAddress "sarah.nguyen@kamalkshetri.site" `
+  -Title "Sales Consultant" -Department "Sales" -Office "Sydney" `
+  -Path "OU=Users,OU=Sales,DC=kamalkshetri,DC=site" `
+  -AccountPassword $Password -ChangePasswordAtLogon $true -Enabled $true
+
+# Add role groups (least privilege — only what the role needs)
+Add-ADGroupMember -Identity "SG-Sales-Users" -Members "snguyen"
+
+# Verify
+Get-ADUser snguyen -Properties Title, Department, MemberOf |
+  Select-Object Name, UserPrincipalName, Enabled, Title, Department</code></pre>
+<p>On the <strong>Entra Connect server</strong>, force the sync instead of waiting:</p>
+<pre class="g-code"><code>Import-Module ADSync
+Start-ADSyncSyncCycle -PolicyType Delta</code></pre>
+<p>After the sync, assign the licence with Microsoft Graph PowerShell
+(check the licence SKU for your tenant first with <code>Get-MgSubscribedSku</code>):</p>
+<pre class="g-code"><code>Connect-MgGraph -Scopes "User.ReadWrite.All"
+Update-MgUser -UserId "sarah.nguyen@kamalkshetri.site" -UsageLocation "AU"
+# Set-MgUserLicense -UserId "sarah.nguyen@kamalkshetri.site" `
+#   -AddLicenses @{SkuId = "YOUR-LICENCE-SKU-ID"} -RemoveLicenses @()</code></pre>
+
+<h2 id="mistakes">Common mistakes</h2><p>Select a mistake to see why it happens and what to do instead.</p><details class="g-mistake"><summary>Creating the user in Microsoft 365 instead of AD</summary><p><strong>Why it's wrong:</strong> In a hybrid environment the cloud account will not match the AD account properly, and password and attribute changes will fight each other.</p><p><strong>Do this instead:</strong> Create the account in AD, in a synced OU, and let Entra Connect bring it to Microsoft 365.</p></details><details class="g-mistake"><summary>Using a .local UPN suffix</summary><p><strong>Why it's wrong:</strong> Microsoft 365 cannot use an unverified suffix like @kamalkshetri.local for sign-in, so the user syncs with a broken username.</p><p><strong>Do this instead:</strong> Add and use the verified suffix — here, @kamalkshetri.site — when you create the account.</p></details><details class="g-mistake"><summary>Forgetting the usage location</summary><p><strong>Why it's wrong:</strong> Licence assignment fails or the option is greyed out, and the mailbox never appears.</p><p><strong>Do this instead:</strong> Set Usage location to Australia before ticking the licence.</p></details><details class="g-mistake"><summary>Copying a user and never checking the groups</summary><p><strong>Why it's wrong:</strong> The new starter inherits every group the copied user had, including access meant for a different role.</p><p><strong>Do this instead:</strong> Treat the copy as a draft. Review Member Of line by line against the new role.</p></details><details class="g-mistake"><summary>Leaving “Password never expires” ticked</summary><p><strong>Why it's wrong:</strong> The temporary password you handed over could stay valid for years.</p><p><strong>Do this instead:</strong> Force a change at next logon and let your normal password policy apply.</p></details><details class="g-mistake"><summary>Promising the mailbox will be ready in one minute</summary><p><strong>Why it's wrong:</strong> Sync and mailbox provisioning take time, so the manager tests too early and logs a fault.</p><p><strong>Do this instead:</strong> Run a delta sync, assign the licence, then verify the mailbox yourself before saying it is ready.</p></details>
+
+    </section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

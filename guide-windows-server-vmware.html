@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Install Windows Server 2022 in VMware from an ISO | Kamal Mahatara</title>
+<meta name="description" content="Install Windows Server 2022 in VMware Workstation from the free Microsoft evaluation ISO, step by step with real screenshots: download the ISO, create the virtual machine, choose the right settings, and fix the common errors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-windows-server-vmware.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="How to Install Windows Server 2022 in VMware from an ISO | Kamal Mahatara">
+<meta property="og:description" content="Install Windows Server 2022 in VMware Workstation from the free Microsoft evaluation ISO, step by step with real screenshots: download the ISO, create the virtual machine, choose the right settings, and fix the common errors.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-windows-server-vmware.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261227-2">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Install Windows Server 2022 in VMware from an ISO",
+  "description": "Install Windows Server 2022 in VMware Workstation from the free Microsoft evaluation ISO, step by step with real screenshots: download the ISO, create the virtual machine, choose the right settings, and fix the common errors.",
+  "url": "https://kamalkshetri.site/guide-windows-server-vmware.html",
+  "learningResourceType": "Guide with quiz",
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://kamalkshetri.site/#person"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Install Windows Server 2022 in VMware from an ISO — IT Support Guide", "description": "Install Windows Server 2022 in VMware Workstation from the free Microsoft evaluation ISO, step by step with real screenshots: download the ISO, create the virtual machine, choose the right settings, and fix the common errors.", "url": "https://kamalkshetri.site/guide-windows-server-vmware.html", "author": {"@id": "https://kamalkshetri.site/#person"}, "publisher": {"@id": "https://kamalkshetri.site/#person"}, "inLanguage": "en-AU", "about": "IT Support"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Install Windows Server 2022 in VMware from an ISO", "description": "Install Windows Server 2022 in VMware Workstation from the free Microsoft evaluation ISO, step by step with real screenshots: download the ISO, create the virtual machine, choose the right settings, and fix the common errors.", "url": "https://kamalkshetri.site/guide-windows-server-vmware.html", "step": [{"@type": "HowToStep", "name": "Step 1: Download the Windows Server 2022 ISO"}, {"@type": "HowToStep", "name": "Step 2: Create a new virtual machine"}, {"@type": "HowToStep", "name": "Step 3: Choose Custom (advanced)"}, {"@type": "HowToStep", "name": "Step 4: Hardware compatibility \u2014 leave the newest"}, {"@type": "HowToStep", "name": "Step 5: \u201cI will install the operating system later\u201d"}, {"@type": "HowToStep", "name": "Step 6: Tell VMware what you will install"}, {"@type": "HowToStep", "name": "Step 7: Name the virtual machine"}, {"@type": "HowToStep", "name": "Step 8: Encryption and the TPM password"}, {"@type": "HowToStep", "name": "Step 9: Firmware \u2014 UEFI with Secure Boot"}, {"@type": "HowToStep", "name": "Step 10: Processors \u2014 2 is enough"}, {"@type": "HowToStep", "name": "Step 11: Memory \u2014 4096 MB (4 GB)"}, {"@type": "HowToStep", "name": "Step 12: Network \u2014 NAT"}, {"@type": "HowToStep", "name": "Step 13: I/O controller \u2014 LSI Logic SAS (Recommended)"}, {"@type": "HowToStep", "name": "Step 14: Disk type \u2014 NVMe (Recommended)"}, {"@type": "HowToStep", "name": "Step 15: Create a new virtual disk"}, {"@type": "HowToStep", "name": "Step 16: Disk size \u2014 64 GB, do not allocate it all now"}, {"@type": "HowToStep", "name": "Step 17: Disk file name \u2014 leave it"}, {"@type": "HowToStep", "name": "Step 18: Check the summary, then Finish"}, {"@type": "HowToStep", "name": "Step 19: Open the VM settings"}, {"@type": "HowToStep", "name": "Step 20: Put the ISO in the virtual DVD drive"}, {"@type": "HowToStep", "name": "Step 21: Check \u201cConnect at power on\u201d, then OK"}, {"@type": "HowToStep", "name": "Step 22: About giving the VM more memory (and the error if you do)"}, {"@type": "HowToStep", "name": "Step 23: Power on the virtual machine"}, {"@type": "HowToStep", "name": "Step 24: If you see \u201cEFI Network\u2026 Time out\u201d, do this"}, {"@type": "HowToStep", "name": "Step 25: Windows Setup \u2014 language, time and keyboard"}, {"@type": "HowToStep", "name": "Step 26: Install now"}, {"@type": "HowToStep", "name": "Step 27: Choose the edition \u2014 Standard (Desktop Experience)"}, {"@type": "HowToStep", "name": "Step 28: Accept the licence terms"}, {"@type": "HowToStep", "name": "Step 29: Custom install"}, {"@type": "HowToStep", "name": "Step 30: Choose the drive \u2014 Drive 0 Unallocated Space"}, {"@type": "HowToStep", "name": "Step 31: Installing \u2014 now you wait"}, {"@type": "HowToStep", "name": "Step 32: Set the Administrator password"}, {"@type": "HowToStep", "name": "Step 33: Lock screen \u2014 press Ctrl+Alt+Insert"}, {"@type": "HowToStep", "name": "Step 34: Sign in as Administrator"}, {"@type": "HowToStep", "name": "Step 35: First sign-in \u2014 Networks and Server Manager"}, {"@type": "HowToStep", "name": "Step 36: Finish properly \u2014 VMware Tools, updates, activation"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://kamalkshetri.site/learn.html"}, {"@type": "ListItem", "position": 2, "name": "IT Support Roles", "item": "https://kamalkshetri.site/it-support.html"}, {"@type": "ListItem", "position": 3, "name": "How to Install Windows Server 2022 in VMware from an ISO", "item": "https://kamalkshetri.site/guide-windows-server-vmware.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><a href="learn.html">Learn</a> / <a href="it-support.html">IT Support Roles</a></span>
+    <h1>Install Windows Server 2022 in VMware from an ISO</h1>
+    <p class="lead">Build your own Windows Server lab on your own computer. This guide uses real screenshots from my lab, in simple language: click this, choose this, and if you choose the other option, here is the error you will get.</p>
+    <p class="g-meta">About 45 min · VMware Workstation 17 · Windows Server 2022 evaluation</p>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-windows-server-vmware-quiz.html">Go to the quiz</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    
+<div class="g-start"><h2>What you will learn</h2><ul>
+<li>Download the free Windows Server 2022 evaluation ISO from Microsoft</li>
+<li>Create a virtual machine in VMware Workstation, choosing the right option on every screen</li>
+<li>Attach the ISO like a virtual DVD and start Windows Setup</li>
+<li>Install Windows Server 2022 Standard with Desktop Experience</li>
+<li>Fix the two errors almost every beginner gets: “Failed to allocate main memory” and “EFI Network… Time out”</li></ul></div>
+<nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#for-it-support">For IT support</a><a href="#mistakes">Common mistakes</a><a href="guide-windows-server-vmware-quiz.html">Quiz</a></nav>
+
+<h2 id="simple">The simple version</h2>
+<p>A <strong>virtual machine (VM)</strong> is a computer inside your computer. VMware gives it
+its own processor, memory, hard disk and network card — but they are all made from your real
+computer’s hardware. The server runs in a window, and your real Windows keeps running underneath.
+If you break the server, you delete the VM and start again. That is why a VM is the safest way
+to learn IT support.</p>
+<p>An <strong>ISO file</strong> is a copy of an installation DVD saved as one file. We will
+download the Windows Server ISO, put it in the VM’s virtual DVD drive, and start the VM.
+The VM will boot from the ISO, just like a real computer booting from a DVD.</p>
+<div class="g-tip"><strong>The order to remember:</strong> download the ISO → create the VM →
+attach the ISO → power on → install Windows Server.</div>
+<p>The screenshots in this guide are real screenshots from my own lab. My virtual machine is
+named <strong>Kamalkshetri</strong>. You can name yours anything you like — for example
+<em>Server2022</em> or <em>DC01</em>. Everything else should match the pictures.</p>
+
+<h3>Before you start: what you need</h3>
+<ul>
+<li>A Windows computer with <strong>VMware Workstation</strong> installed (this guide uses Workstation Pro 17)</li>
+<li>At least <strong>8 GB of RAM</strong> in your computer, so you can give 4 GB to the server</li>
+<li>At least <strong>30 GB of free disk space</strong> to start (the virtual disk can grow to 64 GB)</li>
+<li>An internet connection, to download the ISO and later activate and update the server</li>
+<li>About 45 minutes. Most of it is waiting for the download and the installation.</li></ul>
+
+<h3>Step 1: Download the Windows Server 2022 ISO</h3>
+<p>Download the ISO from Microsoft’s official Evaluation Center:
+<a href="https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022">microsoft.com/en-us/evalcenter/download-windows-server-2022</a>.</p>
+<p>On that page, under <strong>English (United States)</strong>, click <strong>ISO downloads —
+64-bit edition</strong>, as shown in the red box.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/01-download-iso.jpg" alt="Step 1: Click ISO downloads, 64-bit edition. Do not click VHD." loading="lazy"><figcaption>Step 1: Click ISO downloads, 64-bit edition. Do not click VHD.</figcaption></figure>
+<p><strong>Why ISO, not VHD?</strong> A VHD is a ready-made virtual hard disk for Microsoft’s
+own virtualisation (Hyper-V). VMware wants an ISO, because we are going to install Windows
+ourselves, step by step — that is the skill you are learning.</p>
+<p>Three things to know about this free evaluation:</p>
+<ul>
+<li>It works for <strong>180 days</strong>. That is plenty of time to learn.</li>
+<li>After installing, connect the server to the internet so it can <strong>activate within
+10 days</strong>. If it cannot activate, it will start shutting itself down.</li>
+<li>The file is about <strong>4.7 GB</strong>. Wait until the download is fully finished.
+A half-downloaded ISO will not boot, and you will get a strange error later.</li></ul>
+
+<h3>Step 2: Create a new virtual machine</h3>
+<p>Open VMware Workstation and click <strong>Create a New Virtual Machine</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/02-create-new-vm.jpg" alt="Step 2: Create a New Virtual Machine." loading="lazy"><figcaption>Step 2: Create a New Virtual Machine.</figcaption></figure>
+<p>The other two buttons are for later: <strong>Open a Virtual Machine</strong> opens a VM you
+already made, and <strong>Connect to a Remote Server</strong> connects to VMware running on
+another computer. Today we are making a new one.</p>
+
+<h3>Step 3: Choose Custom (advanced)</h3>
+<p>Select <strong>Custom (advanced)</strong>, then click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/03-custom-advanced.jpg" alt="Step 3: Choose Custom (advanced), then Next." loading="lazy"><figcaption>Step 3: Choose Custom (advanced), then Next.</figcaption></figure>
+<p><strong>Typical</strong> asks fewer questions and chooses settings for you. That sounds
+easier, but you learn nothing, and some of its choices are wrong for a server lab.
+<strong>Custom</strong> shows you every screen. This guide explains each one, so Custom is
+the right choice for learning.</p>
+
+<h3>Step 4: Hardware compatibility — leave the newest</h3>
+<p>Leave <strong>Workstation 17.5 or later</strong> selected and click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/04-hardware-compatibility.jpg" alt="Step 4: Leave the newest hardware compatibility." loading="lazy"><figcaption>Step 4: Leave the newest hardware compatibility.</figcaption></figure>
+<p>This setting decides how new the virtual hardware is. The newest version gives you the
+newest features. You would only choose an older version if you planned to copy this VM to an
+old version of VMware. We are not doing that, so leave it.</p>
+
+<h3>Step 5: “I will install the operating system later”</h3>
+<p>Select <strong>I will install the operating system later</strong>, then click
+<strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/05-install-os-later.jpg" alt="Step 5: I will install the operating system later." loading="lazy"><figcaption>Step 5: I will install the operating system later.</figcaption></figure>
+<p>This is important. If you select the ISO here, VMware tries to install Windows for you
+automatically (it is called Easy Install). It asks for a product key and a user name, and it
+can choose settings you did not want. By choosing <strong>later</strong>, we create an empty
+virtual computer first, then we attach the ISO ourselves and run the real Windows Setup —
+exactly like installing on a real server. That is the skill an IT support person needs.</p>
+
+<h3>Step 6: Tell VMware what you will install</h3>
+<p>Select <strong>Microsoft Windows</strong>. In the <strong>Version</strong> list, choose
+<strong>Windows Server 2022</strong> if your VMware shows it. In my VMware the list did not
+show it, so the screenshot shows <strong>Windows 11 x64</strong> — and that is fine.
+Windows Server 2022 and Windows 11 are from the same generation, so VMware gives the VM the
+right virtual hardware either way, and the server installs and runs normally.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/06-guest-operating-system.jpg" alt="Step 6: Microsoft Windows. Windows 11 x64 is the right fallback if Server 2022 is not listed." loading="lazy"><figcaption>Step 6: Microsoft Windows. Windows 11 x64 is the right fallback if Server 2022 is not listed.</figcaption></figure>
+<p><strong>Why does VMware ask?</strong> It uses your answer to choose sensible defaults:
+how much memory, which disk controller, whether to add a TPM chip. If you picked Linux here,
+the defaults would be wrong for Windows and Setup could fail to see the hard disk.</p>
+
+<h3>Step 7: Name the virtual machine</h3>
+<p>Type a name for your VM. Mine is <strong>Kamalkshetri</strong> — type your own name, for
+example <em>Server2022</em>. Leave the <strong>Location</strong> as it is, unless your C: drive
+is nearly full; then click Browse and choose a drive with more free space. Click
+<strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/07-name-the-vm.jpg" alt="Step 7: Name your VM and check where its files will be saved." loading="lazy"><figcaption>Step 7: Name your VM and check where its files will be saved.</figcaption></figure>
+<p>The location is where VMware saves the VM’s files, including its virtual hard disk.
+Remember this folder: if you ever want to back up or delete the whole server, this folder
+<em>is</em> the server.</p>
+
+<h3>Step 8: Encryption and the TPM password</h3>
+<p>Because we chose a Windows 11-type guest, VMware adds a virtual <strong>TPM</strong>
+(Trusted Platform Module) — a security chip Windows 11 requires. To protect that chip,
+VMware must encrypt some of the VM’s files, so it asks you to set a password.</p>
+<p>Select <strong>Only the files needed to support a TPM are encrypted</strong>. Type a
+password, type it again to confirm, tick <strong>Remember the password on this machine in
+Credential Manager</strong>, then click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/08-encryption-tpm.jpg" alt="Step 8: Encrypt only the TPM files, set a password, and remember it on this machine. The password is blurred in this screenshot." loading="lazy"><figcaption>Step 8: Encrypt only the TPM files, set a password, and remember it on this machine. The password is blurred in this screenshot.</figcaption></figure>
+<p><strong>Why not “All the files”?</strong> Encrypting everything also encrypts the virtual
+hard disk. It is slower, and if you forget the password, the whole server is gone forever.
+Encrypting only the TPM files gives you the TPM with none of that risk.</p>
+<div class="g-tip"><strong>Write the password down somewhere safe.</strong> VMware warns you
+on this screen: without it, you cannot start this VM. Ticking “Remember the password” saves
+it in Windows Credential Manager on your computer, so VMware will not ask you every time —
+but if you copy the VM to another computer, you will need the password there.</div>
+<p>If your VMware does not show this screen at all, do not worry. It only appears when the
+guest type needs a TPM. Just continue to the next step.</p>
+
+<h3>Step 9: Firmware — UEFI with Secure Boot</h3>
+<p>Select <strong>UEFI</strong>, tick <strong>Secure Boot</strong>, then click
+<strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/09-firmware-uefi.jpg" alt="Step 9: UEFI, with Secure Boot ticked." loading="lazy"><figcaption>Step 9: UEFI, with Secure Boot ticked.</figcaption></figure>
+<p>The firmware is the first program that runs when a computer starts. It finds the disk or
+DVD and starts Windows. <strong>BIOS</strong> is the old type, from before 2010.
+<strong>UEFI</strong> is the modern type, and Windows Server 2022 is built for it.
+<strong>Secure Boot</strong> makes the firmware check that the boot software is really from
+Microsoft and has not been tampered with. Real servers use UEFI with Secure Boot, so your lab
+should too.</p>
+
+<h3>Step 10: Processors — 2 is enough</h3>
+<p>Set <strong>Number of processors</strong> to <strong>2</strong> and <strong>Number of
+cores per processor</strong> to <strong>1</strong>. Total processor cores: 2. Click
+<strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/10-processors.jpg" alt="Step 10: Two processor cores for the server." loading="lazy"><figcaption>Step 10: Two processor cores for the server.</figcaption></figure>
+<p>These cores come from your real processor. Give the VM too many and your own computer
+becomes slow, because the VM and your Windows are fighting for the same processor.
+Two cores is enough for a lab server and for Active Directory practice.</p>
+
+<h3>Step 11: Memory — 4096 MB (4 GB)</h3>
+<p>Set the memory to <strong>4096 MB</strong> and click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/11-memory.jpg" alt="Step 11: 4096 MB of memory. VMware itself recommends 4 GB here." loading="lazy"><figcaption>Step 11: 4096 MB of memory. VMware itself recommends 4 GB here.</figcaption></figure>
+<p>VMware shows you three guides on this screen: the maximum recommended, the recommended
+(4 GB), and the minimum (4 GB). Stay at 4 GB. The memory comes out of your real RAM, and
+your own Windows still needs its share.</p>
+<div class="g-tip"><strong>If you give the VM too much memory, it will not start.</strong>
+Later in this guide I tried 8 GB and VMware stopped with the error <em>“Failed to allocate
+main memory.”</em> I show you that error and the fix in Step 22, so you will know what to do
+if it happens to you.</div>
+
+<h3>Step 12: Network — NAT</h3>
+<p>Select <strong>Use network address translation (NAT)</strong>, then click
+<strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/12-network-nat.jpg" alt="Step 12: NAT networking." loading="lazy"><figcaption>Step 12: NAT networking.</figcaption></figure>
+<p>This screen decides how the server connects to the network. The four choices:</p>
+<ul>
+<li><strong>Bridged</strong> — the VM joins your home network like a real computer and gets
+its own address from your router. Other devices in your home can see it. For a lab server
+this is not ideal, because its address depends on your home router.</li>
+<li><strong>NAT (the right choice)</strong> — the VM shares your computer’s internet
+connection. The server can reach the internet to activate and download updates, your
+computer can reach the server, but the rest of your home network cannot see it. Safe and
+simple.</li>
+<li><strong>Host-only</strong> — a private network between your computer and the VM, with
+<strong>no internet</strong>. The evaluation could not activate, and updates would fail.</li>
+<li><strong>Do not use a network connection</strong> — no network at all. A server with no
+network is not much of a server.</li></ul>
+
+<h3>Step 13: I/O controller — LSI Logic SAS (Recommended)</h3>
+<p>Keep <strong>LSI Logic SAS (Recommended)</strong> selected and click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/13-io-controller.jpg" alt="Step 13: Keep the recommended LSI Logic SAS controller." loading="lazy"><figcaption>Step 13: Keep the recommended LSI Logic SAS controller.</figcaption></figure>
+<p>The controller is the virtual hardware Windows uses to talk to the VM’s hard disk.
+<strong>BusLogic</strong> and <strong>LSI Logic</strong> are old and not supported by modern
+Windows — VMware even tells you so on the screen. <strong>Paravirtualized SCSI</strong> is
+faster, but Windows Setup does not include its driver. If you choose it, Setup will say it
+cannot find any hard disk, and you will be stuck loading drivers by hand.
+<strong>LSI Logic SAS</strong> works immediately because its driver is built into Windows.</p>
+<p>Simple rule for this whole wizard: when VMware says <strong>(Recommended)</strong> for
+your guest, take it, unless you have a specific reason not to.</p>
+
+<h3>Step 14: Disk type — NVMe (Recommended)</h3>
+<p>Keep <strong>NVMe (Recommended)</strong> selected and click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/14-disk-type-nvme.jpg" alt="Step 14: Keep the recommended NVMe disk type." loading="lazy"><figcaption>Step 14: Keep the recommended NVMe disk type.</figcaption></figure>
+<p><strong>IDE</strong> is the oldest and slowest type. <strong>SCSI</strong> is the
+traditional server type. <strong>SATA</strong> is the common desktop type.
+<strong>NVMe</strong> is the modern, fastest type, and Windows Server 2022 has its driver
+built in. You might wonder: “I chose a SCSI controller in the last step, now an NVMe disk —
+is that a conflict?” No. VMware gives the VM both controllers, and the disk attaches to the
+NVMe one. There is no conflict.</p>
+
+<h3>Step 15: Create a new virtual disk</h3>
+<p>Select <strong>Create a new virtual disk</strong>, then click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/15-create-new-disk.jpg" alt="Step 15: Create a new virtual disk." loading="lazy"><figcaption>Step 15: Create a new virtual disk.</figcaption></figure>
+<ul>
+<li><strong>Create a new virtual disk (the right choice)</strong> — VMware makes a new, blank
+disk as files on your computer. This is what a fresh server needs.</li>
+<li><strong>Use an existing virtual disk</strong> — reuse a disk file from an old VM, with
+Windows and data already on it. Not what we want today.</li>
+<li><strong>Use a physical disk</strong> — give the VM direct access to a real disk in your
+computer. <strong>Dangerous for beginners:</strong> the VM could erase your real Windows and
+your files. Never choose this in a lab.</li></ul>
+
+<h3>Step 16: Disk size — 64 GB, do not allocate it all now</h3>
+<p>Set <strong>Maximum disk size</strong> to <strong>64.0 GB</strong>. Leave
+<strong>Allocate all disk space now</strong> <strong>unticked</strong>. Keep <strong>Split
+virtual disk into multiple files</strong> selected. Click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/16-disk-capacity.jpg" alt="Step 16: 64 GB maximum, allocate-all unticked, split into multiple files." loading="lazy"><figcaption>Step 16: 64 GB maximum, allocate-all unticked, split into multiple files.</figcaption></figure>
+<p>64 GB is enough for Windows Server, updates, Active Directory and your practice work.
+If your computer has plenty of free space, 80 GB also works — but 64 GB is what this guide
+uses, so your screens match.</p>
+<p><strong>Why leave “Allocate all disk space now” unticked?</strong> Unticked means the disk
+file starts small and grows only as the server writes data. This is called thin provisioning.
+Ticked, VMware immediately reserves the full 64 GB on your real disk, for a tiny speed gain
+you will not notice in a lab. Unticked is the smart choice.</p>
+<p><strong>Split into multiple files</strong> makes the VM easier to copy or move to another
+computer. At this size, the speed difference is negligible.</p>
+
+<h3>Step 17: Disk file name — leave it</h3>
+<p>Leave the disk file name as VMware suggests (mine is <em>Kamalkshetri.vmdk</em>; yours
+will match your VM name) and click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/17-disk-file.jpg" alt="Step 17: Leave the disk file name as suggested." loading="lazy"><figcaption>Step 17: Leave the disk file name as suggested.</figcaption></figure>
+<p>A <strong>.vmdk</strong> file is the virtual hard disk. Everything the server saves —
+Windows, Active Directory, your practice files — lives inside these files in the VM folder.</p>
+
+<h3>Step 18: Check the summary, then Finish</h3>
+<p>Read the summary before you click <strong>Finish</strong>. Check: your VM name, 64 GB hard
+disk, 4096 MB memory, NAT network, 2 CPU cores. If something is wrong, click
+<strong>Back</strong> and fix it. If it matches, click <strong>Finish</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/18-ready-to-create.jpg" alt="Step 18: Check the summary, then Finish." loading="lazy"><figcaption>Step 18: Check the summary, then Finish.</figcaption></figure>
+<p><strong>Customize Hardware</strong> lets you change settings now, but we do not need it —
+we will open the settings in the next step anyway, to attach the ISO. Notice the summary
+says “then you can install Windows 11 x64” — that is only VMware repeating the guest type
+from Step 6. We are installing Windows Server 2022 from our ISO, and that is what will run.</p>
+
+<h3>Step 19: Open the VM settings</h3>
+<p>Your virtual computer now exists, but it has no operating system and no DVD in its drive.
+Click <strong>Edit virtual machine settings</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/19-edit-settings.jpg" alt="Step 19: Edit virtual machine settings." loading="lazy"><figcaption>Step 19: Edit virtual machine settings.</figcaption></figure>
+<p>On the left you can see the virtual hardware you chose: memory, processors, hard disk,
+CD/DVD, network adapter, and the Trusted Platform Module. This settings window is where you
+change any of it later — always with the VM powered off.</p>
+
+<h3>Step 20: Put the ISO in the virtual DVD drive</h3>
+<p>Click <strong>CD/DVD (SATA)</strong>. Select <strong>Use ISO image file</strong>. Click
+<strong>Browse</strong>, find the Windows Server 2022 ISO you downloaded in Step 1 (mine is
+in Downloads), select it, and click <strong>Open</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/20-select-iso-file.jpg" alt="Step 20: CD/DVD, Use ISO image file, Browse, select the Server 2022 ISO, Open." loading="lazy"><figcaption>Step 20: CD/DVD, Use ISO image file, Browse, select the Server 2022 ISO, Open.</figcaption></figure>
+<p>Think of it like this: the ISO is the DVD, and this setting puts the DVD into the VM’s
+DVD drive. The other choice, <strong>Use physical drive</strong>, would use your computer’s
+real DVD drive — most computers do not even have one anymore.</p>
+
+<h3>Step 21: Check “Connect at power on”, then OK</h3>
+<p>Make sure <strong>Connect at power on</strong> is ticked and the ISO path is shown. Then
+click <strong>OK</strong> to save.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/21-connect-at-power-on.jpg" alt="Step 21: Connect at power on ticked, ISO path shown, then OK." loading="lazy"><figcaption>Step 21: Connect at power on ticked, ISO path shown, then OK.</figcaption></figure>
+<p><strong>Why does this tick matter?</strong> “Connect at power on” means the virtual DVD is
+inserted when the VM starts. If it is unticked, the DVD drive is empty at startup, the VM
+cannot find Windows Setup, and you get the <em>EFI Network</em> error shown in Step 24.
+Also remember: <strong>OK</strong> saves your changes. <strong>Cancel</strong> throws them
+away — a classic beginner mistake is setting everything correctly, clicking Cancel, and
+wondering why nothing changed.</p>
+
+<h3>Step 22: About giving the VM more memory (and the error if you do)</h3>
+<p>You might think: “My computer has plenty of RAM, let me give the server 8 GB.” I tried
+exactly that — I opened the settings, raised Memory to about 8 GB, and clicked OK.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/22-raising-memory.jpg" alt="Step 22: Raising the memory to about 8 GB. This caused the error below." loading="lazy"><figcaption>Step 22: Raising the memory to about 8 GB. This caused the error below.</figcaption></figure>
+<p>Then I powered on, and VMware stopped with this error:</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/error-mainmem.jpg" alt="The error: Could not create anonymous paging file for 8780 MB. Failed to allocate main memory." loading="lazy"><figcaption>The error: Could not create anonymous paging file for 8780 MB. Failed to allocate main memory.</figcaption></figure>
+<p><strong>What this error means:</strong> the VM asked for about 8,780 MB of memory
+(8 GB plus overhead), but my computer did not have that much free at that moment, because my
+own Windows and applications were using it. Nothing is broken and nothing is lost — the VM
+simply refused to start.</p>
+<p><strong>The fix:</strong> click <strong>OK</strong> on the error, open
+<strong>Edit virtual machine settings → Memory</strong>, set it back to <strong>4096 MB</strong>,
+click <strong>OK</strong>, close heavy applications on your computer (especially a browser
+with many tabs), and power on again. 4 GB is enough for this lab. The lesson: only give a VM
+what your computer can spare while your own Windows keeps running.</p>
+
+<h3>Step 23: Power on the virtual machine</h3>
+<p>Click <strong>Power on this virtual machine</strong>. Then click inside the VM window, so
+your keyboard and mouse go to the VM instead of your own Windows.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/23-power-on.jpg" alt="Step 23: Power on this virtual machine." loading="lazy"><figcaption>Step 23: Power on this virtual machine.</figcaption></figure>
+<p>Watch the screen. You may see <strong>“Press any key to boot from CD or DVD…”</strong> for
+a few seconds. If you see it, press any key immediately. That tells the firmware: “Yes, boot
+from the DVD.” If you miss it, the VM looks at the blank hard disk, then tries the network —
+and you get the error in the next step.</p>
+
+<h3>Step 24: If you see “EFI Network… Time out”, do this</h3>
+<p>Do not panic if you see this screen. Almost every beginner gets it once:</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/error-efi-network.jpg" alt="EFI Network, Time out: the VM tried to boot from the network because it did not boot from the ISO." loading="lazy"><figcaption>EFI Network, Time out: the VM tried to boot from the network because it did not boot from the ISO.</figcaption></figure>
+<p><strong>What it means:</strong> the firmware could not boot from the DVD or the blank
+hard disk, so as a last resort it tried to boot from the network. This is called PXE boot.
+There is no operating system waiting on your home network, so it timed out.</p>
+<p><strong>The fix:</strong></p>
+<ol>
+<li>Power the VM off: <strong>VM menu → Power → Power Off</strong>.</li>
+<li>Open <strong>Edit virtual machine settings → CD/DVD (SATA)</strong> and check both:
+<strong>Use ISO image file</strong> is selected with the correct ISO, and <strong>Connect
+at power on</strong> is ticked (Step 21). Click <strong>OK</strong>.</li>
+<li>Power on again, click inside the window, and press a key as soon as
+<strong>“Press any key to boot from CD or DVD…”</strong> appears.</li></ol>
+<p><strong>If it still goes to EFI Network</strong>, force it to boot from the DVD once.
+Power off, then choose <strong>VM menu → Power → Power On to Firmware</strong>. In the
+<strong>Boot Manager</strong>, use the arrow keys to highlight
+<strong>EFI VMware Virtual SATA CDROM Drive</strong> and press <strong>Enter</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/boot-manager.jpg" alt="Boot Manager: highlight EFI VMware Virtual SATA CDROM Drive and press Enter." loading="lazy"><figcaption>Boot Manager: highlight EFI VMware Virtual SATA CDROM Drive and press Enter.</figcaption></figure>
+<p>The other lines in that menu: <strong>Boot normally</strong> uses the default order (the
+one that just failed). <strong>EFI VMware Virtual NVMe Namespace</strong> is your blank
+64 GB disk — nothing to boot yet. <strong>EFI Network</strong> is the network boot that
+timed out. <strong>Enter setup</strong> opens the firmware settings. Also check your ISO
+download really finished — a half-downloaded ISO will never boot.</p>
+
+<h3>Step 25: Windows Setup — language, time and keyboard</h3>
+<p>When the VM boots from the ISO, Windows Setup starts. Choose your
+<strong>Language to install</strong> (English (United States) matches the ISO you
+downloaded), your <strong>Time and currency format</strong> (mine is English (Australia)),
+and your <strong>Keyboard or input method</strong>. Click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/24-setup-language.jpg" alt="Step 25: Language, time and currency format, and keyboard." loading="lazy"><figcaption>Step 25: Language, time and currency format, and keyboard.</figcaption></figure>
+<p>These choices affect how dates, times and currency are shown, and which keys type which
+characters. You can change them later inside Windows, so do not stress — but choosing your
+own country now saves fixing it later.</p>
+
+<h3>Step 26: Install now</h3>
+<p>Click <strong>Install now</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/25-install-now.jpg" alt="Step 26: Install now." loading="lazy"><figcaption>Step 26: Install now.</figcaption></figure>
+<p>The small link at the bottom, <strong>Repair your computer</strong>, is for fixing a
+Windows that is already installed but will not start. There is no Windows on this disk yet,
+so there is nothing to repair. Install now is the right choice.</p>
+<p>Setup may ask for a product key. With the evaluation ISO it normally goes straight to the
+edition list, like mine did. If you are asked, look for <strong>“I don’t have a product
+key”</strong> and click it — the evaluation activates online after installation.</p>
+
+<h3>Step 27: Choose the edition — Standard (Desktop Experience)</h3>
+<p>Select <strong>Windows Server 2022 Standard Evaluation (Desktop Experience)</strong>,
+then click <strong>Next</strong>. Check the highlight carefully before clicking — the option
+highlighted by default is <em>not</em> the one you want.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/26-choose-edition.jpg" alt="Step 27: Windows Server 2022 Standard Evaluation (Desktop Experience)." loading="lazy"><figcaption>Step 27: Windows Server 2022 Standard Evaluation (Desktop Experience).</figcaption></figure>
+<p>This screen is really two choices in one:</p>
+<ul>
+<li><strong>Standard or Datacenter?</strong> Standard has everything a small business and
+this lab need, including Active Directory. Datacenter adds advanced features for large
+virtualisation hosts. For learning IT support, <strong>Standard</strong> is the right,
+realistic choice.</li>
+<li><strong>Desktop Experience or not?</strong> The options <em>without</em> “Desktop
+Experience” are <strong>Server Core</strong>: no desktop, no Start menu, just a command
+prompt and PowerShell. Microsoft calls it “Recommended” because production servers are
+leaner and safer that way. But for learning — and for following screenshots — you want the
+full graphical desktop. That is <strong>Desktop Experience</strong>. If you install Server
+Core by mistake, there is no button to add the desktop later. You must start the installation
+again.</li></ul>
+
+<h3>Step 28: Accept the licence terms</h3>
+<p>Tick <strong>I accept the Microsoft Software License Terms</strong>, then click
+<strong>Next</strong>. Without the tick, Next stays greyed out and Setup will not continue.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/27-licence-terms.jpg" alt="Step 28: Tick I accept, then Next." loading="lazy"><figcaption>Step 28: Tick I accept, then Next.</figcaption></figure>
+<p>Remember what you are accepting: this is an <strong>evaluation</strong>. It is for
+learning and testing, it runs for 180 days, and it is not licensed for real business work.</p>
+
+<h3>Step 29: Custom install</h3>
+<p>Click <strong>Custom: Install Microsoft Server Operating System only (advanced)</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/28-custom-install.jpg" alt="Step 29: Choose Custom, not Upgrade." loading="lazy"><figcaption>Step 29: Choose Custom, not Upgrade.</figcaption></figure>
+<ul>
+<li><strong>Upgrade</strong> keeps your files, settings and applications and moves them into
+the new Windows. It only works when a supported older Windows is already installed and
+running. Our disk is blank, so there is nothing to upgrade.</li>
+<li><strong>Custom (the right choice)</strong> is a clean install. Windows is installed fresh,
+and you choose which disk it goes on.</li></ul>
+<div class="g-tip"><strong>Warning:</strong> Custom install erases the partition you select
+on the next screen. In this lab that is completely safe — the 64 GB virtual disk is brand
+new and empty. On a real computer, the same click could wipe someone’s files. An IT support
+person always checks <em>which disk</em> they are about to erase before clicking.</div>
+
+<h3>Step 30: Choose the drive — Drive 0 Unallocated Space</h3>
+<p>Select <strong>Drive 0 Unallocated Space</strong> (64.0 GB) and click <strong>Next</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/29-choose-drive.jpg" alt="Step 30: Drive 0 Unallocated Space, then Next." loading="lazy"><figcaption>Step 30: Drive 0 Unallocated Space, then Next.</figcaption></figure>
+<p>“Unallocated” means the disk is blank — no partitions, no files. You do not need to click
+<strong>New</strong> or create partitions yourself. Setup creates the small system partitions
+Windows needs, automatically. The other buttons: <strong>Delete</strong> and
+<strong>Format</strong> erase partitions (dangerous on a real disk), <strong>Extend</strong>
+grows a partition, <strong>Refresh</strong> rescans the disks, and <strong>Load driver</strong>
+is for when Setup cannot see the disk at all — which happens if you chose the Paravirtualized
+SCSI controller back in Step 13. With our choices, the disk is simply there.</p>
+
+<h3>Step 31: Installing — now you wait</h3>
+<p>Setup copies the files and installs Windows. This takes a while — go and make a cup of
+tea. The VM will restart by itself during installation.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/30-installing.jpg" alt="Step 31: Installing. Copying files, getting files ready, installing features and updates." loading="lazy"><figcaption>Step 31: Installing. Copying files, getting files ready, installing features and updates.</figcaption></figure>
+<p>Two things while you wait:</p>
+<ul>
+<li><strong>Do not press a key</strong> if “Press any key to boot from CD or DVD…” appears
+after a restart. That message is for starting Setup from the beginning. During installation,
+let it boot from the hard disk by itself, or you will loop back to the start.</li>
+<li><strong>Do not power off the VM</strong> during installation. Never pull the virtual
+power plug mid-install.</li></ul>
+<p>When the first part finishes, Setup tells you it needs to restart. You can click
+<strong>Restart now</strong>, or just wait — it restarts by itself in a few seconds.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/31-restart-countdown.jpg" alt="Setup needs to restart to continue. Click Restart now, or wait for the countdown." loading="lazy"><figcaption>Setup needs to restart to continue. Click Restart now, or wait for the countdown.</figcaption></figure>
+<p>After the restart you will see the Windows logo and <strong>“Getting devices ready”</strong>.
+Windows is detecting the virtual hardware — processor, disk, network card — and installing
+drivers for it. This can take a few minutes and the screen may go black or restart again.
+That is normal. Do not power off.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/32-getting-devices-ready.jpg" alt="Getting devices ready: Windows is installing drivers for the virtual hardware. Wait." loading="lazy"><figcaption>Getting devices ready: Windows is installing drivers for the virtual hardware. Wait.</figcaption></figure>
+
+<h3>Step 32: Set the Administrator password</h3>
+<p>Next, the <strong>Customize settings</strong> screen asks for a password for the built-in
+<strong>Administrator</strong> account. Type a strong password, type it again in
+<strong>Reenter password</strong>, then click <strong>Finish</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/33-set-administrator-password.jpg" alt="Step 32: Type the Administrator password twice, then Finish. The password is blurred in this screenshot." loading="lazy"><figcaption>Step 32: Type the Administrator password twice, then Finish. The password is blurred in this screenshot.</figcaption></figure>
+<p><strong>Write this password down somewhere safe.</strong> It is the master key to your
+server. There is no “forgot password” email for it — if you lose it, you may have to install
+the server again. Windows also checks the password is strong enough: use a long password
+with a mix of letters, numbers and symbols, or Finish will refuse it.</p>
+<div class="g-tip"><strong>Two passwords, two doors.</strong> In Step 8 you set an
+<em>encryption password</em> — that unlocks the virtual machine files in VMware. This
+<em>Administrator password</em> signs you in to Windows Server itself. Keep both, and do not
+mix them up.</div>
+
+<h3>Step 33: Lock screen — press Ctrl+Alt+Insert</h3>
+<p>After Finish, the server starts and shows the lock screen: <strong>“Press Ctrl+Alt+Delete
+to unlock.”</strong></p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/34-lock-screen.jpg" alt="Step 33: The lock screen says Press Ctrl+Alt+Delete to unlock." loading="lazy"><figcaption>Step 33: The lock screen says Press Ctrl+Alt+Delete to unlock.</figcaption></figure>
+<p><strong>Press Ctrl + Alt + Insert on your keyboard.</strong></p>
+<p>Do not press Delete. Your real Windows catches Ctrl+Alt+Delete first and opens
+<em>its own</em> security screen — the server inside VMware never receives it, so nothing
+happens in the VM and you stay locked out. VMware uses <strong>Ctrl+Alt+Insert</strong> as
+the substitute: you press Insert, and VMware sends Ctrl+Alt+Delete to the server only.
+No Insert key, or it does not work? Use the menu instead: <strong>VM → Send
+Ctrl+Alt+Delete</strong>. It does the same thing.</p>
+
+<h3>Step 34: Sign in as Administrator</h3>
+<p>The lock screen changes to the sign-in box. Type the <strong>Administrator password you
+created in Step 32</strong>, then press <strong>Enter</strong> or click the arrow.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/35-administrator-sign-in.jpg" alt="Step 34: Type the Administrator password from Step 32, then Enter. The password is blurred in this screenshot." loading="lazy"><figcaption>Step 34: Type the Administrator password from Step 32, then Enter. The password is blurred in this screenshot.</figcaption></figure>
+<p>If sign-in fails, check two things: Caps Lock is off, and you are typing the Step 32
+Administrator password — not the Step 8 encryption password.</p>
+
+<h3>Step 35: First sign-in — Networks and Server Manager</h3>
+<p>Two popups appear the first time you sign in. Deal with both:</p>
+<figure class="g-fig g-photo"><img src="images/vmware-server/36-first-sign-in-networks.jpg" alt="Step 35: Click Yes on Networks. Tick Don&#x27;t show this message again on the Windows Admin Center popup and close it." loading="lazy"><figcaption>Step 35: Click Yes on Networks. Tick Don't show this message again on the Windows Admin Center popup and close it.</figcaption></figure>
+<p><strong>1. Networks — click Yes.</strong> Windows asks: “Do you want to allow your PC to
+be discoverable by other PCs and devices on this network?” <strong>Yes</strong> makes this a
+<strong>private</strong> network, so your computer and other lab virtual machines can find
+the server later — important when we join computers to the domain. <strong>No</strong>
+treats it as a <strong>public</strong> network, like café Wi-Fi, and blocks discovery and
+sharing with stricter firewall rules. No is the safe choice on a real public network, but
+our NAT lab network is private and safe, so <strong>Yes</strong> is correct here.</p>
+<p><strong>2. Windows Admin Center popup — tick “Don’t show this message again”, then close
+it with the X.</strong> Windows Admin Center is a newer, browser-based way to manage
+servers. It is optional and we do not need it for this lab. We will use
+<strong>Server Manager</strong>, the window behind the popup. It opens automatically every
+time you sign in, and it is where we will add Active Directory in the next guide. Behind the
+popups you can already see its dashboard, with <strong>Local Server</strong> — that is your
+new server, alive and ready.</p>
+
+<h3>Step 36: Finish properly — VMware Tools, updates, activation</h3>
+<p>Your server is installed. Three last jobs make it pleasant and safe to use:</p>
+<ol>
+<li><strong>Install VMware Tools:</strong> in the VMware menu, choose <strong>VM → Install
+VMware Tools</strong>, then run the installer inside the server and restart when asked.
+Tools gives you the correct screen size, smooth mouse movement, and copy-and-paste between
+your computer and the server. Without it, the server screen stays small and the mouse feels
+stuck.</li>
+<li><strong>Run Windows Update:</strong> in the server, open <strong>Settings → Update &amp;
+security → Windows Update</strong> and install everything offered. Restart when asked, and
+check again until it says you are up to date. The ISO is from 2022, so expect a large first
+round of updates.</li>
+<li><strong>Let it activate:</strong> with NAT networking the evaluation activates itself
+online. It must activate within the first 10 days, and it runs for 180 days in total.</li></ol>
+<p>Finally, shut the server down cleanly once — <strong>Start → Power → Shut down</strong>
+inside the server — and take a <strong>snapshot</strong> in VMware
+(<strong>VM → Snapshot → Take Snapshot</strong>), named something like
+<em>Fresh install</em>. A snapshot is a saved point you can return to. If a later experiment
+breaks the server, you restore the snapshot instead of installing Windows again. That one
+habit will save you hours while learning.</p>
+<p><strong>Well done — you have a working Windows Server 2022 lab.</strong> In the next
+guide we will turn it into a domain controller with Active Directory, then create users the
+real way, with real screenshots from this server.</p>
+
+<h2 id="for-it-support">For IT support</h2>
+<p>Just need the steps? You can skip to the <a href="#mistakes">common mistakes</a> and come back later.</p>
+<h3 id="checklist">Checklist: the settings that matter</h3>
+<div class="g-table "><table><tbody><tr><td>☐</td><td>ISO downloaded fully from the Microsoft Evaluation Center (64-bit, about 4.7 GB)</td></tr><tr><td>☐</td><td>VM created with Custom (advanced), newest hardware compatibility</td></tr><tr><td>☐</td><td>“I will install the operating system later” — no Easy Install</td></tr><tr><td>☐</td><td>Guest type: Windows Server 2022 if listed, otherwise Windows 11 x64</td></tr><tr><td>☐</td><td>Encryption: only TPM files, password written down, remembered in Credential Manager</td></tr><tr><td>☐</td><td>Firmware: UEFI with Secure Boot ticked</td></tr><tr><td>☐</td><td>2 processor cores, 4096 MB memory — no more than the host can spare</td></tr><tr><td>☐</td><td>Network: NAT, so the server can activate and update</td></tr><tr><td>☐</td><td>LSI Logic SAS controller and NVMe disk (the Recommended options)</td></tr><tr><td>☐</td><td>New virtual disk, 64 GB, allocate-all unticked, split into multiple files</td></tr><tr><td>☐</td><td>CD/DVD set to Use ISO image file, Connect at power on ticked, saved with OK</td></tr><tr><td>☐</td><td>Edition: Standard Evaluation (Desktop Experience) — not Server Core</td></tr><tr><td>☐</td><td>Custom install onto Drive 0 Unallocated Space</td></tr><tr><td>☐</td><td>Administrator password set in Step 32 and written down (not the Step 8 encryption password)</td></tr><tr><td>☐</td><td>Lock screen unlocked with Ctrl+Alt+Insert, signed in as Administrator</td></tr><tr><td>☐</td><td>Networks answered Yes (private lab network); Windows Admin Center popup dismissed</td></tr><tr><td>☐</td><td>VMware Tools installed, Windows Update run, evaluation activated</td></tr><tr><td>☐</td><td>Clean shutdown and a 'Fresh install' snapshot taken</td></tr></tbody></table></div>
+<h2 id="powershell">PowerShell checks after you sign in</h2>
+<p>Once you are signed in to the server, open PowerShell as Administrator and confirm what
+you built. These three commands are the first thing an IT support person runs on a new
+server:</p>
+<pre class="g-code"><code># What edition and version is this, and how much memory does it see?
+Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, CsTotalPhysicalMemory
+
+# What network address did NAT give the server?
+Get-NetIPConfiguration
+
+# How many days are left on the evaluation?
+slmgr /xpr</code></pre>
+<p><code>slmgr /xpr</code> opens a small window showing when the evaluation expires. If it
+says the machine is not activated, check the server can reach the internet (NAT, Step 12)
+and give it time — activation must happen within the first 10 days.</p>
+<h2 id="mistakes">Common mistakes</h2><p>Select a mistake to see why it happens and what to do instead.</p><details class="g-mistake"><summary>Giving the VM too much memory — “Failed to allocate main memory”</summary><p><strong>Why it's wrong:</strong> VM memory comes out of your real RAM. Ask for 8 GB when your own Windows and applications are already using most of it, and VMware cannot allocate it, so the VM refuses to start (Step 22).</p><p><strong>Do this instead:</strong> Set memory back to 4096 MB, close heavy host applications, and power on again. 4 GB is enough for a lab server.</p></details><details class="g-mistake"><summary>“EFI Network… Time out” instead of Windows Setup</summary><p><strong>Why it's wrong:</strong> The firmware could not boot from the ISO — usually Connect at power on was unticked, the ISO path was wrong, the download was incomplete, or the “press any key” moment was missed. So it fell through to network (PXE) boot and timed out.</p><p><strong>Do this instead:</strong> Power off, check CD/DVD settings (Use ISO image file + Connect at power on), power on and press a key at the boot-from-CD prompt. If it still fails, Power On to Firmware and choose EFI VMware Virtual SATA CDROM Drive in Boot Manager (Step 24).</p></details><details class="g-mistake"><summary>Installing Server Core by accident</summary><p><strong>Why it's wrong:</strong> The default highlighted edition has no Desktop Experience. It is Server Core: no desktop, just a command prompt. There is no setting to add the desktop afterwards.</p><p><strong>Do this instead:</strong> On the edition screen, deliberately select Windows Server 2022 Standard Evaluation (Desktop Experience) before clicking Next (Step 27). If you already installed Core, delete the VM and install again.</p></details><details class="g-mistake"><summary>Setup cannot find any hard disk</summary><p><strong>Why it's wrong:</strong> You chose the Paravirtualized SCSI controller, whose driver is not built into Windows Setup, or a disk type Windows does not recognise.</p><p><strong>Do this instead:</strong> Power off and check the VM settings, or recreate the VM with the Recommended options: LSI Logic SAS controller and NVMe disk (Steps 13–14). The Load driver button is the manual escape hatch, not the plan.</p></details><details class="g-mistake"><summary>Choosing “Use a physical disk”</summary><p><strong>Why it's wrong:</strong> That gives the VM direct access to a real disk in your computer. Installing Windows there can erase your real Windows and files.</p><p><strong>Do this instead:</strong> Always Create a new virtual disk in a lab (Step 15). The virtual disk is just files in the VM folder — safe to delete, easy to back up.</p></details><details class="g-mistake"><summary>Host-only networking, then activation fails</summary><p><strong>Why it's wrong:</strong> Host-only has no internet connection, so the evaluation cannot activate within 10 days and Windows Update cannot run. The server starts shutting itself down.</p><p><strong>Do this instead:</strong> Use NAT (Step 12). The server reaches the internet through your computer, while your home network still cannot see it.</p></details><details class="g-mistake"><summary>Forgetting the encryption password</summary><p><strong>Why it's wrong:</strong> The TPM files are encrypted with that password. VMware warned you on the encryption screen: without it, you cannot start the VM, especially after copying it to another computer.</p><p><strong>Do this instead:</strong> Write it down when you set it, tick Remember the password in Credential Manager, and encrypt only the TPM files — not all files (Step 8).</p></details><details class="g-mistake"><summary>Pressing a key at every restart during installation</summary><p><strong>Why it's wrong:</strong> “Press any key to boot from CD or DVD” starts Setup from the beginning. Pressing it after an installation restart loops you back to the first Setup screen.</p><p><strong>Do this instead:</strong> Press a key only on the very first boot. During installation restarts, touch nothing and let the VM boot from its hard disk (Step 31).</p></details><details class="g-mistake"><summary>Pressing Ctrl+Alt+Delete at the lock screen</summary><p><strong>Why it's wrong:</strong> Your real Windows catches Ctrl+Alt+Delete first and opens its own security screen. The server in VMware never receives it, so the lock screen does not change.</p><p><strong>Do this instead:</strong> Press Ctrl+Alt+Insert instead — VMware sends Ctrl+Alt+Delete to the server only. Or use VM menu, Send Ctrl+Alt+Delete (Step 33).</p></details><details class="g-mistake"><summary>Typing the encryption password at Windows sign-in</summary><p><strong>Why it's wrong:</strong> There are two passwords: the Step 8 encryption password unlocks the VM files in VMware, and the Step 32 Administrator password signs in to Windows Server. They are not interchangeable.</p><p><strong>Do this instead:</strong> At the Administrator sign-in box, type the password you created in Step 32. Keep both passwords written down, labelled (Step 34).</p></details><details class="g-mistake"><summary>Clicking Cancel instead of OK in VM settings</summary><p><strong>Why it's wrong:</strong> Cancel throws away everything you just set — including the ISO attachment — so the VM boots with an empty DVD drive and you get the EFI Network error.</p><p><strong>Do this instead:</strong> Always finish settings changes with OK, then reopen the settings once to confirm the ISO path and Connect at power on are really saved (Step 21).</p></details>
+    </section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
