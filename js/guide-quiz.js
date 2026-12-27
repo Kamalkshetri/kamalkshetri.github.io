@@ -75,3 +75,45 @@ document.addEventListener('DOMContentLoaded', function () {
   updateScore();
 });
 
+
+// Copy button on every PowerShell / code block: copies the whole script.
+(function () {
+  function init() {
+    document.querySelectorAll('.g-code').forEach(function (block) {
+      var pre = block.querySelector('pre') || block;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'g-copy';
+      btn.textContent = 'Copy';
+      btn.setAttribute('aria-label', 'Copy the whole script');
+      btn.addEventListener('click', function () {
+        var text = pre.innerText.replace(/\n{3,}/g, '\n\n').trim() + '\n';
+        function done() {
+          btn.textContent = 'Copied ✓';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+      block.appendChild(btn);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();

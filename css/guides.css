@@ -65,3 +65,58 @@ html[data-theme="dark"] .g-code{ background:#0B1118; }
 .g-wrap p, .g-wrap li, .g-wrap .small{ text-align:left; }
 .g-wrap .g-fig figcaption{ text-align:center; }
 .g-wrap .g-start h2{ margin-top:0; }
+
+/* Recreated example screenshots in IT support guides */
+.g-shot{ margin-left:0; margin-right:0; }
+.g-shot .win{ max-width:640px; margin:0 auto; background:#fff; border:1px solid #B9C2CC; border-radius:8px; overflow:hidden;
+  box-shadow:0 14px 28px rgba(27,42,58,.13); font-size:.86rem; line-height:1.45; color:#24313F; text-align:left; }
+.g-shot .winbar{ background:#E8EDF2; border-bottom:1px solid #CBD4DE; padding:9px 14px;
+  display:flex; justify-content:space-between; align-items:center; font-weight:600; }
+.g-shot .winbar .dots{ color:#7A8794; letter-spacing:3px; font-weight:400; }
+.g-shot .winbody{ display:grid; grid-template-columns:190px 1fr; min-height:200px; }
+.g-shot .side{ background:#F2F5F8; border-right:1px solid #D8DFE7; padding:14px 12px; }
+.g-shot .side div{ padding:5px 8px; border-radius:4px; margin:0; }
+.g-shot .side .sel{ background:#DCE9F7; font-weight:600; }
+.g-shot .side .sub{ margin-left:16px; color:#46566A; }
+.g-shot .pane{ padding:16px 18px; }
+.g-shot .pane h4{ font-family:var(--font-body); font-size:1rem; margin-bottom:12px; color:#24313F; }
+.g-shot .field{ display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:center; margin-bottom:9px; }
+.g-shot .field label{ color:#46566A; }
+.g-shot .input{ border:1px solid #AEB9C6; border-radius:4px; padding:6px 9px; background:#fff; min-height:32px; }
+.g-shot .input.hl{ border:2px solid var(--ochre); background:#FFF8EA; }
+.g-shot .rowline{ display:flex; justify-content:space-between; align-items:center; gap:14px;
+  padding:8px 0; border-bottom:1px solid #E3E8EE; }
+.g-shot .pill{ display:inline-block; white-space:nowrap; background:#E1EDE4; color:#2F6B54;
+  border-radius:20px; padding:1px 10px; font-weight:600; font-size:.8rem; }
+.g-shot .pill.amber{ background:#F7E8C8; color:#7A5510; }
+.g-shot .pill.red{ background:#F6E3DC; color:#8C3524; }
+.g-shot .fakebtn{ display:inline-block; background:#0F6CBD; color:#fff; border-radius:4px;
+  padding:6px 16px; font-weight:600; margin-top:8px; }
+.g-shot .fakebtn.grey{ background:#E8EDF2; color:#24313F; border:1px solid #B9C2CC; }
+.g-shot .call{ display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px;
+  border-radius:50%; background:var(--ochre); color:#1B2A3A; font-weight:700; font-size:.78rem;
+  margin-right:6px; vertical-align:-5px; }
+.g-shot .menu{ background:#fff; border:1px solid #B9C2CC; border-radius:6px;
+  box-shadow:0 8px 18px rgba(27,42,58,.14); padding:6px; max-width:280px; }
+.g-shot .menu div{ padding:6px 10px; border-radius:4px; margin:0; }
+.g-shot .menu .hl{ background:#FFF3D6; font-weight:600; }
+.g-shot .mail{ border:1px solid #D8DFE7; border-radius:6px; padding:14px 16px; background:#FBFCFD; }
+.g-shot figcaption{ max-width:640px; margin-left:auto; margin-right:auto; }
+@media (max-width:640px){
+  .g-shot .winbody{ grid-template-columns:1fr; }
+  .g-shot .side{ border-right:0; border-bottom:1px solid #D8DFE7; }
+  .g-shot .field{ grid-template-columns:1fr; gap:3px; }
+}
+
+/* Real screenshots in IT support guides */
+.g-photo img{ display:block; width:100%; max-width:640px; height:auto; margin:0 auto;
+  border:1px solid #B9C2CC; border-radius:8px; box-shadow:0 14px 28px rgba(27,42,58,.13); }
+.g-photo figcaption{ max-width:640px; margin-left:auto; margin-right:auto; }
+
+/* Copy button on PowerShell / code blocks */
+.g-code{ position:relative; }
+.g-copy{ position:absolute; top:8px; right:8px; font-family:var(--font-mono); font-size:.72rem;
+  padding:4px 10px; border-radius:6px; border:1px solid rgba(247,244,238,.35);
+  background:rgba(247,244,238,.12); color:#F7F4EE; cursor:pointer; }
+.g-copy:hover{ background:rgba(247,244,238,.25); }
+.g-copy.copied{ background:#2F6B54; border-color:#2F6B54; }

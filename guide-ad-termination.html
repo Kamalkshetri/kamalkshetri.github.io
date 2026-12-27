@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Disable a User in Active Directory (Offboarding Guide) | Kamal Mahatara</title>
+<meta name="description" content="Safe offboarding sequence: disable the AD account, revoke Microsoft 365 sessions, convert the mailbox to shared, hand over files, remove the licence last. Screenshots, checklist, PowerShell and quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-ad-termination.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="How to Disable a User in Active Directory (Offboarding Guide) | Kamal Mahatara">
+<meta property="og:description" content="Safe offboarding sequence: disable the AD account, revoke Microsoft 365 sessions, convert the mailbox to shared, hand over files, remove the licence last. Screenshots, checklist, PowerShell and quiz.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-ad-termination.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261227-2">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Terminating a User in Active Directory",
+  "description": "Safe offboarding sequence: disable the AD account, revoke Microsoft 365 sessions, convert the mailbox to shared, hand over files, remove the licence last. Screenshots, checklist, PowerShell and quiz.",
+  "url": "https://kamalkshetri.site/guide-ad-termination.html",
+  "learningResourceType": "Guide with quiz",
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://kamalkshetri.site/#person"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Terminating a User in Active Directory — IT Support Guide", "description": "Safe offboarding sequence: disable the AD account, revoke Microsoft 365 sessions, convert the mailbox to shared, hand over files, remove the licence last. Screenshots, checklist, PowerShell and quiz.", "url": "https://kamalkshetri.site/guide-ad-termination.html", "author": {"@id": "https://kamalkshetri.site/#person"}, "publisher": {"@id": "https://kamalkshetri.site/#person"}, "inLanguage": "en-AU", "about": "IT Support"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Disable a User in Active Directory (Offboarding Guide)", "description": "Safe offboarding sequence: disable the AD account, revoke Microsoft 365 sessions, convert the mailbox to shared, hand over files, remove the licence last. Screenshots, checklist, PowerShell and quiz.", "url": "https://kamalkshetri.site/guide-ad-termination.html", "step": []}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://kamalkshetri.site/learn.html"}, {"@type": "ListItem", "position": 2, "name": "IT Support Roles", "item": "https://kamalkshetri.site/it-support.html"}, {"@type": "ListItem", "position": 3, "name": "How to Disable a User in Active Directory (Offboarding Guide)", "item": "https://kamalkshetri.site/guide-ad-termination.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><a href="learn.html">Learn</a> / <a href="it-support.html">IT Support Roles</a></span>
+    <h1>Terminating a User in Active Directory</h1>
+    <p class="lead">Disable, don't delete: stop access everywhere, preserve mail and files, and reclaim the licence in the right order.</p>
+    <p class="g-meta">About 15 min · Beginner IT support · Hybrid AD + Microsoft 365</p>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-ad-termination-quiz.html">Go to the quiz</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    
+<div class="g-start"><h2>What you will learn</h2><ul>
+<li>Disable a leaver's AD account safely — without deleting it on day one</li>
+<li>Revoke Microsoft 365 sessions, MFA and devices so access really stops</li>
+<li>Preserve the mailbox as a shared mailbox and hand over OneDrive files</li>
+<li>Remove groups and the licence in the right order, then delete after retention</li></ul></div>
+<nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#for-it-support">For IT support</a><a href="#mistakes">Common mistakes</a><a href="guide-ad-termination-quiz.html">Quiz</a></nav>
+
+<h2 id="simple">The simple version</h2>
+<p>Terminating a user is not one click. It is a sequence, and the order matters:
+<strong>identity first, data second, licence last</strong>. Stop the person signing in,
+preserve their mail and files for the team, and only then reclaim the licence.
+Delete the account weeks later, after your retention period — not on the day they leave.</p>
+<div class="g-tip"><strong>The order to remember:</strong> disable in AD → sync → revoke sessions →
+convert mailbox → hand over files → remove groups → remove licence → delete after retention.</div>
+<p>Our example: <strong>Sarah Nguyen</strong> (<code>sarah.nguyen@kamalkshetri.site</code>) leaves on Friday.
+Her manager needs her mailbox and OneDrive files. Sarah is fictional; follow your own
+organisation's offboarding policy and retention rules.</p>
+
+<h3>Before you start: confirm the details in writing</h3>
+<ul><li>Written approval from HR or the manager, with the <strong>exact date and time</strong> access ends</li>
+<li>Who inherits the <strong>mailbox, OneDrive files and any Teams or groups she owns</strong></li>
+<li>Whether a <strong>legal hold or retention</strong> applies — if so, stop and follow that process first</li>
+<li>Devices and assets to recover, and any <strong>shared accounts</strong> whose passwords must change</li></ul>
+
+<h3>Step 1 — Disable the AD account and reset the password</h3>
+<ol><li>In <strong>Active Directory Users and Computers</strong>, right-click Sarah → <strong>Disable Account</strong>.</li>
+<li><strong>Reset her password</strong> to a long random value nobody knows.
+Many admins reset it twice so old Kerberos tickets cannot be reused.</li>
+<li>Record her <strong>group memberships</strong> in the ticket, then remove her from
+privileged and sensitive groups. (Leave the primary group, usually Domain Users, alone.)</li>
+<li>Move the account to your <strong>Disabled Users OU</strong> and note the leaving date and ticket number
+in the description.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Active Directory Users and Computers</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">kamalkshetri.site</div><div class="sub">Sales</div><div class="sel">Users</div><div class="sub">Groups</div><div class="sub">Disabled Users</div></div><div class="pane"><h4>Sarah Nguyen — snguyen@kamalkshetri.site</h4>
+        <div class="menu">
+        <div>Reset Password…</div>
+        <div class="hl"><span class="call">1</span>Disable Account</div>
+        <div>Move…</div><div>Properties</div>
+        <div style="color:#8C3524">Delete</div></div>
+        <div class="rowline" style="margin-top:12px"><span>Account status</span><span class="pill amber">About to disable</span></div></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Disable Account, not Delete. Deleting is the last step, weeks later.</figcaption></figure>
+<div class="g-tip"><strong>Keep the Disabled OU inside the sync scope.</strong> Moving a synced user
+to an OU that does not sync tells Entra Connect the account is gone — and the Microsoft 365
+account, mailbox and all, can be deleted by the next sync.</div>
+
+<h3>Step 2 — Sync, then revoke every session</h3>
+<ol><li>Run a <strong>delta sync</strong> so the disabled status reaches Microsoft Entra ID straight away.</li>
+<li>Disabling stops <em>new</em> sign-ins, but phones and browsers may hold tokens that keep working.
+In the <strong>Microsoft 365 admin centre</strong>, select Sarah → <strong>Sign out of all sessions</strong>,
+and confirm sign-in is blocked. The same control in the Entra admin centre is <strong>Revoke sessions</strong>.</li>
+<li>Remove her <strong>authentication methods</strong> (or require re-register MFA) and
+<strong>disable or retire her devices</strong> in Entra ID / Intune, wiping company data per policy.</li>
+<li>Remove any <strong>admin roles</strong> she held.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Microsoft Entra admin centre</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">Identity</div><div class="sub">Users</div><div class="sel">All users</div><div class="sub">Groups</div><div class="sub">Devices</div><div class="sub">Authentication methods</div></div><div class="pane"><h4>Sarah Nguyen — Overview</h4>
+        <div class="rowline"><span>Account enabled</span><span class="pill red">No</span></div>
+        <div class="rowline"><span><span class="call">1</span>Revoke sessions</span><span class="fakebtn">Revoke</span></div>
+        <div class="rowline"><span>Authentication methods</span><span class="pill amber">Remove / re-register</span></div>
+        <div class="rowline"><span>Devices</span><span class="pill amber">Disable / retire</span></div></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Revoke sessions in Entra ID so phones and browsers lose access too.</figcaption></figure>
+
+<h3>Step 3 — Preserve the mailbox before touching the licence</h3>
+<ol><li>Decide with the manager: <strong>shared mailbox</strong> (keeps history and the address) or
+<strong>forwarding</strong> (new mail only). For most leavers, shared is the right answer.</li>
+<li>While the licence is still assigned: <strong>Users → Active users → Sarah → Mail →
+Convert to shared mailbox</strong>.</li>
+<li>Give the manager (or replacement) <strong>Read and manage</strong> and, if approved,
+<strong>Send as</strong> permission. Set an automatic reply if the business wants one.</li>
+<li>Check the size: a shared mailbox under <strong>50 GB</strong> needs no licence;
+over 50 GB it needs Exchange Online Plan 2. Mailboxes on litigation hold also keep licence requirements.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Microsoft 365 admin centre</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">Home</div><div class="">Users</div><div class="sel">Active users</div><div class="">Teams &amp;amp; groups</div><div class="">Billing</div></div><div class="pane"><h4>Sarah Nguyen</h4>
+        <div class="rowline"><span>sarah.nguyen@kamalkshetri.site</span><span class="pill red">Sign-in blocked</span></div>
+        <div class="rowline"><span><span class="call">1</span>Sign out of all sessions</span><span class="fakebtn grey">Sign out</span></div>
+        <div class="rowline"><span><span class="call">2</span>Mail → Convert to shared mailbox</span><span class="fakebtn">Convert</span></div>
+        <div class="rowline"><span>OneDrive → Create link to files</span><span class="fakebtn grey">Create link</span></div></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Kill existing sessions. 2 — Convert the mailbox before removing the licence.</figcaption></figure>
+
+<h3>Step 4 — Hand over files and ownership</h3>
+<ol><li><strong>OneDrive:</strong> Sarah → OneDrive → <strong>Create link to files</strong> and give the manager
+access to copy what the team needs, within the retention window your policy sets.</li>
+<li>Transfer ownership of <strong>Teams, Microsoft 365 groups, SharePoint sites and recurring meetings</strong> she owned.</li>
+<li>Remove her from Teams, groups and app assignments, and change the passwords of any
+<strong>shared accounts</strong> she knew.</li></ol>
+
+<h3>Step 5 — Remove the licence, then wait</h3>
+<ol><li>Only now remove her Microsoft 365 licence — <strong>Licences and apps</strong> → untick → save.
+Removing it earlier starts a deletion countdown on mail and files you may still need.</li>
+<li>Leave the disabled AD account in the Disabled OU for your <strong>retention period</strong>
+(commonly 30–90 days — use your policy's number).</li>
+<li>After retention, with approval and handover confirmed, <strong>delete the AD account</strong>.
+The cloud account is then soft-deleted and recoverable for about 30 days.</li>
+<li>Close the ticket with what was done, who owns the mailbox and files, and the deletion date.</li></ol>
+
+<h2 id="for-it-support">For IT support</h2>
+<p>Just need the steps? You can skip to the <a href="#mistakes">common mistakes</a> and come back later.</p>
+<h3 id="checklist">Termination checklist</h3>
+<div class="g-table "><table><tbody><tr><td>☐</td><td>Written approval with exact date/time; legal hold checked</td></tr><tr><td>☐</td><td>AD account disabled (not deleted); password reset</td></tr><tr><td>☐</td><td>Group memberships recorded, then sensitive groups removed</td></tr><tr><td>☐</td><td>Account moved to a synced Disabled Users OU; leaving date noted</td></tr><tr><td>☐</td><td>Delta sync run; sign-in blocked in Microsoft 365</td></tr><tr><td>☐</td><td>All sessions revoked; MFA methods removed; devices disabled/retired</td></tr><tr><td>☐</td><td>Admin roles removed</td></tr><tr><td>☐</td><td>Mailbox converted to shared (before licence removal) and access granted to manager</td></tr><tr><td>☐</td><td>OneDrive handed over; Teams/group ownership transferred</td></tr><tr><td>☐</td><td>Shared account passwords changed</td></tr><tr><td>☐</td><td>Licence removed last and returned to the pool</td></tr><tr><td>☐</td><td>Deletion diarised after the retention period; ticket completed</td></tr></tbody></table></div>
+
+<h3 id="powershell">PowerShell version</h3>
+<p>Record first, change second. Replace example values and follow your change process.</p>
+<pre class="g-code"><code># 1. Record group memberships before changing anything
+Get-ADPrincipalGroupMembership snguyen |
+  Select-Object Name | Out-File "C:\Temp\snguyen-groups.txt"
+
+# 2. Disable the account and reset the password to a random value
+Disable-ADAccount -Identity snguyen
+$NewPass = ConvertTo-SecureString ([guid]::NewGuid().ToString()) -AsPlainText -Force
+Set-ADAccountPassword -Identity snguyen -Reset -NewPassword $NewPass
+
+# 3. Move to the (synced) Disabled Users OU
+Get-ADUser snguyen | Move-ADObject `
+  -TargetPath "OU=Disabled Users,DC=kamalkshetri,DC=site"
+
+# 4. Verify
+Get-ADUser snguyen | Select-Object Name, Enabled, DistinguishedName</code></pre>
+<p>On the Entra Connect server, then in Microsoft Graph / Exchange Online PowerShell:</p>
+<pre class="g-code"><code>Start-ADSyncSyncCycle -PolicyType Delta   # on the Entra Connect server
+
+Connect-MgGraph -Scopes "User.ReadWrite.All"
+Revoke-MgUserSignInSession -UserId "sarah.nguyen@kamalkshetri.site"
+
+Connect-ExchangeOnline
+Set-Mailbox -Identity "sarah.nguyen@kamalkshetri.site" -Type Shared
+Add-MailboxPermission -Identity "sarah.nguyen@kamalkshetri.site" `
+  -User "manager@kamalkshetri.site" -AccessRights FullAccess</code></pre>
+<div class="g-tip"><strong>Note:</strong> for a synced user, AD is the source of truth.
+Disable the account in AD and let sync carry it to the cloud — cloud-only changes can be overwritten by the next sync.</div>
+
+<h2 id="mistakes">Common mistakes</h2><p>Select a mistake to see why it happens and what to do instead.</p><details class="g-mistake"><summary>Deleting the account on the last day</summary><p><strong>Why it's wrong:</strong> You lose the easy path to the mailbox, files and group history, and a mistaken deletion becomes a restore job.</p><p><strong>Do this instead:</strong> Disable now, preserve the data, and delete only after the retention period with approval.</p></details><details class="g-mistake"><summary>Removing the licence before converting the mailbox</summary><p><strong>Why it's wrong:</strong> The convert option needs a licensed mailbox, and removing the licence starts a countdown to permanent deletion of mail and files.</p><p><strong>Do this instead:</strong> Convert to a shared mailbox first, hand over OneDrive, then remove the licence.</p></details><details class="g-mistake"><summary>Disabling AD but leaving sessions alive</summary><p><strong>Why it's wrong:</strong> Outlook on a phone or a browser session can keep working on existing tokens after the account is disabled.</p><p><strong>Do this instead:</strong> Revoke sessions / sign out of all sessions, remove MFA methods and disable devices.</p></details><details class="g-mistake"><summary>Moving the account to an OU that does not sync</summary><p><strong>Why it's wrong:</strong> Entra Connect treats the user as deleted and removes the Microsoft 365 account.</p><p><strong>Do this instead:</strong> Keep leavers in a Disabled OU that stays inside the sync scope during retention.</p></details><details class="g-mistake"><summary>Forwarding mail when the team needed the history</summary><p><strong>Why it's wrong:</strong> Forwarding only sends new mail on. Old conversations, attachments and calendar items stay locked in the leaver's mailbox.</p><p><strong>Do this instead:</strong> Convert to a shared mailbox when the team needs the history and the address.</p></details><details class="g-mistake"><summary>Forgetting shared passwords and ownership</summary><p><strong>Why it's wrong:</strong> The leaver may still know a shared account password, and Teams or meetings she owned have no owner.</p><p><strong>Do this instead:</strong> Rotate shared passwords and transfer ownership of Teams, groups and meetings as part of the checklist.</p></details>
+
+    </section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
