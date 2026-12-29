@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Install VMware Tools in Windows Server (Fix D: Unavailable) | Kamal Mahatara</title>
+<meta name="description" content="Install VMware Tools inside your Windows Server virtual machine, step by step with real screenshots: VM menu, Run D:\setup.exe, fix the 'D:\ is unavailable' error, and check the screen, mouse and copy-paste work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-install-vmware-tools.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="How to Install VMware Tools in Windows Server (Fix D: Unavailable) | Kamal Mahatara">
+<meta property="og:description" content="Install VMware Tools inside your Windows Server virtual machine, step by step with real screenshots: VM menu, Run D:\setup.exe, fix the 'D:\ is unavailable' error, and check the screen, mouse and copy-paste work.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-install-vmware-tools.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261229-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Install VMware Tools in Windows Server",
+  "description": "Install VMware Tools inside your Windows Server virtual machine, step by step with real screenshots: VM menu, Run D:\setup.exe, fix the 'D:\ is unavailable' error, and check the screen, mouse and copy-paste work.",
+  "url": "https://kamalkshetri.site/guide-install-vmware-tools.html",
+  "learningResourceType": "Guide with quiz",
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://kamalkshetri.site/#person"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Install VMware Tools in Windows Server — IT Support Guide", "description": "Install VMware Tools inside your Windows Server virtual machine, step by step with real screenshots: VM menu, Run D:\setup.exe, fix the 'D:\ is unavailable' error, and check the screen, mouse and copy-paste work.", "url": "https://kamalkshetri.site/guide-install-vmware-tools.html", "author": {"@id": "https://kamalkshetri.site/#person"}, "publisher": {"@id": "https://kamalkshetri.site/#person"}, "inLanguage": "en-AU", "about": "IT Support"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Install VMware Tools in Windows Server (Fix D: Unavailable)", "description": "Install VMware Tools inside your Windows Server virtual machine, step by step with real screenshots: VM menu, Run D:\\setup.exe, fix the 'D:\\ is unavailable' error, and check the screen, mouse and copy-paste work.", "url": "https://kamalkshetri.site/guide-install-vmware-tools.html", "step": [{"@type": "HowToStep", "name": "Step 1: VM menu \u2014 Install VMware Tools"}, {"@type": "HowToStep", "name": "Step 2: Read the yellow bar"}, {"@type": "HowToStep", "name": "Step 3: Run D:\\setup.exe"}, {"@type": "HowToStep", "name": "Step 4: If you get \u201cD:\\ is unavailable\u201d \u2014 here is the fix"}, {"@type": "HowToStep", "name": "Step 5: The installer wizard \u2014 Typical"}, {"@type": "HowToStep", "name": "Step 6: Restart the server"}, {"@type": "HowToStep", "name": "Step 7: Prove VMware Tools is working"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://kamalkshetri.site/learn.html"}, {"@type": "ListItem", "position": 2, "name": "IT Support Roles", "item": "https://kamalkshetri.site/it-support.html"}, {"@type": "ListItem", "position": 3, "name": "How to Install VMware Tools in Windows Server (Fix D: Unavailable)", "item": "https://kamalkshetri.site/guide-install-vmware-tools.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="./" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><a href="learn.html">Learn</a> / <a href="it-support.html">IT Support Roles</a></span>
+    <h1>Install VMware Tools in Windows Server</h1>
+    <p class="lead">VMware Tools is the small program that makes your server feel like a real computer: full-size screen, smooth mouse, copy-paste. This guide installs it inside Windows Server, including the error almost everyone gets first.</p>
+    <p class="g-meta">About 10 min · VMware Workstation · Windows Server 2022</p>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-install-vmware-tools-quiz.html">Go to the quiz</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    
+<div class="g-start"><h2>What you will learn</h2><ul>
+<li>What VMware Tools does and why your server needs it</li>
+<li>Mount the Tools disc from the VMware menu and run the installer</li>
+<li>Fix the “D:\ is unavailable” error — and understand why it happens</li>
+<li>Choose Typical, restart, and prove Tools is working</li></ul></div>
+<nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#for-it-support">For IT support</a><a href="#mistakes">Common mistakes</a><a href="guide-install-vmware-tools-quiz.html">Quiz</a></nav>
+
+<h2 id="simple">The simple version</h2>
+<p><strong>VMware Tools</strong> is a set of drivers and helpers that you install
+<strong>inside</strong> the virtual machine — inside Windows Server itself, not on your real
+computer. Without it, the server screen stays small, the mouse feels stuck, and you cannot
+copy text between your computer and the server. With it, the screen resizes to fill the
+window, the mouse moves in and out freely, and copy-paste works both ways.</p>
+<p>Think of it like this: VMware Workstation is the building, the virtual machine is the
+room, and VMware Tools is the furniture that makes the room usable. Every VM you build needs
+Tools installed once, straight after the operating system.</p>
+<p><strong>Before you start:</strong> the server must be <strong>powered on</strong> and you
+must be <strong>signed in</strong> as Administrator. This guide continues from
+<a href="guide-windows-server-vmware.html">Install Windows Server 2022 in VMware from an
+ISO</a>.</p>
+
+<h3>Step 1: VM menu — Install VMware Tools</h3>
+<p>In the VMware Workstation window, click the <strong>VM</strong> menu at the top, then
+click <strong>Install VMware Tools…</strong> near the bottom.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-tools/01-vm-menu-install-tools.jpg" alt="Step 1: VM menu, then Install VMware Tools." loading="lazy"><figcaption>Step 1: VM menu, then Install VMware Tools.</figcaption></figure>
+<p>What does this click actually do? It puts a virtual DVD into the server's DVD drive. The
+disc contains the VMware Tools installer. Nothing installs yet — you have only inserted the
+disc. That difference matters in Step 3.</p>
+<div class="g-tip"><strong>Menu says “Cancel VMware Tools installation” instead?</strong>
+That means VMware thinks the disc is already inserted. Click <strong>Cancel VMware Tools
+installation</strong>, wait a few seconds, then click <strong>VM → Install VMware
+Tools…</strong> again. This ejects the disc and inserts it fresh, which fixes most stuck
+installs.</div>
+
+<h3>Step 2: Read the yellow bar</h3>
+<p>A yellow bar appears at the bottom of the VMware window:</p>
+<figure class="g-fig g-photo"><img src="images/vmware-tools/02-yellow-bar-run-setup.jpg" alt="Step 2: The yellow bar tells you to run D:\setup.exe if Tools does not start by itself." loading="lazy"><figcaption>Step 2: The yellow bar tells you to run D:\setup.exe if Tools does not start by itself.</figcaption></figure>
+<p>It says: <em>“Make sure that you are logged in to the guest operating system. If you do
+not see VMware Tools installing, click Start &gt; Run in your virtual machine and enter
+D:\setup.exe (where D: is your virtual CD-ROM drive).”</em></p>
+<p>Sometimes the installer starts by itself. On a server it usually does not, because
+servers do not auto-run discs — that is a security setting, and a good one. So we start it
+ourselves in the next step. Note the words <strong>“where D: is your virtual CD-ROM
+drive”</strong>: D: is only an example. Your drive letter can be different, and checking it
+is the fix for the famous error below.</p>
+
+<h3>Step 3: Run D:\setup.exe</h3>
+<p>Click inside the server window so your keyboard goes to the server. Press
+<strong>Windows key + R</strong> to open the <strong>Run</strong> box. Type
+<strong>D:\setup.exe</strong> and click <strong>OK</strong>.</p>
+<figure class="g-fig g-photo"><img src="images/vmware-tools/03-run-d-setup.jpg" alt="Step 3: Type D:\setup.exe in the Run box, then OK." loading="lazy"><figcaption>Step 3: Type D:\setup.exe in the Run box, then OK.</figcaption></figure>
+<p>The shield note under the box — “This task will be created with administrative
+privileges” — is good. Installing drivers needs administrator rights, and you are signed in
+as Administrator, so the installer is allowed to do its job.</p>
+
+<h3>Step 4: If you get “D:\ is unavailable” — here is the fix</h3>
+<p>Many people get this error instead of the installer:</p>
+<figure class="g-fig g-photo"><img src="images/vmware-tools/error-d-unavailable.jpg" alt="The error: D:\ is unavailable. There is no disc in the virtual DVD drive." loading="lazy"><figcaption>The error: D:\ is unavailable. There is no disc in the virtual DVD drive.</figcaption></figure>
+<p><strong>Why it happens:</strong> Windows is telling the truth. There is no disc in the
+drive. Either Step 1 was skipped, the disc was ejected, or your DVD drive is not letter D:
+at all. Running setup.exe cannot work until the Tools disc is actually inserted — the Run
+box does not insert it for you.</p>
+<p><strong>Fix it in this order:</strong></p>
+<ol>
+<li>Click <strong>OK</strong> on the error and <strong>Cancel</strong> the Run box.</li>
+<li>Click <strong>VM → Install VMware Tools…</strong> again. If the menu says
+<strong>Cancel VMware Tools installation</strong>, click that first, wait, then Install
+again — eject and re-insert.</li>
+<li>Inside the server, open <strong>File Explorer → This PC</strong> and look at the DVD
+drive. It should now show a disc labelled <strong>VMware Tools</strong>. Note its real
+letter — D:, E:, or another.</li>
+<li>Run setup from that letter: if the drive is E:, type <strong>E:\setup.exe</strong>.
+Or simply double-click the DVD drive in File Explorer.</li></ol>
+<div class="g-tip"><strong>Still no disc?</strong> The CD/DVD device itself may be
+disconnected. With the VM powered on, open <strong>VM → Settings → CD/DVD</strong> and tick
+<strong>Connected</strong> and <strong>Connect at power on</strong>, click OK, then try
+Step 1 again.</div>
+
+<h3>Step 5: The installer wizard — Typical</h3>
+<p>The VMware Tools Setup wizard opens inside the server. Work through it like this:</p>
+<ol>
+<li><strong>Welcome screen:</strong> click <strong>Next</strong>.</li>
+<li><strong>Setup Type:</strong> choose <strong>Typical</strong>, then
+<strong>Next</strong>. Typical installs the drivers a server needs: display, mouse,
+network and disk helpers. <strong>Complete</strong> adds extra features for desktop VMs that
+a server does not need, and <strong>Custom</strong> lets you remove pieces — removing the
+wrong driver brings back the small screen and stuck mouse.</li>
+<li><strong>Ready to Install:</strong> click <strong>Install</strong> and wait. The screen
+may flicker or resize while the display driver installs. That flicker is the fix arriving,
+not a problem.</li>
+<li><strong>Finish:</strong> click <strong>Finish</strong> when it completes.</li></ol>
+
+<h3>Step 6: Restart the server</h3>
+<p>The installer asks you to restart. Click <strong>Yes</strong> and let the server restart.
+Drivers only load fully at startup, so skipping the restart leaves you with half-installed
+Tools: the screen may still be small and copy-paste may not work, and you will think the
+install failed when it did not.</p>
+<p>After the restart, sign in again — remember, <strong>Ctrl+Alt+Insert</strong> at the lock
+screen, then your Administrator password.</p>
+
+<h3>Step 7: Prove VMware Tools is working</h3>
+<p>Do not guess — test all three things Tools gives you:</p>
+<ol>
+<li><strong>Screen:</strong> drag the VMware window bigger. The server desktop should grow
+to fill it, with no black borders.</li>
+<li><strong>Mouse:</strong> move the mouse into the server window and back out to your real
+desktop. It should cross freely, with no clicking to capture and no Ctrl+Alt to escape.</li>
+<li><strong>Copy-paste:</strong> copy a word on your real computer, click inside the server,
+and paste it into Notepad. Then copy from the server and paste back.</li></ol>
+<p>All three working means Tools is installed properly. Your server is now pleasant to use —
+and ready for the next guide, turning it into a domain controller with Active Directory.</p>
+
+<h2 id="for-it-support">For IT support</h2>
+<p>Just need the steps? You can skip to the <a href="#mistakes">common mistakes</a> and come back later.</p>
+<h3 id="checklist">For IT support</h3>
+<p>Settings checklist — confirm each one:</p>
+<div class="g-table "><table><tbody><tr><td>☐</td><td>Server powered on and signed in as Administrator before starting</td></tr><tr><td>☐</td><td>Tools disc mounted with VM menu, Install VMware Tools (eject and re-insert if stuck)</td></tr><tr><td>☐</td><td>Real DVD drive letter checked in File Explorer, This PC — not assumed to be D:</td></tr><tr><td>☐</td><td>Installer run from the mounted disc (setup.exe), Typical setup type</td></tr><tr><td>☐</td><td>Server restarted after installation</td></tr><tr><td>☐</td><td>Screen resizes with the window, mouse crosses freely, copy-paste works both ways</td></tr></tbody></table></div>
+<h3 id="powershell">PowerShell checks</h3>
+<p>Run these inside the server to confirm Tools is installed and running:</p>
+<div class="g-code"><pre># VMware Tools service should be Running
+Get-Service VMTools
+
+# Installed version
+Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" |
+  Where-Object DisplayName -like "*VMware Tools*" |
+  Select-Object DisplayName, DisplayVersion</pre></div>
+<p>If <strong>Get-Service VMTools</strong> says the service does not exist, Tools is not
+installed — go back to Step 1. If it exists but is <strong>Stopped</strong>, start it with
+<code>Start-Service VMTools</code> and check again after a restart.</p>
+<h2 id="mistakes">Common mistakes</h2><p>Select a mistake to see why it happens and what to do instead.</p><details class="g-mistake"><summary>Running D:\setup.exe before mounting the disc</summary><p><strong>Why it's wrong:</strong> The Run box does not insert the disc. If VM, Install VMware Tools was never clicked, the virtual DVD drive is empty and Windows correctly reports D:\ is unavailable.</p><p><strong>Do this instead:</strong> Mount first with VM, Install VMware Tools, then run setup (Steps 1 and 3).</p></details><details class="g-mistake"><summary>Assuming the DVD drive is always D:</summary><p><strong>Why it's wrong:</strong> Drive letters depend on the VM. If the DVD drive is E:, D:\setup.exe points at nothing or at the wrong drive.</p><p><strong>Do this instead:</strong> Open File Explorer, This PC, read the real letter of the VMware Tools disc, and run setup from that letter (Step 4).</p></details><details class="g-mistake"><summary>Menu says Cancel VMware Tools installation and you do nothing</summary><p><strong>Why it's wrong:</strong> VMware thinks the disc is already inserted, but Windows cannot see it — the mount is stuck.</p><p><strong>Do this instead:</strong> Click Cancel VMware Tools installation, wait, then Install VMware Tools again to eject and re-insert (Step 1).</p></details><details class="g-mistake"><summary>Waiting for the installer to auto-start on a server</summary><p><strong>Why it's wrong:</strong> Servers do not auto-run discs, for security. The yellow bar appears and nothing else happens.</p><p><strong>Do this instead:</strong> Start it yourself: Windows key + R, type D:\setup.exe with your drive letter, OK (Steps 2–3).</p></details><details class="g-mistake"><summary>Choosing Custom and removing drivers</summary><p><strong>Why it's wrong:</strong> Custom lets you remove the display, mouse or network drivers — the exact pieces that fix the small screen and stuck mouse.</p><p><strong>Do this instead:</strong> Choose Typical. It installs everything a server needs (Step 5).</p></details><details class="g-mistake"><summary>Skipping the restart</summary><p><strong>Why it's wrong:</strong> Drivers load fully at startup. Without the restart, Tools is half-installed and looks broken.</p><p><strong>Do this instead:</strong> Restart when the installer asks, sign in, then test screen, mouse and copy-paste (Steps 6–7).</p></details><details class="g-mistake"><summary>Installing Tools on your real computer instead of inside the VM</summary><p><strong>Why it's wrong:</strong> VMware Tools belongs inside the guest operating system. Installing it on the host does nothing for the server.</p><p><strong>Do this instead:</strong> Always run the installer inside the server window, signed in as Administrator.</p></details><details class="g-mistake"><summary>CD/DVD device disconnected in VM settings</summary><p><strong>Why it's wrong:</strong> If the CD/DVD device is not Connected, VMware cannot insert the Tools disc at all.</p><p><strong>Do this instead:</strong> VM, Settings, CD/DVD: tick Connected and Connect at power on, OK, then Step 1 again (Step 4).</p></details>
+    </section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

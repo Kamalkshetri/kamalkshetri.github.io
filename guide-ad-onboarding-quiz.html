@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Onboarding a New User in Active Directory — IT Support Guide | Kamal Mahatara</title>
+<meta name="description" content="Test yourself on onboarding a new user in active directory with 10 questions and instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-ad-onboarding-quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="Quiz — Onboarding a New User in Active Directory — IT Support Guide — Kamal Mahatara">
+<meta property="og:description" content="Test yourself on onboarding a new user in active directory with 10 questions and instant feedback.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-ad-onboarding-quiz.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261229-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="./" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">IT Support Quiz</span>
+    <h1>Test Yourself</h1>
+    <p class="lead">Questions from the guide. Pick an answer to see if it is right and why.</p>
+    <p><a href="guide-ad-onboarding.html">← Back to the guide</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    <h2 id="quiz">Test yourself</h2>
+    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
+    <noscript><p class="g-tip">The quiz needs JavaScript enabled.</p></noscript>
+    <div data-quiz>
+    <h3>Questions for everyone</h3><fieldset class="g-q">
+<legend>1. In a hybrid environment, where do you create the new user first?</legend>
+<button type="button" class="g-opt" data-why="q1-0">In the Microsoft 365 admin centre</button>
+<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> A cloud-only account will not match the AD account properly.</p>
+<button type="button" class="g-opt" data-why="q1-1" data-ok>In on-premises Active Directory, in an OU that syncs</button>
+<p class="g-why" id="q1-1" role="status" hidden><b class="ok">Correct.</b> The on-premises AD account is the source. Entra Connect syncs it to Microsoft Entra ID and Microsoft 365.</p>
+<button type="button" class="g-opt" data-why="q1-2">In Outlook</button>
+<p class="g-why" id="q1-2" role="status" hidden><b class="bad">Not quite.</b> Outlook uses the account; it does not create it.</p>
+<button type="button" class="g-opt" data-why="q1-3">On the user's laptop</button>
+<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> A local laptop account gives no domain or Microsoft 365 access.</p>
+</fieldset><fieldset class="g-q">
+<legend>2. Sarah's UPN ends in <code>@kamalkshetri.local</code> and she cannot sign in to Microsoft 365. What is the likely cause?</legend>
+<button type="button" class="g-opt" data-why="q2-0">Her licence is too small</button>
+<p class="g-why" id="q2-0" role="status" hidden><b class="bad">Not quite.</b> Licence size affects features, not whether the username is valid.</p>
+<button type="button" class="g-opt" data-why="q2-1" data-ok>The UPN suffix is not a verified domain in Microsoft 365</button>
+<p class="g-why" id="q2-1" role="status" hidden><b class="ok">Correct.</b> The UPN suffix must match a domain verified in the tenant, such as kamalkshetri.site.</p>
+<button type="button" class="g-opt" data-why="q2-2">Her password is too long</button>
+<p class="g-why" id="q2-2" role="status" hidden><b class="bad">Not quite.</b> A long password is a good thing, as long as it meets policy.</p>
+<button type="button" class="g-opt" data-why="q2-3">She is in the wrong security group</button>
+<p class="g-why" id="q2-3" role="status" hidden><b class="bad">Not quite.</b> Groups control access after sign-in, not the sign-in name itself.</p>
+</fieldset><fieldset class="g-q">
+<legend>3. Before you can assign a Microsoft 365 licence, what must be set on the user?</legend>
+<button type="button" class="g-opt" data-why="q3-0" data-ok>Usage location</button>
+<p class="g-why" id="q3-0" role="status" hidden><b class="ok">Correct.</b> Microsoft needs a usage location (for example, Australia) before it will assign most licences.</p>
+<button type="button" class="g-opt" data-why="q3-1">A profile photo</button>
+<p class="g-why" id="q3-1" role="status" hidden><b class="bad">Not quite.</b> A photo is nice for the address book, but nothing depends on it.</p>
+<button type="button" class="g-opt" data-why="q3-2">A Teams channel</button>
+<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> Teams channels come after the licence, not before.</p>
+<button type="button" class="g-opt" data-why="q3-3">A desk phone number</button>
+<p class="g-why" id="q3-3" role="status" hidden><b class="bad">Not quite.</b> Phone numbers are directory details, not a licensing requirement.</p>
+</fieldset><fieldset class="g-q">
+<legend>4. What is the safest way to give Sarah her temporary password?</legend>
+<button type="button" class="g-opt" data-why="q4-0">Email it to her manager</button>
+<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> Email can be forwarded and sits in mailboxes long after day one.</p>
+<button type="button" class="g-opt" data-why="q4-1">Put it in the ticket notes for everyone to see</button>
+<p class="g-why" id="q4-1" role="status" hidden><b class="bad">Not quite.</b> Ticket notes are read by many people and kept for years.</p>
+<button type="button" class="g-opt" data-why="q4-2" data-ok>Hand it over securely and force a change at first sign-in</button>
+<p class="g-why" id="q4-2" role="status" hidden><b class="ok">Correct.</b> Use a strong temporary password, share it through a secure channel, and tick “User must change password at next logon”.</p>
+<button type="button" class="g-opt" data-why="q4-3">Use the company name plus 123</button>
+<p class="g-why" id="q4-3" role="status" hidden><b class="bad">Not quite.</b> That password can be guessed by anyone who knows the company name.</p>
+</fieldset><fieldset class="g-q">
+<legend>5. You copied an existing user to create Sarah. What must you still check?</legend>
+<button type="button" class="g-opt" data-why="q5-0">Nothing — copying is always exact</button>
+<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> Copying is a draft, not a finished account.</p>
+<button type="button" class="g-opt" data-why="q5-1" data-ok>Group memberships, so she does not inherit access she should not have</button>
+<p class="g-why" id="q5-1" role="status" hidden><b class="ok">Correct.</b> Copying can quietly give extra groups and permissions. Review every group against her role.</p>
+<button type="button" class="g-opt" data-why="q5-2">The office printer only</button>
+<p class="g-why" id="q5-2" role="status" hidden><b class="bad">Not quite.</b> Printers matter, but inherited access is the security risk.</p>
+<button type="button" class="g-opt" data-why="q5-3">Her screen brightness</button>
+<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> Brightness is a personal setting, not an account risk.</p>
+</fieldset><h3>Questions for IT support</h3><fieldset class="g-q">
+<legend>6. The account exists in AD but not in Microsoft 365 after 10 minutes. What do you check first?</legend>
+<button type="button" class="g-opt" data-why="q6-0" data-ok>Whether the OU is in sync scope and whether a sync cycle has run</button>
+<p class="g-why" id="q6-0" role="status" hidden><b class="ok">Correct.</b> Check the OU is synced, then run or wait for a delta sync on the Entra Connect server and look for sync errors.</p>
+<button type="button" class="g-opt" data-why="q6-1">Her monitor cable</button>
+<p class="g-why" id="q6-1" role="status" hidden><b class="bad">Not quite.</b> The monitor has nothing to do with directory sync.</p>
+<button type="button" class="g-opt" data-why="q6-2">The Outlook calendar</button>
+<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> The calendar appears after the mailbox, which appears after sync and licensing.</p>
+<button type="button" class="g-opt" data-why="q6-3">Whether she has a profile photo</button>
+<p class="g-why" id="q6-3" role="status" hidden><b class="bad">Not quite.</b> Photos do not affect whether an account syncs.</p>
+</fieldset><fieldset class="g-q">
+<legend>7. Which command forces a delta sync on the Entra Connect server?</legend>
+<button type="button" class="g-opt" data-why="q7-0" data-ok><code>Start-ADSyncSyncCycle -PolicyType Delta</code></button>
+<p class="g-why" id="q7-0" role="status" hidden><b class="ok">Correct.</b> Delta sync sends only the changes since the last cycle — exactly what a new user needs.</p>
+<button type="button" class="g-opt" data-why="q7-1"><code>gpupdate /force</code></button>
+<p class="g-why" id="q7-1" role="status" hidden><b class="bad">Not quite.</b> That refreshes Group Policy on a computer, not directory sync.</p>
+<button type="button" class="g-opt" data-why="q7-2"><code>Restart-Computer</code></button>
+<p class="g-why" id="q7-2" role="status" hidden><b class="bad">Not quite.</b> Restarting a server to sync one user is slow and disruptive.</p>
+<button type="button" class="g-opt" data-why="q7-3"><code>Get-ADUser</code></button>
+<p class="g-why" id="q7-3" role="status" hidden><b class="bad">Not quite.</b> That reads a user from AD; it does not sync anything.</p>
+</fieldset><fieldset class="g-q">
+<legend>8. Sarah can sign in but has no mailbox. What is the most likely reason?</legend>
+<button type="button" class="g-opt" data-why="q8-0" data-ok>No licence with Exchange Online is assigned yet, or the mailbox is still provisioning</button>
+<p class="g-why" id="q8-0" role="status" hidden><b class="ok">Correct.</b> The mailbox is created when a licence containing Exchange Online is assigned. Give it a little time, then verify.</p>
+<button type="button" class="g-opt" data-why="q8-1">Her AD account is enabled</button>
+<p class="g-why" id="q8-1" role="status" hidden><b class="bad">Not quite.</b> An enabled account is what you want — it does not block a mailbox.</p>
+<button type="button" class="g-opt" data-why="q8-2">She changed her password</button>
+<p class="g-why" id="q8-2" role="status" hidden><b class="bad">Not quite.</b> Changing the temporary password is expected and harmless.</p>
+<button type="button" class="g-opt" data-why="q8-3">She is in a security group</button>
+<p class="g-why" id="q8-3" role="status" hidden><b class="bad">Not quite.</b> Group membership does not stop mailbox creation.</p>
+</fieldset><fieldset class="g-q" data-multi>
+<legend>9. Which of these are correct onboarding checks? Select all that apply.</legend>
+<button type="button" class="g-opt" data-why="q9-0" data-ok aria-pressed="false">The account is in an OU inside the sync scope</button>
+<p class="g-why" id="q9-0" role="status" hidden><b class="ok">Correct.</b> An account outside the sync scope never reaches Microsoft 365.</p>
+<button type="button" class="g-opt" data-why="q9-1" data-ok aria-pressed="false">Usage location is set before assigning the licence</button>
+<p class="g-why" id="q9-1" role="status" hidden><b class="ok">Correct.</b> Microsoft will not assign most licences without a usage location.</p>
+<button type="button" class="g-opt" data-why="q9-2" aria-pressed="false">“Password never expires” is ticked for the temporary password</button>
+<p class="g-why" id="q9-2" role="status" hidden><b class="bad">Not a correct answer.</b> That would keep the temporary password valid far too long. Force a change at next logon instead.</p>
+<button type="button" class="g-opt" data-why="q9-3" data-ok aria-pressed="false">MFA is registered at first sign-in</button>
+<p class="g-why" id="q9-3" role="status" hidden><b class="ok">Correct.</b> Registering MFA on day one avoids a locked-out user on day two.</p><button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
+</fieldset><fieldset class="g-q">
+<legend>10. Sarah is a contractor for three months. What extra step belongs in her onboarding?</legend>
+<button type="button" class="g-opt" data-why="q10-0">Give her Domain Admins so nothing blocks her</button>
+<p class="g-why" id="q10-0" role="status" hidden><b class="bad">Not quite.</b> Admin rights for convenience is how breaches happen.</p>
+<button type="button" class="g-opt" data-why="q10-1" data-ok>Set an account expiry date</button>
+<p class="g-why" id="q10-1" role="status" hidden><b class="ok">Correct.</b> An expiry date means access ends on schedule even if nobody raises a ticket.</p>
+<button type="button" class="g-opt" data-why="q10-2">Skip MFA to save time</button>
+<p class="g-why" id="q10-2" role="status" hidden><b class="bad">Not quite.</b> Contractors need MFA just as much as staff.</p>
+<button type="button" class="g-opt" data-why="q10-3">Create a second cloud account as a backup</button>
+<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not quite.</b> A duplicate cloud account causes matching problems and confusion.</p>
+</fieldset>
+    </div>
+    <div class="g-score">
+      <p id="g-score-text" role="status"></p>
+      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="guide-ad-termination.html">Next: Terminating a User in AD</a></div>
+    </div>
+    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Microsoft, Active Directory, Microsoft 365, Entra ID and Outlook are trademarks of Microsoft. This is an independent guide and is not endorsed by Microsoft. All names and screenshots are fictional examples, and the questions are original.</p>
+  </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

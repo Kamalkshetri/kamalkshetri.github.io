@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Share a Calendar in Outlook (and Accept a Shared Calendar) | Kamal Mahatara</title>
+<meta name="description" content="Share your Outlook calendar with the right permission level in Classic Outlook and Outlook on the web, accept a shared calendar as the other person, and check permissions with PowerShell.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-outlook-calendar-sharing.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="How to Share a Calendar in Outlook (and Accept a Shared Calendar) | Kamal Mahatara">
+<meta property="og:description" content="Share your Outlook calendar with the right permission level in Classic Outlook and Outlook on the web, accept a shared calendar as the other person, and check permissions with PowerShell.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-outlook-calendar-sharing.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261229-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Sharing a Calendar in Outlook",
+  "description": "Share your Outlook calendar with the right permission level in Classic Outlook and Outlook on the web, accept a shared calendar as the other person, and check permissions with PowerShell.",
+  "url": "https://kamalkshetri.site/guide-outlook-calendar-sharing.html",
+  "learningResourceType": "Guide with quiz",
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://kamalkshetri.site/#person"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Sharing a Calendar in Outlook — IT Support Guide", "description": "Share your Outlook calendar with the right permission level in Classic Outlook and Outlook on the web, accept a shared calendar as the other person, and check permissions with PowerShell.", "url": "https://kamalkshetri.site/guide-outlook-calendar-sharing.html", "author": {"@id": "https://kamalkshetri.site/#person"}, "publisher": {"@id": "https://kamalkshetri.site/#person"}, "inLanguage": "en-AU", "about": "IT Support"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Share a Calendar in Outlook (and Accept a Shared Calendar)", "description": "Share your Outlook calendar with the right permission level in Classic Outlook and Outlook on the web, accept a shared calendar as the other person, and check permissions with PowerShell.", "url": "https://kamalkshetri.site/guide-outlook-calendar-sharing.html", "step": [{"@type": "HowToStep", "name": "Permission levels explained"}, {"@type": "HowToStep", "name": "Share in Classic Outlook (Windows)"}, {"@type": "HowToStep", "name": "Share in Outlook on the web"}, {"@type": "HowToStep", "name": "For the other person: accepting the shared calendar"}, {"@type": "HowToStep", "name": "Change or stop sharing"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://kamalkshetri.site/learn.html"}, {"@type": "ListItem", "position": 2, "name": "IT Support Roles", "item": "https://kamalkshetri.site/it-support.html"}, {"@type": "ListItem", "position": 3, "name": "How to Share a Calendar in Outlook (and Accept a Shared Calendar)", "item": "https://kamalkshetri.site/guide-outlook-calendar-sharing.html"}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="./" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><a href="learn.html">Learn</a> / <a href="it-support.html">IT Support Roles</a></span>
+    <h1>Sharing a Calendar in Outlook</h1>
+    <p class="lead">Give the right person the right level of access — and make sure they can actually see it.</p>
+    <p class="g-meta">About 10 min · Beginner IT support · Classic Outlook + Outlook on the web</p>
+    <div class="btn-row"><a class="btn btn-primary" href="guide-outlook-calendar-sharing-quiz.html">Go to the quiz</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    
+<div class="g-start"><h2>What you will learn</h2><ul>
+<li>Choose the right calendar permission level — and no more than needed</li>
+<li>Share your calendar in Classic Outlook and in Outlook on the web</li>
+<li>Accept a shared calendar as the other person, and display it</li>
+<li>Change or remove sharing, and check permissions with PowerShell</li></ul></div>
+<nav class="g-jump" aria-label="On this page"><a href="#simple">The simple version</a><a href="#for-it-support">For IT support</a><a href="#mistakes">Common mistakes</a><a href="guide-outlook-calendar-sharing-quiz.html">Quiz</a></nav>
+
+<h2 id="simple">The simple version</h2>
+<p>Sharing a calendar gives a named person a set level of access to <em>your</em> calendar.
+They see it alongside their own — it is not a copy, and it stays up to date.
+Our example: <strong>Sarah Nguyen</strong> (<code>sarah.nguyen@kamalkshetri.site</code>) shares her
+calendar with her manager. Both people are fictional examples.</p>
+<div class="g-tip"><strong>Golden rule:</strong> give the lowest level that does the job.
+Most people need to see when you are busy — not read every meeting title.</div>
+
+<h3 id="permission-levels">Permission levels explained</h3>
+<div class="g-table "><table><thead><tr><th>Level</th><th>What they can do</th><th>Good for</th></tr></thead><tbody>
+<tr><td><strong>Can view when I'm busy</strong></td><td>See free/busy blocks only, no details</td><td>Most colleagues finding a meeting time</td></tr>
+<tr><td><strong>Can view titles and locations</strong></td><td>Busy times plus meeting title and location</td><td>Team members coordinating work</td></tr>
+<tr><td><strong>Can view all details</strong></td><td>See everything, change nothing</td><td>A manager or close teammate</td></tr>
+<tr><td><strong>Can edit</strong></td><td>Create, change and delete events on your calendar</td><td>Someone who manages your diary with you</td></tr>
+<tr><td><strong>Delegate</strong></td><td>Edit, plus schedule and respond to meeting requests on your behalf</td><td>An executive assistant you fully trust</td></tr>
+</tbody></table></div>
+<p><strong>Can edit</strong> and <strong>Delegate</strong> are only available to people
+<strong>inside your organisation</strong>, and delegate access applies to your main calendar only.
+Meetings you mark <strong>Private</strong> stay protected: other people see only that you are busy,
+unless you specifically allow a delegate to view private items.</p>
+
+<h3 id="classic-outlook">Share in Classic Outlook (Windows)</h3>
+<ol><li>Open <strong>Calendar</strong> from the navigation pane.</li>
+<li>On the <strong>Home</strong> tab, select <strong>Share Calendar</strong> and choose the calendar
+to share if you have more than one. (On the simplified ribbon it may be under
+<strong>… → Share → Calendar</strong>.)</li>
+<li>In <strong>Calendar Properties → Permissions</strong>, select <strong>Add</strong>,
+find <code>manager@kamalkshetri.site</code>, select <strong>Add</strong> again, then <strong>OK</strong>.</li>
+<li>With the person selected, choose their <strong>permission level</strong> —
+check it before clicking OK, as the default may show more than you intended.</li>
+<li>Select <strong>OK</strong>. Outlook sends them a sharing invitation email.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Classic Outlook — Calendar Properties</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">Mail</div><div class="sel">Calendar</div><div class="">People</div><div class="">Tasks</div></div><div class="pane"><h4>Calendar Properties — Permissions</h4>
+        <div class="rowline"><span>Currently sharing with</span><span class="fakebtn grey">Add…</span></div>
+        <div class="rowline"><span><span class="call">1</span>Manager — manager@kamalkshetri.site</span>
+        <span class="pill">Can view all details</span></div>
+        <div class="field" style="margin-top:10px"><label><span class="call">2</span>Permission level</label>
+        <div class="input hl">Can view all details ▾</div></div>
+        <span class="fakebtn">OK</span> <span class="fakebtn grey">Cancel</span></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Add the person. 2 — Choose the lowest permission level that does the job.</figcaption></figure>
+<p><strong>To make someone a delegate in Classic Outlook</strong>, use
+<strong>File → Account Settings → Delegate Access → Add</strong>, then set their
+Calendar permission (Editor is the usual choice) and only tick
+<em>Delegate can see my private items</em> if you are sure.</p>
+
+<h3 id="outlook-on-the-web">Share in Outlook on the web</h3>
+<ol><li>Open <strong>Calendar</strong> in Outlook on the web.</li>
+<li>Select <strong>Share</strong> at the top (or right-click your calendar →
+<strong>Sharing and permissions</strong>).</li>
+<li>Type the person's name or email — for example <code>manager@kamalkshetri.site</code> —
+and select them. You add one person at a time.</li>
+<li>Choose the <strong>permission level</strong> from the drop-down next to their name.</li>
+<li>Select <strong>Share</strong>. They receive an invitation email.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Outlook on the web — Sharing and permissions</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="">Mail</div><div class="sel">Calendar</div><div class="">People</div><div class="">To Do</div></div><div class="pane"><h4>Sharing and permissions</h4>
+        <div class="field"><label><span class="call">1</span>Share with</label>
+        <div class="input hl">manager@kamalkshetri.site</div></div>
+        <div class="field"><label><span class="call">2</span>Permission</label>
+        <div class="input">Can view all details ▾</div></div>
+        <div class="rowline"><span>Can view when I'm busy</span><span class="pill">View only</span></div>
+        <div class="rowline"><span>Can edit</span><span class="pill amber">Inside organisation</span></div>
+        <span class="fakebtn">Share</span></div></div></div>
+<figcaption>Recreated example screenshot. 1 — Type the person's name or email. 2 — Pick the level, then Share.</figcaption></figure>
+
+<h3 id="accepting">For the other person: accepting the shared calendar</h3>
+<p>Sharing is only half the job. The other person must accept and display the calendar —
+this is the step that generates the “I still can't see it” tickets.</p>
+<p><strong>Accepting in Classic Outlook</strong></p>
+<ol><li>Open the <strong>sharing invitation email</strong> from Sarah in your Inbox.</li>
+<li>Select <strong>Accept</strong> (in some versions, <strong>Open this Calendar</strong>).
+The calendar is added under <strong>Shared Calendars</strong> in the Calendar navigation pane.</li>
+<li><strong>Tick the checkbox</strong> next to Sarah's name to display her calendar
+next to your own. Use the arrows on the calendar tabs to view side-by-side or overlaid.</li>
+<li>If no invitation arrived, go to <strong>Calendar → Open Calendar → From Address Book</strong>,
+search for <code>sarah.nguyen@kamalkshetri.site</code>, and open her calendar —
+this works once she has granted you permission.</li></ol>
+<p><strong>Accepting in Outlook on the web</strong></p>
+<ol><li>Open the <strong>sharing invitation email</strong> and select <strong>Accept</strong>.</li>
+<li>Go to <strong>Calendar</strong>. Sarah's calendar appears under
+<strong>People's calendars</strong> in the left pane.</li>
+<li><strong>Tick the checkbox</strong> next to her name to show it.
+Calendars display side-by-side; you can rename it or change its colour from the <strong>…</strong> menu.</li>
+<li>If it is not listed, select <strong>Add calendar → Add from directory</strong>,
+search for Sarah, and add her calendar — again, this needs her permission first.</li></ol>
+<figure class="g-fig g-shot"><div class="win">
+<div class="winbar"><span>Outlook — sharing invitation (the other person's view)</span><span class="dots">— ▢ ✕</span></div>
+<div class="winbody"><div class="side"><div class="sel">Inbox</div><div class="">Calendar</div><div class="">People</div></div><div class="pane"><div class="mail"><strong>Sarah Nguyen</strong> &lt;sarah.nguyen@kamalkshetri.site&gt;<br>
+        <strong>I'd like to share my calendar with you</strong>
+        <p style="margin:8px 0">Sarah Nguyen has shared the calendar <strong>Calendar</strong> with you.
+        Permission: Can view all details.</p>
+        <span class="call">1</span><span class="fakebtn">Accept</span>
+        <span class="fakebtn grey">Open this calendar</span></div>
+        <div class="rowline" style="margin-top:12px"><span><span class="call">2</span>✓ Sarah Nguyen — under People's calendars</span>
+        <span class="pill">Now visible</span></div></div></div></div>
+<figcaption>Recreated example screenshot. 1 — The other person accepts the invitation. 2 — Then ticks the calendar so it displays.</figcaption></figure>
+<div class="g-tip"><strong>Test it together:</strong> Sarah creates a test event, and the other person
+confirms they can see exactly the level of detail expected — no more, no less.</div>
+
+<h3 id="change-or-stop-sharing">Change or stop sharing</h3>
+<p>Open the same <strong>Sharing and permissions</strong> screen (Classic Outlook:
+Calendar Properties → Permissions). Select the person, choose a new level,
+or remove them entirely and save. The change takes effect straight away —
+you do not need to send a new invitation for a level change.</p>
+
+<h2 id="for-it-support">For IT support</h2>
+<p>Just need the steps? You can skip to the <a href="#mistakes">common mistakes</a> and come back later.</p>
+<h3 id="checklist">Sharing checklist</h3>
+<div class="g-table "><table><tbody><tr><td>☐</td><td>Lowest suitable permission level chosen (busy-only is enough for most people)</td></tr><tr><td>☐</td><td>Correct person added — check the email address, especially similar names</td></tr><tr><td>☐</td><td>Permission level checked before clicking Share / OK (defaults can over-share)</td></tr><tr><td>☐</td><td>Private meetings understood: others see busy only</td></tr><tr><td>☐</td><td>Invitation received by the other person</td></tr><tr><td>☐</td><td>Other person accepted and ticked the calendar under People's / Shared calendars</td></tr><tr><td>☐</td><td>Test event checked together at the expected detail level</td></tr><tr><td>☐</td><td>Sharing reviewed when roles change — remove access that is no longer needed</td></tr></tbody></table></div>
+
+<h3 id="powershell">PowerShell version (Exchange Online admins)</h3>
+<p>Calendar sharing is normally done by the calendar owner. Admins use Exchange Online
+PowerShell to <em>check</em> or fix permissions on a ticket. Replace the example addresses.</p>
+<pre class="g-code"><code>Connect-ExchangeOnline
+
+# Who has access to Sarah's calendar?
+Get-MailboxFolderPermission -Identity "sarah.nguyen@kamalkshetri.site:\Calendar"
+
+# Grant view-all-details (Reviewer) to her manager
+Add-MailboxFolderPermission -Identity "sarah.nguyen@kamalkshetri.site:\Calendar" `
+  -User "manager@kamalkshetri.site" -AccessRights Reviewer
+
+# Change an existing permission to Editor (Can edit)
+Set-MailboxFolderPermission -Identity "sarah.nguyen@kamalkshetri.site:\Calendar" `
+  -User "manager@kamalkshetri.site" -AccessRights Editor
+
+# Remove access completely
+Remove-MailboxFolderPermission -Identity "sarah.nguyen@kamalkshetri.site:\Calendar" `
+  -User "manager@kamalkshetri.site"</code></pre>
+<p>Useful <code>-AccessRights</code> values: <code>AvailabilityOnly</code> (busy only),
+<code>LimitedDetails</code> (titles and locations), <code>Reviewer</code> (all details),
+<code>Editor</code> (can edit). Delegate access is a separate setting — set it with the
+owner in Outlook where possible, so meeting-request handling is configured correctly.</p>
+
+<h2 id="mistakes">Common mistakes</h2><p>Select a mistake to see why it happens and what to do instead.</p><details class="g-mistake"><summary>Giving Can edit when busy-only would do</summary><p><strong>Why it's wrong:</strong> The person can now change or delete your meetings, which is far more access than finding a free slot requires.</p><p><strong>Do this instead:</strong> Start with “Can view when I'm busy” and increase only if there is a real need.</p></details><details class="g-mistake"><summary>Clicking OK without checking the default level</summary><p><strong>Why it's wrong:</strong> The default can be “Can view all details”, quietly exposing every meeting title and location.</p><p><strong>Do this instead:</strong> Read the permission level for the selected person before you save.</p></details><details class="g-mistake"><summary>The other person accepted but still sees nothing</summary><p><strong>Why it's wrong:</strong> Accepting adds the calendar to their list, but it does not display until its checkbox is ticked.</p><p><strong>Do this instead:</strong> Have them tick the calendar under People's calendars / Shared calendars, then refresh.</p></details><details class="g-mistake"><summary>Expecting private meetings to show details</summary><p><strong>Why it's wrong:</strong> Private items are protected even at “Can view all details” — others see only a busy block.</p><p><strong>Do this instead:</strong> That is the feature working. Only grant delegate private-item access deliberately.</p></details><details class="g-mistake"><summary>Trying to give edit access to someone outside the organisation</summary><p><strong>Why it's wrong:</strong> Can edit and Delegate are internal-only in Microsoft 365; external people get view levels at most, if your sharing policy allows it.</p><p><strong>Do this instead:</strong> Share view access externally, or use a shared mailbox calendar for external collaboration.</p></details><details class="g-mistake"><summary>Sharing the wrong calendar</summary><p><strong>Why it's wrong:</strong> People with several calendars sometimes share a project calendar instead of their main one — or the reverse.</p><p><strong>Do this instead:</strong> Check the calendar name at the top of the sharing screen before adding anyone.</p></details>
+
+    </section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

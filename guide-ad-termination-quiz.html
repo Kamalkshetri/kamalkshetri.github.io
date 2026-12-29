@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Terminating a User in Active Directory — IT Support Guide | Kamal Mahatara</title>
+<meta name="description" content="Test yourself on terminating a user in active directory with 10 questions and instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%231B2A3A%22/%3E%3Ctext%20x%3D%2230%22%20y%3D%2244%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2236%22%20fill%3D%22%23F7F4EE%22%20text-anchor%3D%22middle%22%3EK%3C/text%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2242%22%20r%3D%224%22%20fill%3D%22%23C98A2E%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1B2A3A">
+<link rel="canonical" href="https://kamalkshetri.site/guide-ad-termination-quiz.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamal Mahatara">
+<meta property="og:title" content="Quiz — Terminating a User in Active Directory — IT Support Guide — Kamal Mahatara">
+<meta property="og:description" content="Test yourself on terminating a user in active directory with 10 questions and instant feedback.">
+<meta property="og:url" content="https://kamalkshetri.site/guide-ad-termination-quiz.html">
+<meta property="og:image" content="https://kamalkshetri.site/images/passport-photo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css?v=20261229-1">
+<link rel="stylesheet" href="css/guides.css?v=20261227-2">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="./" class="brand">Kamal Mahatara<span>.</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">&#9790;</button>
+    <button class="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰ MENU</button>
+    <nav class="site-nav">
+      <a href="./">Home</a>
+      <a href="about.html">About</a>
+      <a href="story.html">My Story</a>
+      <a href="education.html">Education</a>
+      <a href="career.html">Career</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="contact.html">Contact</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">IT Support Quiz</span>
+    <h1>Test Yourself</h1>
+    <p class="lead">Questions from the guide. Pick an answer to see if it is right and why.</p>
+    <p><a href="guide-ad-termination.html">← Back to the guide</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container g-wrap">
+    <h2 id="quiz">Test yourself</h2>
+    <p>Pick an answer to see if it is right and why. If you miss one, try again.</p>
+    <noscript><p class="g-tip">The quiz needs JavaScript enabled.</p></noscript>
+    <div data-quiz>
+    <h3>Questions for everyone</h3><fieldset class="g-q">
+<legend>1. An employee leaves today. What is the first account action?</legend>
+<button type="button" class="g-opt" data-why="q1-0">Delete the AD account</button>
+<p class="g-why" id="q1-0" role="status" hidden><b class="bad">Not quite.</b> Deleting straight away destroys your recovery options and can break mailbox and file handover.</p>
+<button type="button" class="g-opt" data-why="q1-1" data-ok>Disable the AD account and reset its password</button>
+<p class="g-why" id="q1-1" role="status" hidden><b class="ok">Correct.</b> Disable first. The account, mail and files stay recoverable while you hand them over.</p>
+<button type="button" class="g-opt" data-why="q1-2">Remove the Microsoft 365 licence</button>
+<p class="g-why" id="q1-2" role="status" hidden><b class="bad">Not quite.</b> Removing the licence early starts a deletion countdown on mail and files.</p>
+<button type="button" class="g-opt" data-why="q1-3">Delete the mailbox</button>
+<p class="g-why" id="q1-3" role="status" hidden><b class="bad">Not quite.</b> The mailbox may hold history the team still needs.</p>
+</fieldset><fieldset class="g-q">
+<legend>2. Why revoke sessions after disabling the account?</legend>
+<button type="button" class="g-opt" data-why="q2-0">It deletes the mailbox</button>
+<p class="g-why" id="q2-0" role="status" hidden><b class="bad">Not quite.</b> Revoking sessions does not touch mailbox contents.</p>
+<button type="button" class="g-opt" data-why="q2-1" data-ok>Existing sign-in tokens can keep working for a while after the account is disabled</button>
+<p class="g-why" id="q2-1" role="status" hidden><b class="ok">Correct.</b> Disabling stops new sign-ins, but already-issued tokens may live on. Revoking sessions forces apps to sign in again — and fail.</p>
+<button type="button" class="g-opt" data-why="q2-2">It removes the licence</button>
+<p class="g-why" id="q2-2" role="status" hidden><b class="bad">Not quite.</b> Licences are removed separately, and last.</p>
+<button type="button" class="g-opt" data-why="q2-3">It speeds up sync</button>
+<p class="g-why" id="q2-3" role="status" hidden><b class="bad">Not quite.</b> Sync speed is set by Entra Connect, not by sessions.</p>
+</fieldset><fieldset class="g-q">
+<legend>3. In what order should mailbox conversion and licence removal happen?</legend>
+<button type="button" class="g-opt" data-why="q3-0">Remove the licence, then convert</button>
+<p class="g-why" id="q3-0" role="status" hidden><b class="bad">Not quite.</b> Without a licence, the convert option may not even appear.</p>
+<button type="button" class="g-opt" data-why="q3-1" data-ok>Convert to a shared mailbox first, while it is still licensed, then remove the licence</button>
+<p class="g-why" id="q3-1" role="status" hidden><b class="ok">Correct.</b> The mailbox must still hold a licence when you convert it. Below 50 GB, a shared mailbox then needs no licence.</p>
+<button type="button" class="g-opt" data-why="q3-2">Delete the user, then convert</button>
+<p class="g-why" id="q3-2" role="status" hidden><b class="bad">Not quite.</b> Deleting the user puts the mailbox on a countdown.</p>
+<button type="button" class="g-opt" data-why="q3-3">Order does not matter</button>
+<p class="g-why" id="q3-3" role="status" hidden><b class="bad">Not quite.</b> Order is the whole point of a safe offboarding sequence.</p>
+</fieldset><fieldset class="g-q">
+<legend>4. What does converting to a shared mailbox preserve?</legend>
+<button type="button" class="g-opt" data-why="q4-0">Only new email</button>
+<p class="g-why" id="q4-0" role="status" hidden><b class="bad">Not quite.</b> New-mail-only is forwarding, not a shared mailbox.</p>
+<button type="button" class="g-opt" data-why="q4-1" data-ok>Existing email and calendar, and the address keeps receiving mail</button>
+<p class="g-why" id="q4-1" role="status" hidden><b class="ok">Correct.</b> A shared mailbox keeps the history and the address, and the team can be given access to it.</p>
+<button type="button" class="g-opt" data-why="q4-2">The user's password</button>
+<p class="g-why" id="q4-2" role="status" hidden><b class="bad">Not quite.</b> Passwords are reset as part of offboarding, never preserved.</p>
+<button type="button" class="g-opt" data-why="q4-3">The user's laptop files</button>
+<p class="g-why" id="q4-3" role="status" hidden><b class="bad">Not quite.</b> Laptop files are handled through device recovery and OneDrive.</p>
+</fieldset><fieldset class="g-q">
+<legend>5. Before removing group memberships, what should you do?</legend>
+<button type="button" class="g-opt" data-why="q5-0">Screenshot the desktop</button>
+<p class="g-why" id="q5-0" role="status" hidden><b class="bad">Not quite.</b> A desktop screenshot records nothing useful about access.</p>
+<button type="button" class="g-opt" data-why="q5-1" data-ok>Export or record the memberships in the ticket</button>
+<p class="g-why" id="q5-1" role="status" hidden><b class="ok">Correct.</b> Record memberships first. If the person returns or an auditor asks, you need to know what access they had.</p>
+<button type="button" class="g-opt" data-why="q5-2">Email the whole company</button>
+<p class="g-why" id="q5-2" role="status" hidden><b class="bad">Not quite.</b> The company does not need a broadcast about one leaver's groups.</p>
+<button type="button" class="g-opt" data-why="q5-3">Nothing — groups do not matter</button>
+<p class="g-why" id="q5-3" role="status" hidden><b class="bad">Not quite.</b> Groups are the record of what the person could access.</p>
+</fieldset><h3>Questions for IT support</h3><fieldset class="g-q">
+<legend>6. You move the disabled account to an OU that does not sync. What can happen in Microsoft 365?</legend>
+<button type="button" class="g-opt" data-why="q6-0">Nothing changes</button>
+<p class="g-why" id="q6-0" role="status" hidden><b class="bad">Not quite.</b> Something very real changes: sync treats the user as gone.</p>
+<button type="button" class="g-opt" data-why="q6-1" data-ok>The cloud account can be deleted by sync</button>
+<p class="g-why" id="q6-1" role="status" hidden><b class="ok">Correct.</b> Moving a synced user out of sync scope tells Entra Connect the object is deleted, so the cloud account is deleted. Keep leavers in a synced Disabled OU during retention.</p>
+<button type="button" class="g-opt" data-why="q6-2">The mailbox gets bigger</button>
+<p class="g-why" id="q6-2" role="status" hidden><b class="bad">Not quite.</b> Mailbox size is unrelated to OU placement.</p>
+<button type="button" class="g-opt" data-why="q6-3">MFA turns itself off</button>
+<p class="g-why" id="q6-3" role="status" hidden><b class="bad">Not quite.</b> MFA settings do not change because of an OU move.</p>
+</fieldset><fieldset class="g-q">
+<legend>7. A shared mailbox is over 50 GB. What does it need?</legend>
+<button type="button" class="g-opt" data-why="q7-0">Nothing extra</button>
+<p class="g-why" id="q7-0" role="status" hidden><b class="bad">Not quite.</b> Shared mailboxes are licence-free only up to 50 GB.</p>
+<button type="button" class="g-opt" data-why="q7-1" data-ok>An Exchange Online Plan 2 licence (or to be reduced in size)</button>
+<p class="g-why" id="q7-1" role="status" hidden><b class="ok">Correct.</b> Above 50 GB a shared mailbox needs Exchange Online Plan 2, which lifts the limit to 100 GB.</p>
+<button type="button" class="g-opt" data-why="q7-2">A new AD account</button>
+<p class="g-why" id="q7-2" role="status" hidden><b class="bad">Not quite.</b> The existing disabled account can stay as it is.</p>
+<button type="button" class="g-opt" data-why="q7-3">A Teams licence</button>
+<p class="g-why" id="q7-3" role="status" hidden><b class="bad">Not quite.</b> Teams licensing does not cover mailbox size.</p>
+</fieldset><fieldset class="g-q">
+<legend>8. When should the AD account finally be deleted?</legend>
+<button type="button" class="g-opt" data-why="q8-0">The same hour the person leaves</button>
+<p class="g-why" id="q8-0" role="status" hidden><b class="bad">Not quite.</b> Same-hour deletion removes every recovery option.</p>
+<button type="button" class="g-opt" data-why="q8-1" data-ok>After the retention period in your policy, with approval and handover complete</button>
+<p class="g-why" id="q8-1" role="status" hidden><b class="ok">Correct.</b> Keep the disabled account for your retention period in case data or access questions come up, then delete with approval.</p>
+<button type="button" class="g-opt" data-why="q8-2">Never, under any circumstances</button>
+<p class="g-why" id="q8-2" role="status" hidden><b class="bad">Not quite.</b> Keeping leavers forever is its own security and audit problem.</p>
+<button type="button" class="g-opt" data-why="q8-3">Before disabling it</button>
+<p class="g-why" id="q8-3" role="status" hidden><b class="bad">Not quite.</b> Deleting before disabling skips the safe sequence entirely.</p>
+</fieldset><fieldset class="g-q" data-multi>
+<legend>9. Which of these belong in a termination? Select all that apply.</legend>
+<button type="button" class="g-opt" data-why="q9-0" data-ok aria-pressed="false">Revoke sessions and remove MFA methods</button>
+<p class="g-why" id="q9-0" role="status" hidden><b class="ok">Correct.</b> Disabling alone can leave phone and browser sessions alive.</p>
+<button type="button" class="g-opt" data-why="q9-1" data-ok aria-pressed="false">Convert the mailbox before removing the licence</button>
+<p class="g-why" id="q9-1" role="status" hidden><b class="ok">Correct.</b> The mailbox must still be licensed when you convert it.</p>
+<button type="button" class="g-opt" data-why="q9-2" aria-pressed="false">Delete the AD account on the last day</button>
+<p class="g-why" id="q9-2" role="status" hidden><b class="bad">Not a correct answer.</b> Disable now; delete after the retention period.</p>
+<button type="button" class="g-opt" data-why="q9-3" data-ok aria-pressed="false">Change passwords of shared accounts the leaver knew</button>
+<p class="g-why" id="q9-3" role="status" hidden><b class="ok">Correct.</b> Shared passwords the leaver knows are still a way in.</p><button type="button" class="btn btn-primary g-check" disabled>Check my answers</button><p class="g-result" role="status" hidden></p>
+</fieldset><fieldset class="g-q">
+<legend>10. HR mentions a possible legal hold on Sarah's mailbox. What do you do?</legend>
+<button type="button" class="g-opt" data-why="q10-0">Delete everything quickly before it applies</button>
+<p class="g-why" id="q10-0" role="status" hidden><b class="bad">Not quite.</b> Destroying data under a hold is a serious legal problem.</p>
+<button type="button" class="g-opt" data-why="q10-1" data-ok>Stop and follow the legal hold process before changing or deleting data</button>
+<p class="g-why" id="q10-1" role="status" hidden><b class="ok">Correct.</b> A hold changes what you may delete or alter. Get the hold applied first, then offboard around it.</p>
+<button type="button" class="g-opt" data-why="q10-2">Remove the licence so the mailbox is preserved</button>
+<p class="g-why" id="q10-2" role="status" hidden><b class="bad">Not quite.</b> Removing the licence starts deletion, the opposite of preservation.</p>
+<button type="button" class="g-opt" data-why="q10-3">Forward her mail to her personal address</button>
+<p class="g-why" id="q10-3" role="status" hidden><b class="bad">Not quite.</b> Sending company mail to a personal address breaks policy and the hold.</p>
+</fieldset>
+    </div>
+    <div class="g-score">
+      <p id="g-score-text" role="status"></p>
+      <div class="btn-row"><button type="button" class="btn btn-outline-dark" id="g-restart">Start again</button><a class="btn btn-outline-dark" href="guide-outlook-calendar-sharing.html">Next: Sharing a Calendar in Outlook</a></div>
+    </div>
+    <p class="g-end">Found a mistake in this guide? <a href="contact.html">Let me know</a>. Microsoft, Active Directory, Microsoft 365, Entra ID and Outlook are trademarks of Microsoft. This is an independent guide and is not endorsed by Microsoft. All names and screenshots are fictional examples, and the questions are original.</p>
+  </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kamal Mahatara</h4>
+        <p class="small">ICT System Support Officer</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/mekamal12/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/kamal-mahatara/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/kamalkshetri45/" target="_blank" rel="noopener" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</a></li>
+          <li><a href="mailto:kamalkshetri45@gmail.com" class="social-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22 6 12 13 2 6"></polyline></svg>Email</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Kamal Mahatara. All rights reserved.</span>
+      <span>Built with care.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js?v=20261227-2"></script>
+<script src="js/guide-quiz.js?v=20261227-2"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2e359fc9044e49738fb9712c710c319c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
