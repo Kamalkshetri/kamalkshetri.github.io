@@ -1133,3 +1133,7 @@ a.ext-name{
 a.ext-name:hover{ color: var(--teal); }
 html[data-theme="dark"] a.ext-name{ color: #E3B341; }
 html[data-theme="dark"] a.ext-name:hover{ color: #7FC8BC; }
+
+/* Home hero name is the page h1; keep passport-field look */
+.passport h1.field-value.name{ margin:0; }
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
